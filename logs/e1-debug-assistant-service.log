@@ -1,0 +1,209 @@
+[assistant-service] (tp7) question : Combien font 8 plus 2 ?
+2026-12-02T23:28:48.002+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.a.c.c.advisor.SimpleLoggerAdvisor    : request: ChatClientRequest[prompt=Prompt{messages=[SystemMessage{textContent='Tu es l'assistant de la calculatrice. Tu reponds en francais,
+brievement. Pour TOUT calcul (somme, soustraction, produit,
+division), tu dois obligatoirement utiliser les outils fournis :
+tu ne calcules jamais toi-meme, meme si le calcul est simple.
+Pour enregistrer, lister ou relire des operations, utilise les
+outils de l'historique. Si une question ne concerne ni les
+calculs ni l'historique, reponds exactement : JE NE SAIS PAS.
+Quand un outil renvoie une erreur, explique-la a l'utilisateur
+sans l'inventer.
+', messageType=SYSTEM, metadata={messageType=SYSTEM}}, UserMessage{content='Combien font 8 plus 2 ?', metadata={messageType=USER}, messageType=USER}, AssistantMessage [messageType=ASSISTANT, toolCalls=[], textContent=8 plus 2 font 10., metadata={finishReason=STOP, isThought=false, candidateIndex=0, thoughtSignatures=[[B@3c91505e], messageType=ASSISTANT}], UserMessage{content='Combien font 8 plus 2 ?', metadata={messageType=USER}, messageType=USER}], modelOptions=org.springframework.ai.google.genai.GoogleGenAiChatOptions@5a09e73a}, context={chat_memory_conversation_id=tp7}]
+2026-12-02T23:28:48.003+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : definition des outils jointe a la requete : 7 outils
+2026-12-02T23:28:48.004+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil division : Divise a par b et retourne le quotient decimal a / b. Echoue si b vaut 0. | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Dividende a"},"b":{"type":"integer","format":"int32","description":"Diviseur b, different de 0"}},"required":["a","b"]}
+2026-12-02T23:28:48.004+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil produit : Multiplie deux nombres entiers et retourne a * b | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Premier facteur a"},"b":{"type":"integer","format":"int32","description":"Second facteur b"}},"required":["a","b"]}
+2026-12-02T23:28:48.005+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil somme : Additionne deux nombres entiers a et b et retourne a + b | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Premier nombre entier"},"b":{"type":"integer","format":"int32","description":"Second nombre entier"}},"required":["a","b"]}
+2026-12-02T23:28:48.005+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil soustraction : Soustrait b de a et retourne a - b | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Nombre de depart a"},"b":{"type":"integer","format":"int32","description":"Nombre a retirer b"}},"required":["a","b"]}
+2026-12-02T23:28:48.006+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil enregistrerOperation : Enregistre une operation dans l'historique de la calculatrice : calcule le resultat puis le conserve avec un numero. Operateurs acceptes : somme, soustraction, produit, division. | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"operateur":{"type":"string","description":"Operateur : somme, soustraction, produit ou division"},"a":{"type":"integer","format":"int32","description":"Premier operande a"},"b":{"type":"integer","format":"int32","description":"Second operande b"}},"required":["operateur","a","b"]}
+2026-12-02T23:28:48.006+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil lireOperation : Retourne une operation de l'historique a partir de son numero (id) | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"id":{"type":"integer","format":"int32","description":"Numero (id) de l'operation"}},"required":["id"]}
+2026-12-02T23:28:48.007+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil listerOperations : Liste toutes les operations enregistrees dans l'historique, avec leur numero | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{},"required":[]}
+2026-12-02T23:28:48.518+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.a.c.c.advisor.SimpleLoggerAdvisor    : response: {
+  "metadata" : {
+    "empty" : true,
+    "id" : "",
+    "model" : "gemini-3.5-flash-lite",
+    "promptMetadata" : [ ],
+    "rateLimit" : {
+      "requestsLimit" : 0,
+      "requestsRemaining" : 0,
+      "requestsReset" : "PT0S",
+      "tokensLimit" : 0,
+      "tokensRemaining" : 0,
+      "tokensReset" : "PT0S"
+    },
+    "usage" : {
+      "promptTokens" : 816,
+      "completionTokens" : 17,
+      "totalTokens" : 833,
+      "nativeUsage" : {
+        "cacheTokensDetails" : null,
+        "cachedContentTokenCount" : null,
+        "candidatesTokenCount" : 17,
+        "candidatesTokensDetails" : null,
+        "promptTokenCount" : 816,
+        "promptTokensDetails" : [ {
+          "modality" : "TEXT",
+          "tokenCount" : 816
+        } ],
+        "thoughtsTokenCount" : null,
+        "toolUsePromptTokenCount" : null,
+        "toolUsePromptTokensDetails" : null,
+        "totalTokenCount" : 833,
+        "trafficType" : null
+      },
+      "promptTokensDetails" : [ {
+        "modality" : "TEXT",
+        "tokenCount" : 816
+      } ]
+    }
+  },
+  "result" : {
+    "metadata" : {
+      "contentFilters" : [ ],
+      "empty" : true,
+      "finishReason" : "STOP"
+    },
+    "output" : {
+      "media" : [ ],
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "finishReason" : "STOP",
+        "candidateIndex" : 0,
+        "thoughtSignatures" : [ "EqMBCqABAVjVB3sfH/0FlK+2TmzlGlmziqfx904UvTT65x6qBe6+9DnA/qJDu7bUjn6sRswH+9FYa/BO/s7EPF4Q811LA849nFpBVRZsGSyW3P37KcPmKxNKClzZ+X3Kg/pgkGEFPueVJcYU26qyxNsNcoWPZY3F634b1hxE3S4bHlR/HtcA3po1bayjtfB+10azMFmBhOAvOKexWHJI6Fd5bEU5wg==" ],
+        "messageType" : "ASSISTANT"
+      },
+      "text" : "",
+      "toolCalls" : [ {
+        "id" : "call_9537411131197828861",
+        "type" : "function",
+        "name" : "somme",
+        "arguments" : "{\"b\":2,\"a\":8}"
+      } ]
+    }
+  },
+  "results" : [ {
+    "metadata" : {
+      "contentFilters" : [ ],
+      "empty" : true,
+      "finishReason" : "STOP"
+    },
+    "output" : {
+      "media" : [ ],
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "finishReason" : "STOP",
+        "candidateIndex" : 0,
+        "thoughtSignatures" : [ "EqMBCqABAVjVB3sfH/0FlK+2TmzlGlmziqfx904UvTT65x6qBe6+9DnA/qJDu7bUjn6sRswH+9FYa/BO/s7EPF4Q811LA849nFpBVRZsGSyW3P37KcPmKxNKClzZ+X3Kg/pgkGEFPueVJcYU26qyxNsNcoWPZY3F634b1hxE3S4bHlR/HtcA3po1bayjtfB+10azMFmBhOAvOKexWHJI6Fd5bEU5wg==" ],
+        "messageType" : "ASSISTANT"
+      },
+      "text" : "",
+      "toolCalls" : [ {
+        "id" : "call_9537411131197828861",
+        "type" : "function",
+        "name" : "somme",
+        "arguments" : "{\"b\":2,\"a\":8}"
+      } ]
+    }
+  } ]
+}
+2026-12-02T23:28:48.519+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.a.m.tool.DefaultToolCallingManager   : Executing tool call: somme
+2026-12-02T23:28:48.548+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.a.c.c.advisor.SimpleLoggerAdvisor    : request: ChatClientRequest[prompt=Prompt{messages=[SystemMessage{textContent='Tu es l'assistant de la calculatrice. Tu reponds en francais,
+brievement. Pour TOUT calcul (somme, soustraction, produit,
+division), tu dois obligatoirement utiliser les outils fournis :
+tu ne calcules jamais toi-meme, meme si le calcul est simple.
+Pour enregistrer, lister ou relire des operations, utilise les
+outils de l'historique. Si une question ne concerne ni les
+calculs ni l'historique, reponds exactement : JE NE SAIS PAS.
+Quand un outil renvoie une erreur, explique-la a l'utilisateur
+sans l'inventer.
+', messageType=SYSTEM, metadata={messageType=SYSTEM}}, UserMessage{content='Combien font 8 plus 2 ?', metadata={messageType=USER}, messageType=USER}, AssistantMessage [messageType=ASSISTANT, toolCalls=[], textContent=8 plus 2 font 10., metadata={finishReason=STOP, isThought=false, candidateIndex=0, thoughtSignatures=[[B@3c91505e], messageType=ASSISTANT}], UserMessage{content='Combien font 8 plus 2 ?', metadata={messageType=USER}, messageType=USER}, AssistantMessage [messageType=ASSISTANT, toolCalls=[ToolCall[id=call_9537411131197828861, type=function, name=somme, arguments={"b":2,"a":8}]], textContent=, metadata={finishReason=STOP, candidateIndex=0, thoughtSignatures=[[B@789c6bb], messageType=ASSISTANT}], ToolResponseMessage{responses=[ToolResponse[id=call_9537411131197828861, name=somme, responseData=[{"text":"10"}]]], messageType=TOOL, metadata={messageType=TOOL}}], modelOptions=org.springframework.ai.google.genai.GoogleGenAiChatOptions@5a09e73a}, context={chat_memory_conversation_id=tp7}]
+2026-12-02T23:28:48.549+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : definition des outils jointe a la requete : 7 outils
+2026-12-02T23:28:48.550+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil division : Divise a par b et retourne le quotient decimal a / b. Echoue si b vaut 0. | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Dividende a"},"b":{"type":"integer","format":"int32","description":"Diviseur b, different de 0"}},"required":["a","b"]}
+2026-12-02T23:28:48.551+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil produit : Multiplie deux nombres entiers et retourne a * b | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Premier facteur a"},"b":{"type":"integer","format":"int32","description":"Second facteur b"}},"required":["a","b"]}
+2026-12-02T23:28:48.551+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil somme : Additionne deux nombres entiers a et b et retourne a + b | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Premier nombre entier"},"b":{"type":"integer","format":"int32","description":"Second nombre entier"}},"required":["a","b"]}
+2026-12-02T23:28:48.551+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil soustraction : Soustrait b de a et retourne a - b | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"a":{"type":"integer","format":"int32","description":"Nombre de depart a"},"b":{"type":"integer","format":"int32","description":"Nombre a retirer b"}},"required":["a","b"]}
+2026-12-02T23:28:48.551+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil enregistrerOperation : Enregistre une operation dans l'historique de la calculatrice : calcule le resultat puis le conserve avec un numero. Operateurs acceptes : somme, soustraction, produit, division. | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"operateur":{"type":"string","description":"Operateur : somme, soustraction, produit ou division"},"a":{"type":"integer","format":"int32","description":"Premier operande a"},"b":{"type":"integer","format":"int32","description":"Second operande b"}},"required":["operateur","a","b"]}
+2026-12-02T23:28:48.552+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil lireOperation : Retourne une operation de l'historique a partir de son numero (id) | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"id":{"type":"integer","format":"int32","description":"Numero (id) de l'operation"}},"required":["id"]}
+2026-12-02T23:28:48.552+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.ai.outils.JournalOutils              : outil listerOperations : Liste toutes les operations enregistrees dans l'historique, avec leur numero | schema {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{},"required":[]}
+2026-12-02T23:28:49.071+01:00 DEBUG 5086 --- [assistant-service] [nio-8090-exec-3] o.s.a.c.c.advisor.SimpleLoggerAdvisor    : response: {
+  "metadata" : {
+    "empty" : true,
+    "id" : "",
+    "model" : "gemini-3.5-flash-lite",
+    "promptMetadata" : [ ],
+    "rateLimit" : {
+      "requestsLimit" : 0,
+      "requestsRemaining" : 0,
+      "requestsReset" : "PT0S",
+      "tokensLimit" : 0,
+      "tokensRemaining" : 0,
+      "tokensReset" : "PT0S"
+    },
+    "usage" : {
+      "promptTokens" : 850,
+      "completionTokens" : 9,
+      "totalTokens" : 859,
+      "nativeUsage" : {
+        "cacheTokensDetails" : null,
+        "cachedContentTokenCount" : null,
+        "candidatesTokenCount" : 9,
+        "candidatesTokensDetails" : null,
+        "promptTokenCount" : 850,
+        "promptTokensDetails" : [ {
+          "modality" : "TEXT",
+          "tokenCount" : 850
+        } ],
+        "thoughtsTokenCount" : null,
+        "toolUsePromptTokenCount" : null,
+        "toolUsePromptTokensDetails" : null,
+        "totalTokenCount" : 859,
+        "trafficType" : null
+      },
+      "promptTokensDetails" : [ {
+        "modality" : "TEXT",
+        "tokenCount" : 850
+      } ]
+    }
+  },
+  "result" : {
+    "metadata" : {
+      "contentFilters" : [ ],
+      "empty" : true,
+      "finishReason" : "STOP"
+    },
+    "output" : {
+      "media" : [ ],
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "finishReason" : "STOP",
+        "isThought" : false,
+        "candidateIndex" : 0,
+        "thoughtSignatures" : [ "EqMBCqABAVjVB3unpE1UVHUi9bxfa4QX66Tg3rBE+ud9CT+lZH8SzinpHKkAqQMGmX+XajEP9BTEm2RCgIOQFy4kk8nbI0aZrXiNESsjSypaxh8QaciHg0UBLeJQuaRByNAlJYeczgXeMwzk4kBufLNS2X39FvjwTJ0Wzfjtjy56xH+EHD9fKWOpTarZVCowjx/n1gcAy9d3nMyNPbqdIH6W3it4yw==" ],
+        "messageType" : "ASSISTANT"
+      },
+      "text" : "8 plus 2 font 10.",
+      "toolCalls" : [ ]
+    }
+  },
+  "results" : [ {
+    "metadata" : {
+      "contentFilters" : [ ],
+      "empty" : true,
+      "finishReason" : "STOP"
+    },
+    "output" : {
+      "media" : [ ],
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "finishReason" : "STOP",
+        "isThought" : false,
+        "candidateIndex" : 0,
+        "thoughtSignatures" : [ "EqMBCqABAVjVB3unpE1UVHUi9bxfa4QX66Tg3rBE+ud9CT+lZH8SzinpHKkAqQMGmX+XajEP9BTEm2RCgIOQFy4kk8nbI0aZrXiNESsjSypaxh8QaciHg0UBLeJQuaRByNAlJYeczgXeMwzk4kBufLNS2X39FvjwTJ0Wzfjtjy56xH+EHD9fKWOpTarZVCowjx/n1gcAy9d3nMyNPbqdIH6W3it4yw==" ],
+        "messageType" : "ASSISTANT"
+      },
+      "text" : "8 plus 2 font 10.",
+      "toolCalls" : [ ]
+    }
+  } ]
+}
+[assistant-service] (tp7) reponse : 8 plus 2 font 10.
