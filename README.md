@@ -1,10 +1,61 @@
 # Architecture Microservices
 
-Dépôt centralisé regroupant l'ensemble des travaux pratiques de la matière **Architecture Microservices**. Chaque TP est un projet autonome, dans son propre dossier, accompagné de son README détaillé.
+Travaux pratiques du module **Architecture MicroServices** (Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax, filière MPSRCC1, 2026-2027), réalisés par **Amal Karaoud**. Sept TP, chacun dans son dossier avec son README détaillé (commandes, captures, résultats de validation).
 
-> Les TP1 à TP5 existent aussi dans leurs dépôts d'origine (liens dans l'index), qui restent inchangés. Les TP suivants sont publiés uniquement ici.
+## Le fil conducteur
 
-## Index des TP
+Le TP1 pose un principe de conception, l'injection de dépendances. À partir du TP2, **une même application, la « Calculatrice »** (somme, soustraction, produit, division, puis historique des opérations) est reprise et enrichie à chaque TP :
+
+1. **TP2** : une calculatrice en service web REST unique (JAX-RS, Tomcat).
+2. **TP3** : elle est découpée en deux microservices Spring Boot, `calcul-service` et `historique-service`, qui s'appellent en HTTP.
+3. **TP4** : on ajoute l'infrastructure Spring Cloud autour d'eux : annuaire Eureka, passerelle, appel par nom avec OpenFeign.
+4. **TP5** : la configuration sort des microservices pour être servie par un dépôt Git (Config Server).
+5. **TP6** : l'appel de `historique-service` vers `calcul-service` passe de HTTP/REST à gRPC.
+6. **TP7** : un assistant en langage naturel (Gemini) pilote ces mêmes microservices à travers le protocole MCP.
+
+## Navigation, du TP1 au TP7
+
+| TP | Objectif | Technologies principales | Résultat obtenu | Dossier |
+|---|---|---|---|---|
+| 1 | Comprendre l'inversion de contrôle et l'injection de dépendances | Java 17, Maven, Spring Framework | Les quatre façons d'assembler `IDao` / `IMetier` (manuelle, fichier de configuration, XML Spring, annotations), même résultat `21.0` | [TP1-MS](./TP1-MS/README.md) |
+| 2 | Exposer la calculatrice en service web REST | JAX-RS (Jersey), Tomcat 10.1, JSON | Service `RestWebApp` : quatre calculs et ressource `operations` (POST, GET, PUT, DELETE) | [TP2-MS](./TP2-MS/README.md) |
+| 3 | Passer au microservice et le diviser en deux | Spring Boot, REST, JSON | `calcul-service` (8081) et `historique-service` (8082) qui communiquent en HTTP | [TP3-MS](./TP3-MS/README.md) |
+| 4 | Découvrir, router et répartir les services | Spring Cloud : Eureka, Gateway, OpenFeign, LoadBalancer ; Swagger UI | Annuaire (8761), deux instances de calcul (8081, 8083), passerelle unique (8888) | [TP4-MS](./TP4-MS/README.md) |
+| 5 | Centraliser la configuration | Spring Cloud Config, Git, profils `dev` / `prod`, Actuator | `config-service` (9999) sur un dépôt Git, rechargement à chaud par `/actuator/refresh` | [TP5-MS](./TP5-MS/README.md) |
+| 6 | Remplacer HTTP par gRPC entre microservices | Spring gRPC, Protocol Buffers, Postman | `calcul-service` expose un serveur gRPC (ports 9091 / 9093), `historique-service` l'appelle en alternant les instances | [TP6-MS](./TP6-MS/README.md) |
+| 7 | Faire piloter les microservices par un LLM | Spring AI, MCP, Gemini | Agent `assistant-service` (8090) qui appelle 7 outils MCP derrière la passerelle ; voir ci-dessous | [TP7-MS](./TP7-MS/README.md) |
+
+## Du TP6 au TP7
+
+Le TP7 part du projet du TP6 et conserve ses cinq programmes : `eureka-service`, `config-service`, `calcul-service` (deux instances), `historique-service` et `gateway-service`. Leur API REST, le gRPC et la configuration centralisée sont conservés.
+
+| Repris du TP6 | Ajouté par le TP7 |
+|---|---|
+| Eureka, Config Server et dépôt de configuration (qui gagne des propriétés) | `assistant-service` (8090) : agent Spring AI branché sur Gemini, mémoire de conversation, `GET /chat` et `GET /outils` |
+| `calcul-service` : REST et gRPC inchangés | `calcul-service` devient aussi un **serveur MCP** : 4 outils (`somme`, `soustraction`, `produit`, `division`) |
+| `historique-service` : REST et appel gRPC vers le calcul inchangés | `historique-service` devient aussi un serveur MCP : 3 outils (`enregistrerOperation`, `listerOperations`, `lireOperation`) |
+| `gateway-service` et ses routes dynamiques | L'agent et les serveurs MCP sont atteints **par la passerelle** ; traces Spring AI activables à chaud |
+
+L'utilisateur n'appelle donc plus une API : il écrit en français (« Combien font 8 plus 2 ? », « Enregistre ce calcul dans l'historique »), le modèle choisit l'outil MCP, et l'appel gRPC du TP6 sert toujours à l'enregistrement dans l'historique. Les réponses d'un LLM ne sont pas déterministes ; les écarts constatés sont notés dans le [README du TP7](./TP7-MS/README.md).
+
+## À venir : TP7 avec Groq
+
+Une **seconde version du TP7 utilisant Groq** est prévue. C'est un travail à venir, distinct de la version Gemini : il n'est pas encore dans ce dépôt, et `TP7-MS` est uniquement la version Gemini, déjà réalisée.
+
+## Exécuter un TP
+
+Prérequis communs : JDK 17 ou plus, Maven 3.9+ (celui d'IntelliJ IDEA convient), Git, et les ports du TP libres. Les TP4 à TP7 réunissent plusieurs programmes dans un projet Maven ; les TP5 à TP7 lisent leur configuration dans le dépôt Git fourni dans `calculatrice-config-repo.zip`, à décompresser puis à indiquer par la variable `CONFIG_REPO_URI`. Le TP7 demande en plus une clé d'API Gemini dans la variable d'environnement `GEMINI_API_KEY` (jamais écrite dans le dépôt).
+
+    # exemple avec le TP7 (la procédure de chaque TP est dans son README)
+    git clone https://github.com/Amalkaraoud/Architecture-Microservices.git
+    cd Architecture-Microservices/TP7-MS
+    mvn clean package -DskipTests
+
+L'ordre de démarrage des programmes, les commandes détaillées, les captures et les résultats de validation sont dans le README de chaque TP (liens du tableau ci-dessus).
+
+## Index et dépôts d'origine
+
+Chaque TP existe aussi dans son dépôt d'origine ; les dossiers ici en sont des copies avec leur historique Git. Le TP7 provient du dépôt `TP7-MS-VGemini`.
 
 <!-- TP-INDEX:START -->
 | TP | Thème | Technologies | Dépôt d'origine |
@@ -14,118 +65,9 @@ Dépôt centralisé regroupant l'ensemble des travaux pratiques de la matière *
 | [TP3-MS](./TP3-MS) | REST : microservice « Calculatrice » avec Spring Boot | Java, Spring Boot | [Amalkaraoud/TP3-MS](https://github.com/Amalkaraoud/TP3-MS) |
 | [TP4-MS](./TP4-MS) | Spring Cloud : « Calculatrice » avec Eureka, Gateway et OpenFeign | Java, Spring Cloud, Eureka, Gateway, OpenFeign | [Amalkaraoud/TP4-MS](https://github.com/Amalkaraoud/TP4-MS) |
 | [TP5-MS](./TP5-MS) | Spring Cloud Config : configuration centralisée de la « Calculatrice » | Java, Spring Boot, Spring Cloud Config, Eureka, Gateway, Git | [Amalkaraoud/TP5-MS](https://github.com/Amalkaraoud/TP5-MS) |
+| [TP6-MS](./TP6-MS) | gRPC et Protocol Buffers : « Calculatrice » entre microservices | Java, Spring Boot, Spring gRPC, Protocol Buffers, Eureka, Gateway, Postman | [Amalkaraoud/TP6-MS](https://github.com/Amalkaraoud/TP6-MS) |
+| [TP7-MS](./TP7-MS) | Microservices agentiques : Spring AI, serveurs MCP et agent Gemini | Java, Spring Boot, Spring AI, MCP, Gemini, Eureka, Gateway | [Amalkaraoud/TP7-MS-VGemini](https://github.com/Amalkaraoud/TP7-MS-VGemini) |
 <!-- TP-INDEX:END -->
-
-Cliquer sur le nom d'un TP pour accéder à son dossier et à son README.
-
-## À la une : TP5 — Spring Cloud Config
-
-> **Dossier : [`TP5-MS/`](./TP5-MS)** · **README détaillé : [`TP5-MS/README.md`](./TP5-MS/README.md)** · Dépôt d'origine : [Amalkaraoud/TP5-MS](https://github.com/Amalkaraoud/TP5-MS)
-
-Le TP5 prolonge la « Calculatrice » du TP4 (Eureka, Spring Cloud Gateway, `calcul-service`, `historique-service`) en y ajoutant une **configuration centralisée**. Jusqu'au TP4, chaque microservice portait ses réglages dans son propre `application.properties` : modifier une limite imposait de toucher au code, de reconstruire et de redémarrer chaque instance. Désormais, un serveur de configuration lit ses fichiers dans un dépôt Git et les distribue aux microservices selon leur nom et leur profil.
-
-### Objectifs
-
-- Créer un serveur **Spring Cloud Config** (`config-service`, port 9999) adossé à un dépôt Git local, `calculatrice-config-repo`.
-- Transformer `calcul-service` et `historique-service` en **clients de configuration** (`spring.config.import`).
-- Observer l'ordre de priorité des sources : fichier par service et par profil, puis fichier par service, puis fichier commun.
-- Faire coexister deux instances du même service en profils **`dev`** et **`prod`** derrière la passerelle.
-- Recharger la configuration **à chaud**, sans redémarrage, par `POST /actuator/refresh` (`@RefreshScope`, `@ConfigurationProperties`).
-- Tracer chaque modification avec Git et comprendre le rôle du champ `version`.
-
-### Technologies
-
-| Outil | Rôle |
-|---|---|
-| Java 17, Maven (multi-module) | langage et construction |
-| Spring Boot 4.0.9 | socle des cinq modules |
-| Spring Cloud 2025.1.x | Config Server et Client, Netflix Eureka, Gateway, OpenFeign |
-| Spring Boot Actuator | points `health`, `env` et `refresh` |
-| Git | dépôt de configuration et historique des changements |
-
-### Architecture
-
-| Module | Port | Rôle |
-|---|---|---|
-| `eureka-service` | 8761 | annuaire des services (inchangé) |
-| `config-service` | 9999 | serveur de configuration (**nouveau**) |
-| `calcul-service` | 8081 et 8083 | opérations arithmétiques, client de configuration |
-| `historique-service` | 8082 | historique des opérations, client de configuration |
-| `gateway-service` | 8888 | passerelle (inchangée) |
-
-### Structure du dossier `TP5-MS/`
-
-    TP5-MS/
-    ├── README.md                       compte rendu détaillé du TP5
-    ├── pom.xml                         POM parent (5 modules)
-    ├── calculatrice-config-repo.zip    dépôt de configuration avec son .git (3 commits)
-    ├── screenshots/                    15 captures d'écran réelles
-    ├── eureka-service/
-    ├── config-service/
-    ├── calcul-service/
-    ├── historique-service/
-    └── gateway-service/
-
-### Accéder au projet et l'exécuter
-
-Prérequis : JDK 17, Maven, Git, et les ports 8761, 9999, 8081, 8083, 8082 et 8888 libres.
-
-    git clone https://github.com/Amalkaraoud/Architecture-Microservices.git
-    cd Architecture-Microservices/TP5-MS
-
-    # 1. Construire les cinq modules
-    mvn clean package -DskipTests
-
-    # 2. Reconstituer le dépôt de configuration (le zip contient son dossier .git)
-    unzip calculatrice-config-repo.zip -d <dossier-de-travail>
-
-Le serveur lit le dépôt de configuration à l'adresse définie par `spring.cloud.config.server.git.uri` dans [`config-service/src/main/resources/application.properties`](./TP5-MS/config-service/src/main/resources/application.properties). La valeur par défaut est `file:///C:/tp5-config/calculatrice-config-repo` (TP d'origine, sous Windows) ; elle peut être remplacée sans modifier le code par la variable d'environnement `CONFIG_REPO_URI` :
-
-    export CONFIG_REPO_URI=file:///chemin/absolu/vers/calculatrice-config-repo
-
-Démarrer ensuite les services **dans cet ordre**, chacun depuis son module :
-
-    # Eureka (8761), puis le serveur de configuration (9999)
-    mvn -pl eureka-service spring-boot:run
-    mvn -pl config-service spring-boot:run
-
-    # Deux instances de calcul-service avec des profils différents
-    mvn -pl calcul-service spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=dev"
-    mvn -pl calcul-service spring-boot:run -Dspring-boot.run.arguments="--server.port=8083 --spring.profiles.active=prod"
-
-    # historique-service (8082), puis la passerelle (8888)
-    mvn -pl historique-service spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=dev"
-    mvn -pl gateway-service spring-boot:run
-
-Vérifications utiles :
-
-    curl http://localhost:9999/calcul-service/default       # configuration servie, avec le champ "version"
-    curl http://localhost:8081/calcul/config                # configuration effective de l'instance 8081
-    curl -X POST http://localhost:8081/actuator/refresh     # rechargement à chaud
-
-### Liens directs
-
-- [README détaillé du TP5](./TP5-MS/README.md) : déroulement, résultats des tests et réponses aux questions
-- [POM parent](./TP5-MS/pom.xml)
-- [Serveur de configuration](./TP5-MS/config-service/src/main/java/com/exemple/config/ConfigServiceApplication.java)
-- [Dépôt de configuration (archive avec historique Git)](./TP5-MS/calculatrice-config-repo.zip)
-- [Captures d'écran](./TP5-MS/screenshots)
-
-### Aperçu des résultats
-
-| Console de `calcul-service` (8081, profil `dev`) | Historique du dépôt de configuration |
-|---|---|
-| ![Console de calcul-service en profil dev](./TP5-MS/screenshots/06-console-calcul-8081-dev.png) | ![git log du dépôt de configuration](./TP5-MS/screenshots/07-git-log-config-repo.png) |
-
-![Réponse du serveur de configuration pour calcul-service](./TP5-MS/screenshots/c5-requete-1.png)
-
-*Le serveur de configuration (port 9999) renvoie les sources de `calcul-service` par ordre de priorité, avec le champ `version` du dernier commit.*
-
-![Console de historique-service en profil dev](./TP5-MS/screenshots/05-console-historique-8082-dev.png)
-
-*`historique-service` interroge le serveur de configuration au démarrage (`Located environment`).*
-
-Les quinze captures sont commentées dans la [section 10 du README du TP5](./TP5-MS/README.md#10-captures-décran).
 
 ## Structure du dépôt
 
@@ -137,25 +79,14 @@ Les quinze captures sont commentées dans la [section 10 du README du TP5](./TP5
     ├── TP3-MS/
     ├── TP4-MS/
     ├── TP5-MS/
+    ├── TP6-MS/
+    ├── TP7-MS/
     ├── docs/
     ├── scripts/
     └── templates/
 <!-- TP-TREE:END -->
 
-Chaque dossier `TP<N>-MS` est autonome : il se compile et s'exécute indépendamment des autres.
-
-## Ajouter un nouveau TP
-
-    powershell -ExecutionPolicy Bypass -File .\scripts\new-tp.ps1 -Numero 5 -Titre "Titre du TP" -Tech "Java, Spring Boot"
-
-Le script crée le dossier et son README (depuis `templates/TP-README.md`), puis met à jour l'index ci-dessus. Détails : [docs/CONVENTIONS.md](./docs/CONVENTIONS.md).
-
-## Utilisation
-
-    git clone https://github.com/Amalkaraoud/Architecture-Microservices.git
-    cd Architecture-Microservices/TP1-MS
-
-Les instructions de compilation et d'exécution se trouvent dans le README de chaque TP.
+Chaque dossier `TP<N>-MS` est autonome : il se compile et s'exécute indépendamment des autres. Conventions et ajout d'un TP : [docs/CONVENTIONS.md](./docs/CONVENTIONS.md).
 
 ## Auteur
 

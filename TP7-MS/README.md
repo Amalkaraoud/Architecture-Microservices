@@ -2,7 +2,7 @@
 
 **Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
 Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
-Base : le TP6 ([Amalkaraoud/TP6-MS](https://github.com/Amalkaraoud/TP6-MS)), repris sans modification (REST, gRPC, Eureka, configuration, passerelle).
+Base : le TP6 ([`TP6-MS`](../TP6-MS/README.md), dépôt d'origine [Amalkaraoud/TP6-MS](https://github.com/Amalkaraoud/TP6-MS)), repris sans modification (REST, gRPC, Eureka, configuration, passerelle). [← Retour au README racine](../README.md)
 
 ## Objectif et apport par rapport au TP6
 
@@ -12,7 +12,7 @@ L'utilisateur n'appelle plus l'API : il écrit en français, et un LLM (Gemini) 
 - **Partie D** : un nouveau microservice **`assistant-service`** (port 8090) : Spring AI + Gemini, client MCP des deux serveurs, mémoire de conversation, `GET /chat` et `GET /outils`.
 - **Parties E et F** : traces DEBUG activées à chaud ; l'agent est routé par la passerelle, et les serveurs MCP sont atteints à travers elle (mode `STATELESS`).
 
-Réponses aux questions A à F et aux 11 questions de synthèse : **[REPONSES.md](REPONSES.md)**. Compte rendu du TP6 : dépôt TP6 ci-dessus.
+Réponses aux questions A à F et aux 11 questions de synthèse : **[REPONSES.md](REPONSES.md)**. Compte rendu du TP6 : [`TP6-MS/README.md`](../TP6-MS/README.md).
 
 | Programme | Port | Rôle |
 |---|---|---|

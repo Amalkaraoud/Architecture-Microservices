@@ -8,7 +8,8 @@ Ce dépôt centralise les travaux pratiques de la matière **Architecture Micros
 - **Autonomie** : chaque dossier contient un projet complet (code, `pom.xml`, configuration) qui se compile sans dépendre des autres dossiers.
 - **README obligatoire** dans chaque TP, construit à partir de `templates/TP-README.md`.
 - **Source de vérité** : `scripts/tps.json` liste les TP (numéro, titre, technologies, dépôt d'origine éventuel). L'index et l'arborescence du README principal en sont générés : ne pas les modifier à la main (blocs entre `<!-- TP-...:START/END -->`).
-- **TP1 à TP5** sont des copies fidèles des dépôts d'origine (historique Git inclus) : leur contenu n'est pas modifié ici.
+- **TP1 à TP7** sont des copies des dépôts d'origine (historique Git inclus). Seules exceptions : les liens vers un dépôt d'origine voisin, remplacés par des liens relatifs dans le TP7 (vers `TP6-MS`).
+- **TP7-MS** est la version Gemini du TP7. Une version Groq, prévue, sera ajoutée dans un dossier distinct.
 
 ## Ajouter un nouveau TP
 
