@@ -514,17 +514,6 @@ La configuration est portée par le code, à côté de la classe concernée : il
 
 **À retenir** : couplage faible (dépendre d'interfaces) → injection de dépendances (recevoir sa dépendance de l'extérieur) → inversion de contrôle (un conteneur crée et assemble les objets).
 
----
-
-## 9. Difficultés rencontrées
-
-- **Faute dans le nom d'un package** : le package `dao` avait été nommé `deo` à la création. Il a été corrigé avec *Refactor → Rename* avant d'écrire la moindre classe.
-- **Fichier parasite** : une image (`img.png`) avait été collée dans `src/main/java`. Elle a été sortie du code source.
-- **Commandes Git lancées dans le mauvais dossier** : `git init` a d'abord été exécuté depuis `C:\WINDOWS\System32`, ce que Windows a refusé (`Permission denied`), sans rien créer. Les commandes ont été relancées après un `cd` vers le dossier du projet.
-- **Dossier `.idea` non ignoré** : le premier `git status` montrait le dossier de configuration d'IntelliJ comme fichier à publier. Les lignes `.idea/` et `*.iml` ont été ajoutées au `.gitignore` avant le premier commit.
-- **Historiques différents** : le dépôt GitHub contenait déjà un README initial. Il a été fusionné avec `git pull origin main --allow-unrelated-histories` avant le premier `git push`.
-
----
 
 ## 10. Reproduire le projet
 
