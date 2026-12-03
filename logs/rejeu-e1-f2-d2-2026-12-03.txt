@@ -37,3 +37,14 @@ D.8 Q1 et Q7 : diagnostic
   L'enonce admet un texte variable et demande de noter ces ecarts ; le prompt n'a pas ete modifie.
 
 D.3 (rejeu 16:21) : question 9 avec conversation=autre -> 200 "Le résultat est 30." (18,3 s) ; la memoire "autre" est vide, l'agent retrouve donc le 10 par l'historique (trace lireOperation non capturee lors de ce rejeu ; comportement identique a la capture tp7-ide-17).
+
+=== Suite du 2026-12-03 (16:23-16:36, IntelliJ IDEA 2026.3, Windows) ===
+E.1 modele effectif : GET :8090/actuator/env/spring.ai.google.genai.chat.model
+  -> property.source = configserver:file:///C:/tmp/tp7-config/calculatrice-config-repo/assistant-service.properties
+  -> property.value  = gemini-2.5-flash   (capture tp7-ide-99)
+  Modele demande = GoogleGenAiChatOptions.getModel() ; champ "model" des traces = modelVersion renvoye par Google (bytecode spring-ai-google-genai 2.0.3).
+D.4 : phrase retiree, 7-Assistant-8090 relance 16:27, F.2 question 2 (conversation neuve) -> "8 plus 2 font 10." ; calcul-8081 : "MCP somme 8+2" present (tp7-ide-100, 101).
+  Phrase remise (1 occurrence, sha256 identique au depot), assistant relance 16:31, question 2 rejouee : meme reponse.
+E.1 retour INFO : commit 407f4d2 (DEBUG) -> refresh 16:32:39 ; commit 0486a1e (INFO) -> refresh 16:33:04 (tp7-ide-102) ;
+  console : "Refreshed keys : [config.client.version, logging.level.org.springframework.ai]" puis question sans dump DEBUG (tp7-ide-103).
+D.8 Q1/Q7 : enonce D.8 ("le texte exact varie" ; "Notez de tels ecarts ... observations attendues") -> ecarts notes, reponses observees conservees, prompt inchange.

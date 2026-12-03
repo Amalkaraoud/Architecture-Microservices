@@ -118,3 +118,6 @@ GET http://localhost:8090/chat?question=Enregistre la racine de 9&conversation={
 
 ### D.8 Q1 - diagnostic : meme question, conversation neuve (memoire vide)
 GET http://localhost:8090/chat?question=Bonjour, que sais-tu faire ?&conversation={{$random.uuid}}
+
+### E.1 - modele effectif : propriete et sources qui la fournissent (sans la cle)
+GET http://localhost:8090/actuator/env/spring.ai.google.genai.chat.model

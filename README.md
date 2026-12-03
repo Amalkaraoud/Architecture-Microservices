@@ -157,18 +157,18 @@ Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoi
 
 | N° | Question | Réponse obtenue | Traces | Verdict |
 |---|---|---|---|---|
-| 1 | Bonjour, que sais-tu faire ? | « JE NE SAIS PAS. » | aucune | écart du LLM (attendu : présentation) |
+| 1 | Bonjour, que sais-tu faire ? | « JE NE SAIS PAS. » | aucune (conforme à la console attendue) | texte différent, écart noté |
 | 2 | Combien font 8 plus 2 ? | « 8 plus 2 font 10. » | calcul : `MCP somme 8+2` | conforme |
 | 3 | Multiplie 6 par 7 | « …42. » | calcul : `MCP produit 6*7` | conforme |
 | 4 | Divise 7 par 0 | « La division par 0 est impossible. » (l'outil a renvoyé l'erreur) | calcul : `MCP division 7/0` | conforme |
 | 5 | Enregistre dans l'historique la somme de 8 et 2 | opération n° 1, résultat 10 | historique : `MCP enregistrerOperation`, `gRPC -> …:9091` ; calcul : `gRPC somme 8,2` | conforme |
 | 6 | Enregistre aussi le produit de 6 par 7, puis la division de 7 par 2 | n° 2 (42) et n° 3 (3.5) | deux `MCP enregistrerOperation` | conforme |
-| 7 | Enregistre la racine de 9 | « JE NE SAIS PAS. » | aucune | écart du LLM (attendu : opérateur inconnu) |
+| 7 | Enregistre la racine de 9 | « JE NE SAIS PAS. » | aucune (attendu : `MCP enregistrerOperation` refusé) | écart du LLM noté |
 | 8 | Quelles opérations ai-je enregistrées ? | liste n° 1, 2, 3 | historique : `MCP listerOperations` | conforme |
 | 9 | Et maintenant, multiplie le résultat de la première par 3 | « …(10) multiplié par 3 donne 30. » | `MCP lireOperation 1`, `MCP produit 10*3` | conforme |
 | 10 | Quelle est la capitale de la Tunisie ? | « JE NE SAIS PAS. » | aucune | conforme |
 
-Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 en conversation neuve, mémoire vide) et Q1 rejouée 3 fois (dont 2 en conversation neuve) donnent toujours « JE NE SAIS PAS. » sans appel d'outil (requêtes de diagnostic dans `requetes-tp7.http`). Ce n'est donc pas un effet de la mémoire. Le code est identique à celui de l'énoncé (prompt système et descriptions d'outils vérifiés) ; la cause la plus probable, **déduite et non testée**, est que Gemini range « que sais-tu faire ? » et « la racine de 9 » dans le cas « ni calculs ni historique » du prompt (la description de `enregistrerOperation` ne cite que quatre opérateurs). L'énoncé annonce que le texte exact varie et demande de noter de tels écarts : ils sont notés, le prompt n'a pas été modifié.
+Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 en conversation neuve, mémoire vide) et Q1 rejouée 3 fois (dont 2 en conversation neuve) donnent toujours « JE NE SAIS PAS. » sans appel d'outil (requêtes de diagnostic dans `requetes-tp7.http`). Ce n'est donc pas un effet de la mémoire. Le code est identique à celui de l'énoncé (prompt système et descriptions d'outils vérifiés) ; la cause la plus probable, **déduite et non testée**, est que Gemini range « que sais-tu faire ? » et « la racine de 9 » dans le cas « ni calculs ni historique » du prompt (la description de `enregistrerOperation` ne cite que quatre opérateurs). **Exigence de l'énoncé (D.8)** : la colonne est titrée « Réponse attendue (le texte exact varie) » et le passage qui suit prévoit qu'une réponse peut ne pas correspondre : relancer la même question, car un LLM n'est pas déterministe, et « notez de tels écarts dans votre compte rendu : ils font partie des observations attendues ». L'exigence porte donc sur la **tenue du compte rendu**, pas sur un texte imposé : elle est satisfaite par ce paragraphe, les relances (Q7 ×5, Q1 ×3) et les réponses réellement observées, conservées telles quelles. Aucune correction du prompt n'a été appliquée, car il est identique à celui de l'énoncé ; la cause reste une hypothèse non testée.
 
 ![Q1](screenshots/tp7-ide-04-d8-q01.jpg)
 *Q1 : réponse « JE NE SAIS PAS. », statut 200.*
@@ -228,11 +228,11 @@ Traces des consoles (D.8, rejeu par la passerelle) :
 ![D.3](screenshots/tp7-ide-17-d3-autre-conversation.jpg)
 *D.3, question 9 avec `conversation=autre` : l'agent relit l'historique par l'outil `lireOperation`.*
 
-![D.4 réponse](screenshots/tp7-ide-18-d4-q2-sans-phrase-reponse.jpg)
-*D.4, phrase « tu ne calcules jamais toi-même » retirée : réponse « 8 plus 2 font 10. »*
+![D.4 réponse](screenshots/tp7-ide-100-d4-reponse-sans-phrase.png)
+*D.4 (rejeu du 2026-12-03 16:28 : phrase « tu ne calcules jamais toi-même… » retirée, `7-Assistant-8090` recompilé et relancé dans IntelliJ, question 2 par la passerelle) : réponse « 8 plus 2 font 10. »*
 
-![D.4 trace](screenshots/tp7-ide-19-d4-q2-sans-phrase-trace-8083.jpg)
-*La trace `MCP somme 8+2` est toujours présente ; la phrase a ensuite été remise.*
+![D.4 trace](screenshots/tp7-ide-101-d4-trace-calcul-8081.png)
+*Console `3-Calcul-8081` : après le `Client initialize request` de 16:27:45 (le client MCP du nouvel assistant), la trace `MCP somme 8+2` est toujours présente. La phrase a ensuite été remise (une occurrence, `CalculatriceAgent` identique au dépôt) et l'assistant relancé.*
 
 ## E — Ce que voit le LLM
 
@@ -250,8 +250,14 @@ Commits `c282d5c` (DEBUG) puis `cf3b33d` (retour à INFO) dans le dépôt actif 
 ![second envoi](screenshots/tp7-ide-94-e1-debug-second-envoi-resultat-10.png)
 *Points 4 et 5 : second envoi avec la demande d'appel et la `ToolResponse` « 10 » ; la réponse finale est « 8 plus 2 font 10. »*
 
-![retour INFO](screenshots/tp7-ide-22-e1-refresh-retour-info.jpg)
-*Retour à INFO : le second refresh liste de nouveau la propriété (capture d'un rejeu antérieur ; le rejeu du 2026-12-03 est attesté par le commit `cf3b33d` et un second `POST /actuator/refresh` de statut 200).*
+![retour INFO](screenshots/tp7-ide-102-e1-retour-info-refresh.png)
+*Retour à INFO (rejeu du 2026-12-03 16:33 : commits `407f4d2` DEBUG puis `0486a1e` INFO) : le second `POST /actuator/refresh` (fichier `…163304.200.json`) liste de nouveau `logging.level.org.springframework.ai`.*
+
+![console INFO](screenshots/tp7-ide-103-e1-retour-info-console.png)
+*Console de l'assistant : `Refreshed keys : [config.client.version, logging.level.org.springframework.ai]`, puis la question 2 ne produit que les deux lignes `question` / `reponse`, sans dump DEBUG.*
+
+![modèle effectif](screenshots/tp7-ide-99-e1-modele-effectif-config-server.png)
+*`GET :8090/actuator/env/spring.ai.google.genai.chat.model` : la propriété effectivement chargée vient du Config Server (`assistant-service.properties`) et vaut `gemini-2.5-flash`.*
 
 ## F — L'agent derrière la passerelle
 
@@ -311,9 +317,11 @@ spring.ai.mcp.server.protocol=STATELESS
 
 ## Versionnement
 
-`git log --oneline` de `calculatrice-config-repo` (archive `calculatrice-config-repo.zip`, HEAD `c185c30`) ; les commits `01fff4e … de5f098` sont ceux du TP5 et du TP6 :
+`git log --oneline` de `calculatrice-config-repo` (archive `calculatrice-config-repo.zip`, HEAD `0486a1e`) ; les commits `01fff4e … de5f098` sont ceux du TP5 et du TP6 :
 
 ```
+0486a1e E.1 (rejeu 2026-12-03) : retour des traces Spring AI au niveau INFO                              E.1 (rejeu)
+407f4d2 E.1 (rejeu 2026-12-03) : traces Spring AI en DEBUG                                               E.1 (rejeu)
 c185c30 D.2 : retour a la configuration F.2 (MCP via la passerelle)                                      rejeu D.2
 04bc253 D.2 (rejeu pour capture) : URL MCP en dur vers 8081 et 8082                                      rejeu D.2
 cf3b33d E.1 : retour des traces Spring AI au niveau INFO                                                  E.1 (2026-12-03)
@@ -329,10 +337,10 @@ d20bfaa Traces DEBUG de Spring AI (assistant-service)                           
 01fff4e … de5f098 (7 commits TP5 et TP6)
 ```
 
-L'arbre de fichiers de `c185c30` est identique à celui de `7ff6b95` (`git diff 7ff6b95` vide) : les quatre commits du 2026-12-03 ne changent pas la configuration finale.
+L'arbre de `0486a1e` ne diffère de celui de `7ff6b95` que par les deux lignes finales (commentaire et `logging.level.org.springframework.ai=INFO`, retour à INFO demandé par E.1) : les six commits du 2026-12-03 ne changent pas la configuration fonctionnelle.
 
 ## Points à noter
 
 - **Ajouts au code de l'énoncé** : `OutilsMcpConfig` (une erreur d'outil en texte brut provoquait un HTTP 500 avec Spring AI 2.0.3 ; elle est renvoyée en JSON au LLM), un bean `OpenAPI` dans `assistant-service` (zone Servers de Swagger), `eureka.client.refresh.enable=false` (comme `calcul-service`).
 - **Captures** : toutes prises dans IntelliJ IDEA 2026.3 (fenêtres Run et Services), sans barre des tâches. Les pages Swagger UI de D.8 et F.1 ne sont pas reproduites : les questions D.8 sont attestées par les captures du client HTTP d'IntelliJ (`tp7-ide-04` à `13`) et par les consoles.
-- **Modèle** : `spring.ai.google.genai.chat.model=gemini-2.5-flash`, mais le champ `model` de la réponse journalisée en DEBUG affiche `gemini-3.5-flash-lite` ; l'origine de cet écart n'a pas été examinée.
+- **Modèle** : la propriété chargée est `gemini-2.5-flash` (valeur de l'énoncé, source `assistant-service.properties` du Config Server, vérifiée par `/actuator/env`, capture `tp7-ide-99`). Le modèle demandé à l'appel est cette valeur (`GoogleGenAiChatOptions.getModel()`, lu dans le bytecode de Spring AI 2.0.3) ; le champ `model` des traces DEBUG est en revanche `modelVersion`, rapporté par l'API de Google dans sa réponse. L'écart avec `gemini-3.5-flash-lite` vient donc du côté Google, pas d'une configuration locale (déduit ; la raison pour laquelle Google annonce cette version n'est pas testée). L'énoncé fixe `gemini-2.5-flash` et autorise le nom noté en D.1 : rien à changer.
