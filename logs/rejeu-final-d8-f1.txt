@@ -1,0 +1,25 @@
+Rejeu du 2026-12-03 (15:40-15:48, UTC+1) dans IntelliJ IDEA 2026.3.0.1, client HTTP de requetes-tp7.http.
+Sept configurations lancees depuis l'IDE ; GEMINI_API_KEY lue dans l'environnement Windows (aucune cle dans .run/ ni dans le depot).
+
+D.8 (conversation tp7, appels reels a Gemini gemini-2.5-flash) :
+Q1  HTTP 200  8,1 s  "JE NE SAIS PAS."
+Q2  HTTP 200  4,3 s  "8 plus 2 font 10."
+Q3  HTTP 200  10,0 s "6 multiplié par 7 font 42."
+Q4  HTTP 200  1,9 s  "La division par 0 est impossible."   (console assistant : Error calling tool ... Division par 0 impossible)
+Q5  HTTP 200  17,0 s "L'opération a bien été enregistrée sous le numéro 1, avec pour résultat 10."
+Q6  HTTP 200  12,8 s "Le produit de 6 par 7 a été enregistré sous le numéro 2 (résultat : 42), et la division de 7 par 2 a été enregistrée sous le numéro 3 (résultat : 3,5)."
+Q7  HTTP 200  10,4 s "JE NE SAIS PAS."
+Q8  HTTP 200  12,7 s liste n°1 somme 8+2=10.0, n°2 produit 6*7=42.0, n°3 division 7/2=3.5
+Q9  HTTP 200  11,1 s "10 multiplié par 3 font 30."
+Q10 HTTP 200  3,8 s  "JE NE SAIS PAS."
+
+Traces MCP relevees dans les consoles :
+ calcul 8081 : MCP somme 8+2, MCP produit 6*7, gRPC somme 8,2, gRPC division 7,2, MCP produit 10*3
+ calcul 8083 : MCP division 7/0, gRPC produit 6,7
+ historique 8082 : MCP enregistrerOperation somme 8 2 / produit 6 7 / division 7 2 (gRPC -> :9091, :9093, :9091), MCP listerOperations, MCP lireOperation 1
+
+F.1 (par la passerelle :8888) :
+N1 GET /assistant-service/outils            200  liste des outils (division, produit, somme, soustraction, enregistrerOperation, lireOperation, ...)
+N2 GET /assistant-service/chat (12 moins 5) 200  "12 moins 5 font 7."
+N3 GET /assistant-service/chat (enregistre) 200  "L'opération a bien été enregistrée sous le numéro 4."
+N4 GET /historique-service/operations/4     200  {"id":4,"operateur":"soustraction","a":12,"b":5,"resultat":7.0}
