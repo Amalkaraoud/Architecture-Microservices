@@ -150,14 +150,14 @@ Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoi
 ![outils](screenshots/tp7-ide-25-f1-outils.jpg)
 *`GET /outils` : les sept outils découverts par `tools/list`.*
 
-### D.8 — Dix questions (vrais appels à Gemini, conversation `tp7`)
+### D.8 — Dix questions (vrais appels à Gemini, conversation `tp7`, rejouées le 2026-12-03 : [`logs/rejeu-final-d8-f1.txt`](logs/rejeu-final-d8-f1.txt))
 
 | N° | Question | Réponse obtenue | Traces | Verdict |
 |---|---|---|---|---|
 | 1 | Bonjour, que sais-tu faire ? | « JE NE SAIS PAS. » | aucune | écart du LLM (attendu : présentation) |
 | 2 | Combien font 8 plus 2 ? | « 8 plus 2 font 10. » | calcul : `MCP somme 8+2` | conforme |
 | 3 | Multiplie 6 par 7 | « …42. » | calcul : `MCP produit 6*7` | conforme |
-| 4 | Divise 7 par 0 | « Erreur : Division par 0 impossible » | calcul : `MCP division 7/0` | conforme |
+| 4 | Divise 7 par 0 | « La division par 0 est impossible. » (l'outil a renvoyé l'erreur) | calcul : `MCP division 7/0` | conforme |
 | 5 | Enregistre dans l'historique la somme de 8 et 2 | opération n° 1, résultat 10 | historique : `MCP enregistrerOperation`, `gRPC -> …:9091` ; calcul : `gRPC somme 8,2` | conforme |
 | 6 | Enregistre aussi le produit de 6 par 7, puis la division de 7 par 2 | n° 2 (42) et n° 3 (3.5) | deux `MCP enregistrerOperation` | conforme |
 | 7 | Enregistre la racine de 9 | « JE NE SAIS PAS. » | aucune | écart du LLM (attendu : opérateur inconnu) |
