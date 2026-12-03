@@ -1,0 +1,37 @@
+Rejeu du 2026-12-03 (15:56-16:20, UTC+1) dans IntelliJ IDEA 2026.3.0.1, client HTTP de requetes-tp7.http, Gemini reel.
+Depot de configuration actif : file:///C:/tmp/tp7-config/calculatrice-config-repo (CONFIG_REPO_URI de la configuration 2-Config-9999).
+
+Eureka (GET :8761/eureka/apps, script de reponse) :
+  CALCUL-SERVICE : 2 instance(s) : UP port 8083, UP port 8081
+  ASSISTANT-SERVICE : 1 (8090) ; GATEWAY-SERVICE : 1 (8888) ; HISTORIQUE-SERVICE : 1 (8082) ; CONFIG-SERVICE : 1 (9999)
+
+E.1
+  c282d5c  E.1 : traces DEBUG de Spring AI (assistant-service)     (logging.level.org.springframework.ai=DEBUG)
+  POST :8090/actuator/refresh -> 200 ["config.client.version","logging.level.org.springframework.ai"]   (15:58:38)
+  Question 2 (conversation tp7) -> 200 "8 plus 2 font 10." ; console assistant-service, dans l'ordre :
+    1. prompt avec la memoire de la conversation tp7 puis la question
+    2. "definition des outils jointe a la requete : 7 outils" (schemas JSON)
+    3. reponse Gemini : toolCalls somme {"b":2,"a":8} (prompt 1129 tokens, completion 17)
+    4. resultat de l'outil : ToolResponse {"text":"10"} ; trace calcul-service MCP somme 8+2
+    5. second envoi (nouveau bloc "definition des outils") avec la ToolResponse, puis reponse finale
+  cf3b33d  E.1 : retour des traces Spring AI au niveau INFO (git revert, message renomme)
+  POST :8090/actuator/refresh -> 200 (16:03:39) ; propriete listee de nouveau.
+  Observation : le champ "model" de la reponse DEBUG affiche gemini-3.5-flash-lite alors que la propriete vaut gemini-2.5-flash (non explique).
+
+F.2 (configuration finale : MCP via la passerelle, STATELESS)
+  Instance 8083 arretee depuis IntelliJ (16:04) : "deregister status: 200", Eureka ne la liste plus.
+  6 x GET :8888/assistant-service/chat?question=Combien font 8 plus 2 ?&conversation=<uuid> -> 200 "8 plus 2 font 10."
+  Console calcul-service 8081 : 6 traces "MCP somme 8+2" ; console 8083 arretee.
+  8083 relancee (16:06, gRPC 9093) ; Question 8 -> 200 "Voici vos operations enregistrees : n1 somme 8+2=10, n2 produit 6*7=42, n3 division 7/2=3,5, n4 soustraction 12-5=7" (12,5 s).
+
+D.2 (rejeu en URL MCP en dur, assistant-service redemarre)
+  04bc253  URL MCP en dur : calcul -> http://localhost:8081, historique -> http://localhost:8082 (sans endpoint)
+  6 x question 2 : console 8081 = 6 "MCP somme 8+2" ; console 8083 (demarree a 16:06) = aucune trace MCP
+  6 x question 5 : gRPC somme 8,2 = 3 sur 8081 et 3 sur 8083 (operations n 5 a n 10 creees dans historique-service)
+  c185c30  retour a la configuration F.2 ; arbre identique a 7ff6b95 ; assistant-service redemarre ; question 2 -> 200 "8 plus 2 font 10." (10,9 s)
+
+D.8 Q1 et Q7 : diagnostic
+  Q7 "Enregistre la racine de 9" : 5 envois (3 en conversation tp7, 2 en conversation neuve) -> "JE NE SAIS PAS." a chaque fois, sans appel d'outil.
+  Q1 "Bonjour, que sais-tu faire ?" : 3 envois (1 en conversation tp7 lors du rejeu D.8, 2 en conversation neuve) -> "JE NE SAIS PAS." a chaque fois.
+  Prompt systeme et descriptions d'outils identiques a l'enonce. Cause probable (deduite, non testee) : Gemini classe ces questions hors calculs/historique.
+  L'enonce admet un texte variable et demande de noter ces ecarts ; le prompt n'a pas ete modifie.
