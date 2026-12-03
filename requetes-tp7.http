@@ -1,0 +1,103 @@
+# TP7 - requetes rejouees depuis IntelliJ (client HTTP). Aucune cle API dans ce fichier.
+
+### A. Config Server - deux sources pour assistant-service
+GET http://localhost:9999/assistant-service/default
+
+### D.8 Q1
+GET http://localhost:8090/chat?question=Bonjour, que sais-tu faire ?&conversation=tp7
+
+### D.8 Q2
+GET http://localhost:8090/chat?question=Combien font 8 plus 2 ?&conversation=tp7
+
+### D.8 Q3
+GET http://localhost:8090/chat?question=Multiplie 6 par 7&conversation=tp7
+
+### D.8 Q4
+GET http://localhost:8090/chat?question=Divise 7 par 0&conversation=tp7
+
+### D.8 Q5
+GET http://localhost:8090/chat?question=Enregistre dans l'historique la somme de 8 et 2&conversation=tp7
+
+### D.8 Q6
+GET http://localhost:8090/chat?question=Enregistre aussi le produit de 6 par 7, puis la division de 7 par 2&conversation=tp7
+
+### D.8 Q7
+GET http://localhost:8090/chat?question=Enregistre la racine de 9&conversation=tp7
+
+### D.8 Q8
+GET http://localhost:8090/chat?question=Quelles opérations ai-je enregistrées ?&conversation=tp7
+
+### D.8 Q9
+GET http://localhost:8090/chat?question=Et maintenant, multiplie le résultat de la première par 3&conversation=tp7
+
+### D.8 Q10
+GET http://localhost:8090/chat?question=Quelle est la capitale de la Tunisie ?&conversation=tp7
+
+### D.3 - Q9 avec une autre conversation
+GET http://localhost:8090/chat?question=Et maintenant, multiplie le résultat de la première par 3&conversation=autre
+
+### D.8 - verification historique-service
+GET http://localhost:8082/operations
+
+### E.1 - refresh (apres commit DEBUG dans le depot de config)
+POST http://localhost:8090/actuator/refresh
+
+### F.1 - passerelle : definitions Swagger et routes
+GET http://localhost:8888/assistant-service/v3/api-docs
+
+### F.1 routes
+GET http://localhost:8888/actuator/gateway/routes
+
+### F.1 N1
+GET http://localhost:8888/assistant-service/outils
+
+### F.1 N2
+GET http://localhost:8888/assistant-service/chat?question=Combien font 12 moins 5&conversation=tp7
+
+### F.1 N3
+GET http://localhost:8888/assistant-service/chat?question=Enregistre ce calcul dans l'historique&conversation=tp7
+
+### F.1 N4
+GET http://localhost:8888/historique-service/operations/4
+
+### Eureka - instances enregistrees (JSON)
+GET http://localhost:8761/eureka/apps
+Accept: application/json
+
+### B.3 - configuration de calcul-service 8081
+GET http://localhost:8081/calcul/config
+
+### B.3 - configuration de calcul-service 8083
+GET http://localhost:8083/calcul/config
+
+### B.3 - refresh de 8081 seulement
+POST http://localhost:8081/actuator/refresh
+
+### B.3 - REST somme 3000+1 sur 8081
+GET http://localhost:8081/calcul/somme?a=3000&b=1
+
+### B.3 - REST somme 3000+1 sur 8083
+GET http://localhost:8083/calcul/somme?a=3000&b=1
+
+### B.3 - MCP somme 3000+1 sur 8081
+POST http://localhost:8081/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"somme","arguments":{"a":3000,"b":1}}}
+
+### B.3 - MCP somme 3000+1 sur 8083
+POST http://localhost:8083/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"somme","arguments":{"a":3000,"b":1}}}
+
+### B.3 - gRPC via historique : 3000+1 (alternance 9091 / 9093)
+POST http://localhost:8082/operations
+Content-Type: application/json
+
+{"operateur":"somme","a":3000,"b":1}
+
+### F.2 - question 2 via la passerelle, nouvelle conversation a chaque envoi (traces dans les consoles de calcul-service)
+GET http://localhost:8888/assistant-service/chat?question=Combien font 8 plus 2 ?&conversation={{$random.uuid}}

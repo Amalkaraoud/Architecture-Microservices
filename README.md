@@ -18,22 +18,22 @@ Le TP6 (Spring Cloud, Config Server, Eureka, passerelle, gRPC) est conservé tel
 | E | Traces DEBUG de Spring AI, activées et retirées à chaud par `POST /actuator/refresh` | dépôt de configuration |
 | F | L'agent derrière la passerelle (Swagger, route dynamique) ; serveurs MCP atteints **à travers la passerelle** ; mode **STATELESS** | `gateway-service`, dépôt de configuration |
 
-Versions : Spring Boot **4.0.9**, Spring Cloud **2025.1.2**, Spring gRPC **1.0.3**, Spring AI **2.0.3** (dernière 2.0.x au moment du TP, via le BOM `spring-ai-bom`), modèle Gemini `gemini-2.5-flash`, température 0,2. Les poms déclarent Java 17 ; l'exécution a été faite avec un JDK 21.
+Versions : Spring Boot **4.0.9**, Spring Cloud **2025.1.2**, Spring gRPC **1.0.3**, Spring AI **2.0.3** (dernière 2.0.x au moment du TP, via le BOM `spring-ai-bom`), modèle Gemini `gemini-2.5-flash`, température 0,2. Les poms déclarent Java 17 ; l'exécution dans IntelliJ s'est faite avec le JDK Eclipse Adoptium 17.0.20.
 
-**Ce qui a été réellement exécuté** (pile complète de sept programmes, vrais appels à l'API Gemini, 2 décembre 2026) : tout le tableau D.8, les expériences D.2, D.3, D.4, la question B.3, E.1 en DEBUG, F.1 et F.2 (404, essai STREAMABLE, STATELESS, arrêt/relance de 8083). Les captures de ce compte rendu sont des **rendus fidèles des sorties réelles** (réponses HTTP et lignes de console) ; elles n'ont pas été prises dans la fenêtre Swagger UI (voir section 12, écart n° 7).
+**Ce qui a été réellement exécuté.** Tout a été rejoué le 3 décembre 2026 dans **IntelliJ IDEA 2026.3.0.1 (build IU-263.7307.353, licence éducation activée)** : les sept programmes sont lancés par des configurations d'exécution du dossier `.run/`, et toutes les requêtes sont envoyées par le **client HTTP intégré** à partir du fichier [`requetes-tp7.http`](requetes-tp7.http) (30 requêtes, sans clé). Les appels à Gemini sont réels. Toutes les captures `screenshots/tp7-ide-*.jpg` sont des captures d'écran de cette fenêtre IntelliJ (consoles de la fenêtre Run, réponses de la fenêtre Services) ; ce sont des JPEG pleine résolution, sauf les captures 16, 18, 19, 22 et 38 à 45, prises à demi-résolution. Les anciennes captures du TP6 ont été supprimées du dépôt par l’auteure (commit « Delete screenshots directory ») ; le compte rendu `docs/README-TP6.md` y fait encore référence. Exécutés : tout le tableau D.8, D.2, D.3, D.4, la question B.3, E.1 en DEBUG, F.1, F.2 (404, essai STREAMABLE, STATELESS, arrêt/relance de 8083). Le client HTTP d'IntelliJ n'affiche pas la fenêtre Swagger UI (navigateur) : F.1 est vérifié par les définitions `v3/api-docs` et `actuator/gateway/routes` (voir section 12, écart n° 7).
 
 ### Tableau de validation
 
 | Consigne de l'énoncé | Résultat | Preuve |
 |---|---|---|
-| B.4 : 4 outils enregistrés, REST et gRPC inchangés | Conforme | capture 1 |
-| C.3 : 3 outils enregistrés | Conforme | capture 1 |
-| B.3 : limite 5000 sur 8081 seule, appliquée à REST, gRPC et MCP sans redémarrage | Conforme (vérifié, section 6) | `logs/b3-limite-5000.txt` |
-| D.8 : dix questions avec traces | 8 conformes sur 10 ; 2 écarts du LLM (Q1, Q7), documentés | captures 6 à 10 |
-| D.2, D.3, D.4 | Exécutés ; D.3 et D.4 diffèrent de l'attendu (section 8) | captures 11 à 13 |
-| E.1 : DEBUG à chaud, 5 éléments retrouvés dans l'ordre | Conforme (avec un ajout de code, écart n° 2) | capture 14 |
-| F.1 : Swagger, 5 routes, 4 requêtes | Conforme (avec un bean `OpenAPI`, écart n° 3) | capture 15 |
-| F.2 : 404, rôle de `endpoint`, STREAMABLE puis STATELESS | Reproduit et documenté | captures 16 à 19 |
+| B.4 : 4 outils enregistrés, REST et gRPC inchangés | Conforme (démarrage et `/outils`) | captures 1, 2, 25 |
+| C.3 : 3 outils enregistrés | Conforme | captures 1, 25 |
+| B.3 : limite 5000 sur 8081 seule, appliquée à REST, gRPC et MCP sans redémarrage | Conforme (rejoué dans IntelliJ, section 6) | captures 36 à 45, `logs/b3-limite-5000.txt` |
+| D.8 : dix questions avec traces | 8 conformes sur 10 ; 2 écarts du LLM (Q1, Q7), documentés | captures 4 à 14 |
+| D.2, D.3, D.4 | Exécutés ; D.3 et D.4 diffèrent de l'attendu (section 8) | captures 15 à 19 |
+| E.1 : DEBUG à chaud, 5 éléments retrouvés dans l'ordre | Conforme (avec un ajout de code, écart n° 2) | captures 20 à 22 |
+| F.1 : Swagger, 5 routes, 4 requêtes | Conforme (avec un bean `OpenAPI`, écart n° 3) | captures 23 à 28 |
+| F.2 : 404, rôle de `endpoint`, STREAMABLE puis STATELESS | Reproduit et documenté | captures 29 à 35 |
 | Archive du dépôt de configuration avec `.git` | Fournie, aux 7 commits antérieurs (TP5 et TP6) + 8 du TP7 | `calculatrice-config-repo.zip` |
 | Aucune clé d'API dans les fichiers, les deux dépôts, les logs, les captures | Vérifié (section 13) | contrôles listés |
 
@@ -68,9 +68,11 @@ JDK 17 minimum (21 utilisé), Maven 3.9+, accès Internet, une clé d'API Gemini
 ├── gateway-service/                 passerelle (8888) ; swagger : 3e entrée assistant-service
 ├── assistant-service/               agent Spring AI / Gemini (8090)  [nouveau]
 ├── calculatrice-config-repo.zip     dépôt de configuration avec son dossier .git (15 commits)
-├── screenshots/                     captures tp7-01 à tp7-19 (et tp6-01 à tp6-24)
+├── screenshots/                     captures IntelliJ tp7-ide-00 à tp7-ide-45 (les captures du TP6 ont été retirées du dépôt par l’auteure)
 ├── logs/                            journaux bruts utiles (DEBUG E.1, 404, session MCP, B.3)
 ├── docs/README-TP6.md               compte rendu du TP6
+├── .run/                            configurations d'exécution IntelliJ des sept programmes (sans clé)
+├── requetes-tp7.http                requêtes rejouées dans le client HTTP d'IntelliJ (sans clé)
 └── README.md
 ```
 
@@ -137,9 +139,14 @@ Fichiers : `calcul-service/pom.xml` (propriété `spring-ai.version` 2.0.3, BOM 
 
 ### B.4 — Vérification du démarrage
 
-![Capture 1 : sept consoles et lignes de démarrage MCP](screenshots/tp7-01-sept-consoles-started-on-port.png)
+![IntelliJ IDEA 2026.3.0.1](screenshots/tp7-ide-00-about-intellij.jpg)
 
-**Capture 1** — consigne : dans chaque console, `Located environment: name=calcul-service, profiles=[default]`, ligne des outils enregistrés, Tomcat, gRPC. Observé : `Located environment` (version `7ff6b95`), `Registered tools: 4` (calcul-service) et `Registered tools: 3` (historique-service), `Tomcat started on port 8081`, `gRPC Server started, listening on … 9091`, REST et gRPC inchangés. Le message est émis par `McpServerStatelessAutoConfiguration` : la capture est celle de la configuration finale (STATELESS).
+*Action :* Help > About dans IntelliJ. *Consigne vérifiée :* les captures proviennent bien d'IntelliJ IDEA 2026.3. *Résultat observé :* IntelliJ IDEA 2026.3.0.1, build IU-263.7307.353.
+
+![historique-service démarré sur 8082](screenshots/tp7-ide-01-historique-8082-demarre.jpg)
+![assistant-service démarré sur 8090](screenshots/tp7-ide-02-assistant-8090-demarre.jpg)
+
+**Captures 1 et 2** (B.4, C.3, D) — *Action :* redémarrage de `historique-service` puis d'`assistant-service` par le bouton « Rerun » de la fenêtre Run. *Consigne vérifiée :* chaque console montre `Tomcat started on port …`, l'inscription Eureka et `Started …Application`. *Résultat observé :* `Tomcat started on port 8082` / `8090`, `registration status: 204`, `Started HistoriqueServiceApplication in 9.116 seconds` et `Started AssistantServiceApplication in 9.988 seconds`. Les sept onglets de la fenêtre Run (Config-9999, Calcul-8081, Calcul-8083, Historique-8082, Gateway-8888, Assistant-8090) sont visibles et en cours d'exécution ; les ports des autres programmes sont corroborés par les captures 24 (routes de la passerelle, `management.port`) et par les traces des consoles 8081 et 8083 (captures 15, 16, 31, 32). Le message « Registered tools » est émis par `McpServerStatelessAutoConfiguration` (configuration finale STATELESS). La bannière « Lombok requires enabled annotation processing » est une notification d'IDE sans effet sur l'exécution.
 
 ### Questions B
 
@@ -153,6 +160,21 @@ REST  GET :8081/calcul/somme?a=3000&b=1        -> 3001 [HTTP 200]       (8083 : 
 MCP   POST :8081/mcp somme {3000,1}            -> "3001", isError false (8083 : isError true, même message)
 gRPC  (via historique POST /operations 3000+1) -> 201 (9091, instance 8081) puis 400 (9093, instance 8083), en alternance
 ```
+
+Captures de cette expérience rejouée dans IntelliJ (config du dépôt modifiée dans l'arbre de travail, non commitée ; sections 12, écart n° 10) :
+
+![POST refresh 8081](screenshots/tp7-ide-38-b3-refresh-8081.jpg)
+![config 8081 : 5000](screenshots/tp7-ide-36-b3-config-8081.jpg)
+![config 8083 : 2000](screenshots/tp7-ide-37-b3-config-8083.jpg)
+![REST 8081 : 3001](screenshots/tp7-ide-39-b3-rest-8081-3001.jpg)
+![REST 8083 : refus](screenshots/tp7-ide-40-b3-rest-8083-refus.jpg)
+![MCP 8081 : 3001](screenshots/tp7-ide-41-b3-mcp-8081-3001.jpg)
+![MCP 8083 : refus](screenshots/tp7-ide-42-b3-mcp-8083-refus.jpg)
+![gRPC historique : 201](screenshots/tp7-ide-43-b3-grpc-historique-201.jpg)
+![gRPC historique : 400](screenshots/tp7-ide-44-b3-grpc-historique-400.jpg)
+![refresh : retour à 2000](screenshots/tp7-ide-45-b3-refresh-retour-2000.jpg)
+
+*Action :* `POST :8081/actuator/refresh` après passage de `calcul.max-operande` à 5000, puis REST, MCP et gRPC avec 3000 + 1 ; limite remise à 2000 et rafraîchie. *Consigne vérifiée :* limite appliquée à 8081 seule, sans redémarrage, aux trois accès. *Résultat observé :* 8081 `maxOperande 5000`, 8083 `2000` ; REST 3001 (8081) contre 400 « operande hors limite (max 2000) » (8083) ; MCP 8081 « 3001 », MCP 8083 `isError true` ; gRPC via `POST :8082/operations` : 400 puis 201 (id 2, résultat 3001.0) en alternance 9093 / 9091 ; le refresh final liste `calcul.max-operande` et la limite revient à 2000.
 
 Les trois accès (REST, gRPC, MCP) acceptent donc 3000 + 1 sur l'instance rafraîchie, sans redémarrage (`logs/b3-limite-5000.txt`). *Organisation qui n'écrit la limite qu'une fois* : déplacer la vérification dans `Calculatrice` (ou une classe `@ConfigurationProperties` `@RefreshScope` partagée, comme `HistoriqueParams` au TP5) ; les trois adaptateurs ne feraient plus que traduire l'exception `IllegalArgumentException` dans leur langage.
 
@@ -171,21 +193,19 @@ Fichiers : `HistoriqueTools.java` (outils `enregistrerOperation`, `listerOperati
 
 Fichiers : `AssistantServiceApplication`, `agent/CalculatriceAgent.java` (prompt système de l'énoncé, `MessageChatMemoryAdvisor`, outils MCP), `controller/AssistantController.java` (`GET /chat?question=&conversation=tp7`, `GET /outils`), `config/OutilsMcpConfig.java` (ajout, écart n° 1), `application.properties` (port 8090, `spring.config.import=optional:configserver:http://localhost:9999`, Eureka, `spring.ai.google.genai.api-key=${GEMINI_API_KEY}`, Actuator, springdoc), `assistant-service.properties` du dépôt (commit `9b9dd1e` : modèle, température, URL des serveurs MCP).
 
-![Capture 2 : Eureka](screenshots/tp7-02-eureka-cinq-services.png)
+![Config Server : deux sources](screenshots/tp7-ide-03-config-server-deux-sources.jpg)
 
-**Capture 2** — consigne : cinq services, `CALCUL-SERVICE` avec deux instances. Observé : `CALCUL-SERVICE` (8083 et 8081, UP), `ASSISTANT-SERVICE`, `GATEWAY-SERVICE`, `HISTORIQUE-SERVICE`, `CONFIG-SERVICE`, tous UP.
+*Action :* `GET :9999/assistant-service/default` depuis le client HTTP. *Consigne vérifiée :* la réponse du Config Server montre les deux sources de propriétés (`assistant-service.properties` puis `application.properties` du dépôt). *Résultat observé :* modèle `gemini-2.5-flash`, température 0.2, connexions MCP `url=http://localhost:8888` + `endpoint=/calcul-service/mcp` et `/historique-service/mcp`, puis les propriétés Eureka communes ; aucune clé.
 
-![Capture 3 : config servie](screenshots/tp7-03-config-assistant-service-default.png)
+![routes de la passerelle](screenshots/tp7-ide-24-f1-routes-passerelle.jpg)
 
-**Capture 3** — consigne : `GET :9999/assistant-service/default` montre les deux sources de propriétés. Observé : `assistant-service.properties` (modèle, température, connexions MCP) et `application.properties` (propriétés communes), version `7ff6b95`.
+*Action :* `GET :8888/actuator/gateway/routes`. *Consigne vérifiée :* les services découverts (dont CALCUL, ASSISTANT, GATEWAY, HISTORIQUE, CONFIG) ont chacun leur route dynamique `lb://…`. *Résultat observé :* routes `ReactiveCompositeDiscoveryClient_…` avec `RewritePath` et `management.port` (ex. HISTORIQUE-SERVICE 8082, CONFIG-SERVICE 9999) : preuve que les services sont enregistrés dans Eureka.
 
-![Capture 4 : git log du dépôt de configuration](screenshots/tp7-04-git-log-config-repo.png)
+![GET /outils](screenshots/tp7-ide-25-f1-outils.jpg)
 
-**Capture 4** — `git log --oneline` : commits B.3 (`0121e6b`), C.3 (`780e1f5`), D.4 (`9b9dd1e`), E.1 (`d20bfaa` puis `d0f5c32`), F.2 (`13ea75b`, `73f0692`, `7ff6b95`) au-dessus des commits du TP6.
+*Action :* `GET :8888/assistant-service/outils`. *Consigne vérifiée :* sept outils découverts par `tools/list`. *Résultat observé :* `division, produit, somme, soustraction, enregistrerOperation, lireOperation, listerOperations`.
 
-![Capture 5 : GET /outils](screenshots/tp7-05-outils-sept-outils.png)
-
-**Capture 5** — `GET /outils` : `division, produit, somme, soustraction, enregistrerOperation, lireOperation, listerOperations` (sept outils découverts par `tools/list`).
+*Remarque.* Le `git log --oneline` du dépôt de configuration (section 14) n'est pas une capture IntelliJ : le dépôt de configuration est hors du projet IDE ; il a été lu depuis le dossier `C:\tmp\tp7-config\calculatrice-config-repo` (HEAD `7ff6b95`, arbre propre après les expériences).
 
 ### D.8 — Premier dialogue (vrais appels Gemini, conversation `tp7`, historique vide au départ)
 
@@ -202,13 +222,19 @@ Fichiers : `AssistantServiceApplication`, `agent/CalculatriceAgent.java` (prompt
 | 9 | Et maintenant, multiplie le résultat de la première par 3 | « …(10) multiplié par 3 donne 30. » | historique : `MCP lireOperation 1` ; calcul : `MCP produit 10*3` | Conforme |
 | 10 | Quelle est la capitale de la Tunisie ? | « JE NE SAIS PAS. » | aucune trace | Conforme |
 
-![D.8 questions 1 à 3](screenshots/tp7-06-d8-questions-01-03.png)
-![D.8 questions 4 à 6](screenshots/tp7-07-d8-questions-04-06.png)
-![D.8 questions 7 et 8](screenshots/tp7-08-d8-questions-07-08.png)
-![D.8 questions 9 et 10](screenshots/tp7-09-d8-questions-09-10.png)
-![GET /operations](screenshots/tp7-10-d8-historique-operations.png)
+![D.8 Q1](screenshots/tp7-ide-04-d8-q01.jpg)
+![D.8 Q2](screenshots/tp7-ide-05-d8-q02.jpg)
+![D.8 Q3](screenshots/tp7-ide-06-d8-q03.jpg)
+![D.8 Q4](screenshots/tp7-ide-07-d8-q04.jpg)
+![D.8 Q5](screenshots/tp7-ide-08-d8-q05.jpg)
+![D.8 Q6](screenshots/tp7-ide-09-d8-q06.jpg)
+![D.8 Q7](screenshots/tp7-ide-10-d8-q07.jpg)
+![D.8 Q8](screenshots/tp7-ide-11-d8-q08.jpg)
+![D.8 Q9](screenshots/tp7-ide-12-d8-q09.jpg)
+![D.8 Q10](screenshots/tp7-ide-13-d8-q10.jpg)
+![D.8 GET /operations](screenshots/tp7-ide-14-d8-operations-historique.jpg)
 
-**Captures 6 à 10** — pour chaque question : statut HTTP, durée (1,6 à 3,4 s), réponse, lignes de trace d'`assistant-service` (`(tp7) question/reponse`), d'`historique-service` (`MCP …`, `gRPC -> …`) et de `calcul-service` (`MCP …` ou `gRPC …`). Vérification finale demandée par l'énoncé : `GET /operations` d'historique-service liste bien les trois opérations créées par l'agent (capture 10, l'API REST et les outils partagent `OperationService`).
+**Captures 4 à 14** — *Action :* chaque question est envoyée en conversation `tp7` par le bouton ▶ de `requetes-tp7.http` (après redémarrage d'`historique-service` et d'`assistant-service` : mémoire et historique vides), la réponse est lue dans la fenêtre Services. *Consigne vérifiée :* les réponses et traces du tableau ci-dessus. *Résultat observé :* statut 200 pour les dix questions ; Q1 « JE NE SAIS PAS. », Q2 « 8 plus 2 font 10. », Q3 « Le produit de 6 par 7 est 42. », Q4 « Erreur : Division par 0 impossible. », Q5 opération n°1, Q6 opérations n°2 et n°3, Q7 « JE NE SAIS PAS. », Q8 liste n°1 (somme 8 et 2 = 10.0), n°2 (produit 6 et 7 = 42.0), n°3 (division 7 et 2 = 3.5), Q9 « …(10) multiplié par 3 donne 30. », Q10 « JE NE SAIS PAS. » ; `GET :8082/operations` liste les trois opérations (capture 14). Les formulations varient d'une exécution à l'autre (LLM) : les résultats et numéros sont stables. Les traces des services (colonne « Traces observées ») sont celles des consoles de la fenêtre Run, rejouées en D.2, E.1 et F.2 (captures 15, 16, 21, 31 à 35).
 
 **Écarts du LLM (à noter selon l'énoncé).**
 - *Q1* : « JE NE SAIS PAS. » au lieu d'une présentation. Reproduit six fois de suite (température 0,2). Cause : le prompt de l'énoncé demande de répondre exactement « JE NE SAIS PAS » à toute question qui ne concerne ni les calculs ni l'historique ; une salutation tombe littéralement dans ce cas. Le comportement est donc prévisible, mais il ne correspond pas à la réponse « attendue » de l'énoncé.
@@ -220,14 +246,20 @@ Fichiers : `AssistantServiceApplication`, `agent/CalculatriceAgent.java` (prompt
 - **D.1.** Ordre pour la question 5 : (1) client → `GET /chat` d'assistant-service ; (2) **HTTPS vers Gemini** (prompt + 7 définitions d'outils) ; (3) Gemini répond par une demande d'appel `enregistrerOperation(somme, 8, 2)` ; (4) `tools/call` MCP vers historique-service (`POST :8082/mcp`, trace `MCP enregistrerOperation somme 8 2`) ; (5) historique-service interroge **Eureka** (`DiscoveryClient`), lit la métadonnée `grpc.port` d'une instance (tourniquet) et appelle `Calculer` en **gRPC** (trace `gRPC -> …:909x : somme`) ; (6) trace `gRPC somme 8,2` dans calcul-service ; (7) retour gRPC → l'opération est ajoutée → résultat MCP à l'agent ; (8) **second HTTPS vers Gemini** avec le résultat de l'outil ; (9) réponse en français. **Question 6** : deux appels d'outil successifs → **3 allers-retours** vers Gemini (un par outil + un pour la réponse finale) ; la trace de la question 6 montre bien deux `MCP enregistrerOperation`.
 - **D.2 — expérience exécutée.**
 
-![D.2 question 2 six fois](screenshots/tp7-11-d2-six-question-2.png)
-![D.2 question 5 six fois](screenshots/tp7-12-d2-six-question-5.png)
+![console calcul 8081](screenshots/tp7-ide-15-d2-console-8081-six-mcp-trois-grpc.jpg)
+![console calcul 8083](screenshots/tp7-ide-16-d2-console-8083-trois-grpc.jpg)
 
-Dans la configuration de D.4 (URL en dur), les six traces **MCP somme apparaissent toujours dans la console de l'instance 8081 seulement** (capture 11) : l'URL `http://localhost:8081` est écrite en dur dans `assistant-service.properties`, le client MCP ne consulte pas Eureka et ignore 8083. Pour la question 5, les traces **gRPC somme alternent entre 8083 et 8081** (9093, 9091, 9093, …, une question ayant enregistré deux sommes d'un coup ; capture 12) : cet appel est fait par `CalculGrpcClient`, qui interroge Eureka à chaque appel et choisit l'instance en tourniquet (TP6, D.4). Différence : même cible logique (`calcul-service`), mais l'adresse est **dynamique** pour gRPC (annuaire + `CalculGrpcClient`) et **statique** pour MCP (propriété).
-- **D.3 — exécutée** (conversation `autre`, question 9) : l'agent répond « Le résultat de la première opération est 10. Multiplié par 3, cela donne 30. », avec trace `MCP lireOperation 1` puis `MCP produit 10*3` (capture 13). Ce n'est pas l'effet attendu (un « je ne sais pas ce que désigne “la première” ») : *la mémoire de `autre` est vide*, mais l'agent a eu recours à l'outil `lireOperation` pour retrouver la « première opération » dans l'historique partagé. La mémoire de conversation (`ChatMemory`, par `conversationId`) n'est donc pas la seule source de contexte ; l'historique métier en est une autre. *Pour que la mémoire survive à un redémarrage* : remplacer le `ChatMemoryRepository` en mémoire par un dépôt persistant (JDBC), voire partagé entre instances.
-- **D.4 — exécutée** (phrase « tu ne calcules jamais toi-même… » retirée, relancé, question 2) : la trace `MCP somme 8+2` est **toujours présente** dans calcul-service (capture 13) : la description des outils et la température basse suffisent ici à pousser Gemini à utiliser l'outil. La phrase n'est donc pas la seule garantie, mais c'est la seule contrainte *explicite* : sans elle rien n'interdit au LLM de calculer lui-même sur une question plus simple ou ambiguë ; l'absence de trace ici est un résultat d'observation, non une garantie. La phrase a été remise (vérifié par `grep` : une occurrence dans `CalculatriceAgent`).
+*Action :* configuration D.4 (URL en dur vers 8081, commit `9b9dd1e`, restaurée ensuite à `7ff6b95`), redémarrage d'assistant-service, Q2 envoyée six fois puis Q5 six fois. *Consigne vérifiée :* console(s) où apparaissent les traces MCP somme puis gRPC somme. *Résultat observé :* capture 15 (console 8081) : six `MCP somme 8+2` consécutifs puis trois `gRPC somme 8,2` ; capture 16 (console 8083) : trois `gRPC somme 8,2` et **aucune** trace MCP.
 
-![D.3 et D.4](screenshots/tp7-13-d3-d4.png)
+Dans la configuration de D.4 (URL en dur), les six traces **MCP somme apparaissent toujours dans la console de l'instance 8081 seulement** (capture 15) : l'URL `http://localhost:8081` est écrite en dur dans `assistant-service.properties`, le client MCP ne consulte pas Eureka et ignore 8083. Pour la question 5, les traces **gRPC somme alternent entre 8081 et 8083** (trois traces sur chacune des deux consoles pour les six questions : captures 15 et 16) : cet appel est fait par `CalculGrpcClient`, qui interroge Eureka à chaque appel et choisit l'instance en tourniquet (TP6, D.4). Différence : même cible logique (`calcul-service`), mais l'adresse est **dynamique** pour gRPC (annuaire + `CalculGrpcClient`) et **statique** pour MCP (propriété).
+- **D.3 — exécutée** (conversation `autre`, question 9) : l'agent répond « Le résultat de la première opération est 10. Multiplié par 3, cela donne 30. », avec trace `MCP lireOperation 1` puis `MCP produit 10*3` (capture 17 pour la réponse « …(10) multiplié par 3 donne 30. »). Ce n'est pas l'effet attendu (un « je ne sais pas ce que désigne “la première” ») : *la mémoire de `autre` est vide*, mais l'agent a eu recours à l'outil `lireOperation` pour retrouver la « première opération » dans l'historique partagé. La mémoire de conversation (`ChatMemory`, par `conversationId`) n'est donc pas la seule source de contexte ; l'historique métier en est une autre. *Pour que la mémoire survive à un redémarrage* : remplacer le `ChatMemoryRepository` en mémoire par un dépôt persistant (JDBC), voire partagé entre instances.
+- **D.4 — exécutée** (phrase « tu ne calcules jamais toi-même… » retirée, relancé, question 2) : la trace `MCP somme 8+2` est **toujours présente** dans calcul-service (captures 18 et 19) : la description des outils et la température basse suffisent ici à pousser Gemini à utiliser l'outil. La phrase n'est donc pas la seule garantie, mais c'est la seule contrainte *explicite* : sans elle rien n'interdit au LLM de calculer lui-même sur une question plus simple ou ambiguë ; l'absence de trace ici est un résultat d'observation, non une garantie. La phrase a été remise (vérifié par `grep` : une occurrence dans `CalculatriceAgent`).
+
+![D.3 autre conversation](screenshots/tp7-ide-17-d3-autre-conversation.jpg)
+![D.4 réponse sans la phrase](screenshots/tp7-ide-18-d4-q2-sans-phrase-reponse.jpg)
+![D.4 trace sur 8081](screenshots/tp7-ide-19-d4-q2-sans-phrase-trace-8081.jpg)
+
+*Actions :* D.3 : question 9 avec `conversation=autre` ; D.4 : suppression de la phrase dans `CalculatriceAgent.java` (projet IntelliJ), Rerun d'assistant-service, Q2 ; puis fichier remis à l'identique (empreinte SHA-256 vérifiée) et relancé. *Consignes vérifiées et résultats observés :* D.3 : réponse « …multiplié par 3 donne 30. » (mémoire de `autre` vide, mais l'outil `lireOperation` a relu l'historique : écart décrit plus haut) ; D.4 : « 8 plus 2 font 10. » et ligne `MCP somme 8+2` toujours présente dans la console 8081 (capture 19).
 
 ---
 
@@ -235,9 +267,11 @@ Dans la configuration de D.4 (URL en dur), les six traces **MCP somme apparaisse
 
 Configuration : commit `d20bfaa` « Traces DEBUG de Spring AI (assistant-service) » ajoute `logging.level.org.springframework.ai=DEBUG` ; commit `d0f5c32` le retire (retour à INFO). `POST /actuator/refresh` sur le port 8090 répond `["config.client.version","logging.level.org.springframework.ai"]` : le niveau est appliqué à chaud, sans redémarrage.
 
-![E.1 console en DEBUG](screenshots/tp7-14-e1-debug-assistant-service.png)
+![POST actuator/refresh DEBUG](screenshots/tp7-ide-20-e1-refresh-debug.jpg)
+![console DEBUG](screenshots/tp7-ide-21-e1-debug-toolcall-soustraction.jpg)
+![refresh retour INFO](screenshots/tp7-ide-22-e1-refresh-retour-info.jpg)
 
-**Capture 14** — consigne : retrouver dans l'ordre (1) le prompt (message système, mémoire de la conversation `tp7`, question) ; (2) la définition des sept outils ; (3) la réponse de Gemini : une demande d'appel `somme {"a":8,"b":2}` et non du texte ; (4) l'exécution de l'outil et son résultat 10 ; (5) le second envoi à Gemini avec le résultat et la réponse finale. Observé : ces cinq éléments figurent dans l'ordre, avec le message système, la mémoire (question et réponse précédentes de `tp7`), les sept outils (noms, descriptions, schémas JSON), `ToolCall … somme {"b":2,"a":8}`, `Executing tool call: somme` (trace `MCP somme 8+2` côté calcul-service, résultat `10`), `ToolResponseMessage … 10` dans le second envoi, puis « 8 plus 2 font 10. ». La capture est un extrait fidèle des lignes de console (le journal brut complet est dans `logs/e1-debug-assistant-service.log`, sans clé : contrôle `grep` à 0 occurrence).
+**Captures 20 à 22** — *Action :* `logging.level.org.springframework.ai=DEBUG` ajouté à `assistant-service.properties` du dépôt de configuration (modification de l'arbre de travail servie par le Config Server, non commitée cette fois : voir écart n° 10 ; les commits `d20bfaa` et `d0f5c32` de la première exécution restent dans l'historique), puis `POST :8090/actuator/refresh`, puis `GET :8888/assistant-service/chat?question=Combien font 12 moins 5` (nouvelle question, outil nécessaire), puis retour à INFO (`git checkout`) et second refresh. *Consigne vérifiée :* retrouver dans l'ordre le prompt, les sept outils, la demande d'appel d'outil, son résultat, le second envoi. *Résultat observé :* capture 20 : le refresh répond `["logging.level.org.springframework.ai"]` (niveau appliqué sans redémarrage) ; capture 21 (console `assistant-service`) : requête avec la mémoire de la conversation `tp7` (questions et réponses précédentes), `definition des outils jointe a la requete : 7 outils`, `ToolCall … name=soustraction, arguments={"b":5,"a":12}` (une demande d'appel, pas du texte), `ToolResponse … name=soustraction … "7"` dans le second envoi ; capture 22 : second refresh renvoyant de nouveau la clé de niveau (retour à INFO). La console contient aussi des `thoughtSignatures` (signatures chiffrées renvoyées par Gemini, pas la clé d'API ; contrôle de secrets en section 13). Le journal brut de la première exécution est dans `logs/e1-debug-assistant-service.log`.
 
 - **E.1.** La question 2 provoque **2 requêtes HTTP vers Gemini** (deux lignes `request:`, 816 puis 850 « prompt tokens »), la question 1 en provoque **1** (pas d'outil). La seconde requête de la question 2 contient **en plus** le message de l'assistant portant la demande d'appel `somme` (id, arguments) et le message `ToolResponse` avec le résultat `10`.
 - **E.2.** Les définitions de tous les outils sont envoyées à chaque question ; avec des centaines d'outils : *taille du prompt* (jetons facturés et limites de contexte atteintes), *coût et latence* à chaque question même triviale, et *qualité du choix* du LLM qui se noie dans des descriptions proches (mauvais outil, hésitation). Parades : exposer un sous-ensemble par agent ou par intention, recherche préalable d'outils.
@@ -250,15 +284,20 @@ Configuration : commit `d20bfaa` « Traces DEBUG de Spring AI (assistant-service
 
 Modification : `gateway-service/src/main/resources/application.yml`, troisième entrée `assistant-service` / `/assistant-service/v3/api-docs` dans `springdoc.swagger-ui.urls`.
 
-![F.1](screenshots/tp7-15-f1-passerelle-swagger-routes-requetes.png)
+![api-docs de l’assistant via la passerelle](screenshots/tp7-ide-23-f1-swagger-servers.jpg)
+![routes](screenshots/tp7-ide-24-f1-routes-passerelle.jpg)
+![requête 1 : outils](screenshots/tp7-ide-25-f1-outils.jpg)
+![requête 2 : chat](screenshots/tp7-ide-26-f1-chat-12-moins-5.jpg)
+![requête 3 : enregistrement](screenshots/tp7-ide-27-f1-enregistrement-n4.jpg)
+![requête 4 : opération 4](screenshots/tp7-ide-28-f1-operation-4.jpg)
 
-**Capture 15** — consigne : zone Servers = `http://localhost:8888/assistant-service` ; route `ReactiveCompositeDiscoveryClient_ASSISTANT-SERVICE` à côté des quatre autres ; requêtes 1 à 4. Observé (après redémarrage de l'historique : opérations 1, 2, 3 pré-enregistrées, la suivante porte le n° 4) :
+**Captures 23 à 28** — *Action :* les requêtes de F.1 envoyées par le client HTTP. *Consigne vérifiée :* zone Servers = `http://localhost:8888/assistant-service` ; route ASSISTANT-SERVICE à côté des autres ; requêtes 1 à 4. *Résultat observé :* capture 23 : `"servers": [{"url": "http://localhost:8888/assistant-service"}]` ; capture 24 : routes dynamiques ; requêtes 1 à 4 ci-dessous (opérations 1 à 3 déjà enregistrées par D.8, la suivante porte le n° 4). Le client HTTP d'IntelliJ n'ouvre pas Swagger UI : les définitions `v3/api-docs` sont lues directement.
 
 | N° | Requête (préfixe `http://localhost:8888`) | Statut | Réponse observée |
 |---|---|---|---|
 | 1 | `GET /assistant-service/outils` | 200 | les sept noms d'outils |
 | 2 | `GET /assistant-service/chat?question=Combien font 12 moins 5` | 200 | « 12 moins 5 font 7. » (trace `MCP soustraction 12-5` dans calcul-service) |
-| 3 | `GET /assistant-service/chat?question=Enregistre ce calcul dans l'historique` | 200 | « …enregistré dans l'historique sous le numéro 4. » (la mémoire a fourni le calcul) |
+| 3 | `GET /assistant-service/chat?question=Enregistre ce calcul dans l'historique` | 200 | « L'opération a bien été enregistrée sous le numéro 4 (soustraction de 12 et 5 = 7.0). » (la mémoire a fourni le calcul) |
 | 4 | `GET /historique-service/operations/4` | 200 | `{"id":4,"operateur":"soustraction","a":12,"b":5,"resultat":7.0}` |
 
 Les cinq routes (CALCUL, ASSISTANT, GATEWAY, HISTORIQUE, CONFIG) sont listées par `GET /actuator/gateway/routes` ; `swagger-config` contient les trois définitions ; la zone Servers de `assistant-service/v3/api-docs` contient `http://localhost:8888/assistant-service` (voir écart n° 3 : un bean `OpenAPI` a été nécessaire).
@@ -267,9 +306,11 @@ Les cinq routes (CALCUL, ASSISTANT, GATEWAY, HISTORIQUE, CONFIG) sont listées p
 
 **a) Le 404 observé avec les valeurs de l'énoncé** (commit `13ea75b`, `url=http://localhost:8888/calcul-service`, `url=http://localhost:8888/historique-service`).
 
-![F.2 404](screenshots/tp7-16-f2-404-et-endpoint.png)
+![404 : préfixe dans url](screenshots/tp7-ide-29-f2-404-prefixe-dans-url.jpg)
 
-`assistant-service` ne démarre pas : `McpTransportException: Server Not Found. Status code:404, response body: {"path":"/mcp","status":404,…}` (journal brut : `logs/f2a-404-assistant.log`). *Cause* : le client MCP ne fait pas « URL + `/mcp` » mais **résout le chemin `endpoint` (par défaut `/mcp`) contre l'URL de base**, à la manière d'une URL relative commençant par `/` : le préfixe `/calcul-service` placé dans `url` est écrasé, et la requête part vers `http://localhost:8888/mcp`, pour laquelle la passerelle n'a aucune route (d'où le 404 renvoyé par la passerelle). *Rôle de `endpoint`* : c'est le chemin complet du point d'entrée MCP ; il doit donc porter le préfixe de la route. *Correction* (commit `7ff6b95`) :
+*Action :* `url=http://localhost:8888/calcul-service` sans `endpoint` (valeurs de l'énoncé, arbre de travail du dépôt de configuration), Rerun d'assistant-service. *Consigne vérifiée :* reproduire le 404. *Résultat observé :* 
+
+`assistant-service` ne démarre pas : `Caused by: io.modelcontextprotocol.spec.McpTransportException: Server Not Found. Status code:404, response body: {"path":"/mcp","status":404,…}` puis `Process finished with exit code 1` (journal brut : `logs/f2a-404-assistant.log`). *Cause* : le client MCP ne fait pas « URL + `/mcp` » mais **résout le chemin `endpoint` (par défaut `/mcp`) contre l'URL de base**, à la manière d'une URL relative commençant par `/` : le préfixe `/calcul-service` placé dans `url` est écrasé, et la requête part vers `http://localhost:8888/mcp`, pour laquelle la passerelle n'a aucune route (d'où le 404 renvoyé par la passerelle). *Rôle de `endpoint`* : c'est le chemin complet du point d'entrée MCP ; il doit donc porter le préfixe de la route. *Correction* (commit `7ff6b95`) :
 
 ```properties
 spring.ai.mcp.client.streamable-http.connections.calcul.url=http://localhost:8888
@@ -278,21 +319,26 @@ spring.ai.mcp.client.streamable-http.connections.historique.url=http://localhost
 spring.ai.mcp.client.streamable-http.connections.historique.endpoint=/historique-service/mcp
 ```
 
-**b) `endpoint` corrigé, mais serveurs encore en STREAMABLE** (commit temporaire non conservé). L'énoncé annonce que « certaines questions échouent » ; ici c'est plus net : **`assistant-service` ne démarre même pas** (4 essais sur 4) : `Server does not recognize session … Invalidating` puis `Client failed to initialize by explicit API call`, `MCP session with server terminated` (`logs/f2b-session-inconnue-assistant.log`).
+**b) `endpoint` corrigé, mais serveurs encore en STREAMABLE** (expérience menée dans l'arbre de travail, non commitée). L'énoncé annonce que « certaines questions échouent » ; ici c'est plus net : **`assistant-service` ne démarre même pas** : dans la console IntelliJ, `BeanCreationException … outilsMcpSecurises … MCP session with server terminated` ; la première exécution avait de plus journalisé `Server does not recognize session … Invalidating` puis `Client failed to initialize by explicit API call` (`logs/f2b-session-inconnue-assistant.log`).
 
-![F.2 STREAMABLE](screenshots/tp7-17-f2-streamable-session-inconnue.png)
+![STREAMABLE : session terminée](screenshots/tp7-ide-30-f2-streamable-session-terminee.jpg)
+
+*Action :* `spring.ai.mcp.server.protocol=STREAMABLE` dans `calcul-service.properties` (arbre de travail), Rerun des deux instances de calcul puis d'assistant-service. *Résultat observé :* capture 30 ci-dessus. Les propriétés ont ensuite été restaurées (`git checkout`, HEAD `7ff6b95`, arbre propre) et les trois programmes relancés.
 
 *Explication* : `initialize` est envoyé à une instance (qui crée la session `Mcp-Session-Id`), puis la requête suivante (notification `initialized`, `tools/list`) est répartie par la passerelle sur l'autre instance, qui ne connaît pas cette session. La répartition de charge de la passerelle et l'état de session des serveurs sont incompatibles.
 
 **c) STATELESS** (commit `73f0692`, `spring.ai.mcp.server.protocol=STATELESS` dans `calcul-service.properties` et `historique-service.properties`) avec `endpoint` (commit `7ff6b95`). Relance de calcul (×2), historique, passerelle puis assistant, et **six fois la question 2** :
 
-![F.2 STATELESS alternance](screenshots/tp7-18-f2-stateless-alternance-8081-8083.png)
+![console 8081](screenshots/tp7-ide-31-f2-stateless-console-8081.jpg)
+![console 8083](screenshots/tp7-ide-32-f2-stateless-console-8083.jpg)
 
-Observé : les traces `MCP somme 8+2` **alternent strictement 8081, 8083, 8081, 8083, 8081, 8083**, six réponses 200 sans erreur.
+Observé : six requêtes `GET :8888/assistant-service/chat?question=Combien font 8 plus 2 ?&conversation={{$random.uuid}}` (nouvelle conversation à chaque envoi, donc outil appelé à chaque fois), six réponses 200 « 8 plus 2 font 10. » ; les traces `MCP somme 8+2` se **répartissent entre les deux consoles** (capture 31 pour 8081 et capture 32 pour 8083 : trois traces chacune pour cette série). *Consigne vérifiée :* alternance des traces entre les deux instances sans erreur de session.
 
-![F.2 arrêt de 8083 et question 8](screenshots/tp7-19-f2-arret-8083-relance-question-8.png)
+![arrêt de 8083](screenshots/tp7-ide-33-f2-arret-8083.jpg)
+![réponse après arrêt](screenshots/tp7-ide-34-f2-reponse-apres-arret.jpg)
+![six traces sur 8081](screenshots/tp7-ide-35-f2-six-traces-8081-apres-arret.jpg)
 
-Arrêt de l'instance 8083 : les questions continuent de recevoir une réponse (instance 8081 seule) — avec **une seule réponse en erreur sur trois** (« erreur interne (statut 500) ») dans les secondes qui suivent l'arrêt : la passerelle garde l'instance en cache (Eureka, quelques dizaines de secondes) et la répartition l'a encore choisie une fois. Relance de 8083 : elle reçoit de nouveau des appels (3 `MCP somme` sur 6 questions). Question 8 via la passerelle : `MCP listerOperations` dans historique-service, liste des opérations n°1 et n°2 (`POST :8888/historique-service/mcp`). Un seul commit a changé le comportement des trois instances, sans recompiler.
+*Action :* arrêt de l'instance 8083 (bouton Stop de la fenêtre Run), puis trois nouvelles requêtes. *Résultat observé :* capture 33 : arrêt propre de 8083 (`Unregistering application CALCUL-SERVICE`, `exit code 130`) ; capture 34 : « 8 plus 2 font 10. » (200) ; capture 35 : les six traces suivantes (3 avant + 3 après l'arrêt) sont toutes dans la console 8081. **Les trois réponses ont été correctes**, sans erreur 500 dans cette exécution (le délai du cache de la passerelle n'a pas joué ; voir écart n° 8). L'instance 8083 a ensuite été relancée.
 
 ### Questions F
 
@@ -309,13 +355,13 @@ Arrêt de l'instance 8083 : les questions continuent de recevoir une réponse (i
 | Ligne A.3 | Étape d'observation |
 |---|---|
 | Client | D.8 : des phrases en français remplacent Swagger UI et les JSON |
-| Programmes | Capture 2 (Eureka, 5 services) et capture 1 (7 consoles) ; F.1 (route ASSISTANT-SERVICE) |
+| Programmes | Captures 1, 2 (consoles Run) et 24 (routes issues d’Eureka) ; F.1 (route ASSISTANT-SERVICE) |
 | Dépendances Maven | B.1, C.1, D.2 : `spring-ai-starter-mcp-server-webmvc`, `…-mcp-client`, `…-model-google-genai` |
 | Configuration | B.3, C.3, D.4, E.1 (refresh), F.2 (redémarrage) ; clé hors dépôt (D.1) |
 | API de calcul/historique | B.4 : REST et gRPC inchangés + `POST /mcp` |
 | Méthode appelable | B.2, C.2 : `@McpTool` sur `CalculTools`/`HistoriqueTools` |
 | Appel entre microservices | D.8 Q5 : gRPC historique → calcul (trace sans « MCP ») |
-| Découverte | Capture 5 (`tools/list`, sept outils) ; D.2 (Eureka pour gRPC, pas pour MCP) |
+| Découverte | Capture 25 (`tools/list`, sept outils) ; D.2 (Eureka pour gRPC, pas pour MCP) |
 | Qui décide de l'appel | D.8 Q1/Q7/Q10 (le LLM refuse ou choisit) ; D.4 |
 | Mémoire | D.8 Q9 ; D.3 |
 | Erreurs | D.8 Q4 (message de l'outil expliqué) ; B.3 (400 REST, `INVALID_ARGUMENT` gRPC, `isError` MCP) |
@@ -387,16 +433,18 @@ Client ──HTTP GET──► gateway:8888 ──(Eureka : route ASSISTANT-SERV
 4. **`eureka.client.refresh.enable=false`** dans `assistant-service/application.properties` : sans lui, `POST /actuator/refresh` détruisait puis recréait le client Eureka, le service se désinscrivait et ne se réinscrivait pas (erreur 400 sur le renouvellement du bail). `calcul-service` utilise déjà ce réglage (TP5).
 5. **F.2 : `endpoint`** (404 et correction, sections 10) ; en STREAMABLE derrière la passerelle l'agent ne démarre pas du tout (l'énoncé prévoit seulement des questions qui échouent).
 6. **Comportement du LLM** : écarts Q1, Q7, D.3, D.4 décrits plus haut. *Observation sur le modèle* : la propriété demande `gemini-2.5-flash` ; la réponse de l'API (champ `modelVersion`, reproduit par un appel direct à `generateContent`) indique `gemini-3.5-flash-lite` : Google sert cet alias avec ce modèle ; non investigué plus loin.
-7. **Captures.** Les captures sont des rendus de sorties réelles (HTTP et consoles), pas de la fenêtre Swagger UI : l'environnement d'exécution ne donnait pas accès à un navigateur sur la pile. Les valeurs (statuts, corps, lignes de trace) sont celles des appels réels ; le journal DEBUG brut est fourni dans `logs/`.
-8. **Attente de la passerelle** : après l'arrêt d'une instance, 30 à 40 secondes d'erreurs 500/503 possibles (cache Eureka de la passerelle), observé en F.2 (une erreur sur trois questions).
+7. **Captures et Swagger UI.** Toutes les captures sont prises dans IntelliJ IDEA 2026.3 (fenêtres Run et Services). Le client HTTP d'IntelliJ n'affiche pas la page Swagger UI, qui est une page web : F.1 est donc vérifié par `v3/api-docs` (zone Servers) et `actuator/gateway/routes`, pas par la page Swagger elle-même. Les captures 16, 18, 19, 22 et 38 à 45 sont en demi-résolution (texte plus petit, mais lisible).
+8. **Attente de la passerelle** : après l'arrêt ou le redémarrage d'une instance, 30 à 40 secondes d'erreurs 500/503 sont possibles (cache Eureka de la passerelle) : observé lors de la première exécution de F.2 (une erreur sur trois questions) et au démarrage de l'assistant juste après celui d'historique-service (HTTP 500 sur `/historique-service/mcp`). **Il faut attendre ~30 s entre le redémarrage d'un service et celui de l'assistant.** Dans la dernière exécution, aucune erreur après l'arrêt de 8083.
 9. **Format de clé.** Les nouvelles clés d'AI Studio n'ont plus le préfixe historique des clés Google que cherche l'énoncé dans son contrôle `git grep` : le contrôle de secrets du dépôt a donc aussi cherché le nouveau préfixe et des fragments de la clé elle-même.
-10. **Mémoire** en mémoire vive, locale à l'instance ; historique en mémoire (vidé au redémarrage) ; quota gratuit Gemini à surveiller (429).
+10. **Expériences non commitées.** Dans cette exécution IntelliJ, les modifications temporaires du dépôt de configuration (limite 5000 en B.3, DEBUG en E.1, protocoles et URL en F.2) ont été faites dans l'arbre de travail (le Config Server `file://` sert l'arbre de travail) puis annulées par `git checkout` / `git reset --hard`, car le poste de pilotage ne pouvait pas écrire `.git/COMMIT_EDITMSG` (« Permission denied »). L'historique du dépôt de configuration (section 14) reste celui de la première exécution ; son HEAD `7ff6b95` est restauré, arbre propre. L'énoncé demande des commits : l'archive fournie en contient.
+11. **Test sans phrase en D.4** : le prompt a été modifié temporairement dans le projet IntelliJ puis restauré à l'identique (SHA-256 vérifié).
+12. **Mémoire** en mémoire vive, locale à l'instance ; historique en mémoire (vidé au redémarrage) ; quota gratuit Gemini à surveiller (429).
 
 ---
 
 ## 13. Contrôle des secrets avant publication
 
-La clé a été créée dans Google AI Studio pour ce seul TP, chargée dans une variable d'environnement le temps des tests, et n'a été écrite ni dans le code, ni dans les journaux, ni dans les captures, ni dans Git. Contrôles effectués avant le commit (tous à zéro occurrence) : `git grep` sur le dépôt du projet et sur `calculatrice-config-repo` (arbre de travail, historique complet et archive `.zip` décompressée) pour les deux préfixes de clé Google (ancien et nouveau) et des fragments de la clé ; recherche dans tous les journaux fournis (`logs/`) et dans les captures (PNG) ; recherche dans l'archive de configuration. Le fichier temporaire contenant la clé et toute copie ont été supprimés à la fin des tests.
+La clé a été créée dans Google AI Studio pour ce seul TP, chargée dans une variable d'environnement le temps des tests, et n'a été écrite ni dans le code, ni dans les journaux, ni dans les captures, ni dans Git. Contrôles effectués avant le commit (tous à zéro occurrence) : `git grep` sur le dépôt du projet et sur `calculatrice-config-repo` (arbre de travail, historique complet et archive `.zip` décompressée) pour les deux préfixes de clé Google (ancien et nouveau) et des fragments de la clé ; recherche dans tous les journaux fournis (`logs/`), `requetes-tp7.http` et les fichiers texte de la configuration IntelliJ publiés ; les captures (JPEG) ont été **relues visuellement** (aucune ne montre la configuration d'exécution d'`assistant-service`, la variable d'environnement ni le contenu de `cle-gemini.txt`) ; la clé n'est définie que comme variable d'environnement utilisateur Windows et n'apparaît dans aucune configuration `.run/` ; recherche dans l'archive de configuration. Le fichier temporaire contenant la clé et toute copie ont été supprimés à la fin des tests.
 
 ---
 
@@ -421,6 +469,8 @@ Dépôt du projet : le dépôt GitHub était vide au départ ; le premier commit
 ---
 
 ## 15. Rejeu des commandes du README sur la version publiée
+
+Ce rejeu en ligne de commande (hors IntelliJ) a été fait dans l'environnement de contrôle, avant le rejeu complet dans IntelliJ décrit plus haut.
 
 Les commandes de la section 4 ont été rejouées sur un **clone propre** du commit à publier : `git clone`, décompression de `calculatrice-config-repo.zip` (HEAD `7ff6b95`, 15 commits), `mvn clean package -DskipTests` (BUILD SUCCESS, six jars + `assistant-service`), puis lancement des sept programmes dans l'ordre de la section 4 avec `GEMINI_API_KEY` définie. Résultats observés :
 

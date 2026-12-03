@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="1-Eureka-8761" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.exemple.eureka.EurekaServiceApplication" />
+    <module name="eureka-service" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
