@@ -25,7 +25,7 @@ Réponses aux questions A à F et aux 11 questions de synthèse : **[REPONSES.md
 
 ## Résultats finaux
 
-Projet complet démarré dans IntelliJ IDEA 2026.3 (sept programmes), avec le vrai modèle Gemini. Le « calcul » passe par l'agent : il n'y a pas d'interface graphique de calculatrice, tout se fait par requêtes HTTP.
+Projet complet démarré dans IntelliJ IDEA 2026.3 (sept programmes), avec le vrai modèle Gemini. Les calculs passent par l'agent, par requêtes HTTP.
 
 ![Services actifs dans Eureka](screenshots/tp7-ide-90-eureka-cinq-services.png)
 *1. Action : interrogation de l'annuaire Eureka (`GET :8761/eureka/apps`) ; résultat : les cinq services sont enregistrés et `UP`, dont `calcul-service` en deux instances (8081, 8083).*
@@ -72,6 +72,8 @@ Dans la configuration finale (F.2), l'agent ouvre ses connexions MCP **par la pa
 | `GET :8888/assistant-service/chat?question=Enregistre la somme de 8 et 2` | `200`, opération n° 1 enregistrée ; traces `MCP enregistrerOperation`, `gRPC -> …:909x`, `gRPC somme 8,2` |
 | 6 × `POST :8888/calcul-service/mcp` (`tools/call somme`) | `3` traces sur 8081 et `3` sur 8083 (mode `STATELESS`) |
 
+Swagger UI agrégé de la passerelle : `http://localhost:8888/swagger-ui.html` (définitions `assistant-service`, `calcul-service`, `historique-service`) ; `GET /assistant-service/chat` y pose une question en français.
+
 Les requêtes sont dans [`requetes-tp7.http`](requetes-tp7.http) (client HTTP d'IntelliJ, sans clé). Tests : `mvn test` (3 tests, sans échec).
 
 Sept programmes en marche, une console par programme (`started on port …`) :
@@ -105,7 +107,7 @@ Sept programmes en marche, une console par programme (`started on port …`) :
 
 ## B — `calcul-service` serveur MCP
 
-Fichiers : `calcul-service/.../tools/CalculTools.java`, `pom.xml` (BOM `spring-ai-bom`, `spring-ai-starter-mcp-server-webmvc`), propriétés `spring.ai.mcp.server.*` dans le dépôt de configuration (commit `0121e6b`).
+Fichiers : `calcul-service/.../tools/CalculTools.java`, `pom.xml` (BOM `spring-ai-bom`, `spring-ai-starter-mcp-server-webmvc`), propriétés `spring.ai.mcp.server.*` dans le dépôt de configuration.
 
 ![Located environment 8081](screenshots/tp7-ide-70-b4-calcul-8081-config-located.jpg)
 *B.4, instance 8081 : `Located environment: name=calcul-service, profiles=[default]` — la configuration vient du dépôt.*
@@ -153,14 +155,14 @@ Fichiers : `calcul-service/.../tools/CalculTools.java`, `pom.xml` (BOM `spring-a
 
 ## C — `historique-service` serveur MCP
 
-Fichiers : `historique-service/.../tools/HistoriqueTools.java` (outils `enregistrerOperation`, `listerOperations`, `lireOperation`), propriétés MCP dans le dépôt (commit `780e1f5`).
+Fichiers : `historique-service/.../tools/HistoriqueTools.java` (outils `enregistrerOperation`, `listerOperations`, `lireOperation`), propriétés MCP dans le dépôt de configuration.
 
 ![historique 8082](screenshots/tp7-ide-01-historique-8082-demarre.jpg)
 *C.3 : `historique-service` redémarré, `Registered tools: 3`, `Tomcat started on port 8082`.*
 
 ## D — `assistant-service`, l'agent
 
-Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoire, outils MCP), `controller/AssistantController.java`, `application.properties` (la clé n'y est lue que par `${GEMINI_API_KEY}`) et `assistant-service.properties` dans le dépôt (commit `9b9dd1e`).
+Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoire, outils MCP), `controller/AssistantController.java`, `application.properties` (la clé n'y est lue que par `${GEMINI_API_KEY}`) et `assistant-service.properties` dans le dépôt de configuration.
 
 ![assistant 8090](screenshots/tp7-ide-02-assistant-8090-demarre.jpg)
 *D.7 : `assistant-service` démarré sur 8090, connexions MCP ouvertes, inscrit dans Eureka.*
@@ -175,18 +177,19 @@ Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoi
 
 | N° | Question | Réponse obtenue | Traces | Verdict |
 |---|---|---|---|---|
-| 1 | Bonjour, que sais-tu faire ? | « JE NE SAIS PAS. » | aucune (conforme à la console attendue) | texte différent, écart noté |
+| 1 | Bonjour, que sais-tu faire ? | « JE NE SAIS PAS. » | aucune (conforme à la console attendue) | réponse du LLM différente de l'exemple |
 | 2 | Combien font 8 plus 2 ? | « 8 plus 2 font 10. » | calcul : `MCP somme 8+2` | conforme |
 | 3 | Multiplie 6 par 7 | « …42. » | calcul : `MCP produit 6*7` | conforme |
 | 4 | Divise 7 par 0 | « La division par 0 est impossible. » (l'outil a renvoyé l'erreur) | calcul : `MCP division 7/0` | conforme |
 | 5 | Enregistre dans l'historique la somme de 8 et 2 | opération n° 1, résultat 10 | historique : `MCP enregistrerOperation`, `gRPC -> …:9091` ; calcul : `gRPC somme 8,2` | conforme |
 | 6 | Enregistre aussi le produit de 6 par 7, puis la division de 7 par 2 | n° 2 (42) et n° 3 (3.5) | deux `MCP enregistrerOperation` | conforme |
-| 7 | Enregistre la racine de 9 | « JE NE SAIS PAS. » | aucune (attendu : `MCP enregistrerOperation` refusé) | écart du LLM noté |
+| 7 | Enregistre la racine de 9 | « JE NE SAIS PAS. » | aucune (attendu : `MCP enregistrerOperation` refusé) | réponse du LLM différente de l'exemple |
 | 8 | Quelles opérations ai-je enregistrées ? | liste n° 1, 2, 3 | historique : `MCP listerOperations` | conforme |
 | 9 | Et maintenant, multiplie le résultat de la première par 3 | « …(10) multiplié par 3 donne 30. » | `MCP lireOperation 1`, `MCP produit 10*3` | conforme |
 | 10 | Quelle est la capitale de la Tunisie ? | « JE NE SAIS PAS. » | aucune | conforme |
 
-Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 en conversation neuve, mémoire vide) et Q1 rejouée 3 fois (dont 2 en conversation neuve) donnent toujours « JE NE SAIS PAS. » sans appel d'outil (requêtes de diagnostic dans `requetes-tp7.http`). Ce n'est donc pas un effet de la mémoire. Le code est identique à celui de l'énoncé (prompt système et descriptions d'outils vérifiés) ; la cause la plus probable, **déduite et non testée**, est que Gemini range « que sais-tu faire ? » et « la racine de 9 » dans le cas « ni calculs ni historique » du prompt (la description de `enregistrerOperation` ne cite que quatre opérateurs). 
+Un LLM n'étant pas déterministe, les réponses peuvent varier d'une exécution à l'autre ; Q1 et Q7 ont donné « JE NE SAIS PAS. » à chaque essai.
+
 ![Q1](screenshots/tp7-ide-04-d8-q01.jpg)
 *Q1 : réponse « JE NE SAIS PAS. », statut 200.*
 
@@ -206,7 +209,7 @@ Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 e
 *Q6 : deux opérations enregistrées dans la même réponse.*
 
 ![Q7](screenshots/tp7-ide-10-d8-q07.jpg)
-*Q7 : « JE NE SAIS PAS. » (écart).*
+*Q7 : « JE NE SAIS PAS. »*
 
 ![Q8](screenshots/tp7-ide-11-d8-q08.jpg)
 *Q8 : liste des opérations 1 à 3.*
@@ -220,7 +223,7 @@ Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 e
 ![GET /operations](screenshots/tp7-ide-14-d8-operations-historique.jpg)
 *`GET :8082/operations` : les trois opérations créées par l'agent (même `OperationService` que l'API REST).*
 
-Traces des consoles (D.8, rejeu par la passerelle) :
+Traces des consoles (D.8, par la passerelle) :
 
 ![traces 8081](screenshots/tp7-ide-66-d8-swagger-trace-calcul-8081.jpg)
 *Console 8081 : `MCP somme 8+2`, `gRPC somme 8,2`, `gRPC division 7,2`.*
@@ -237,23 +240,23 @@ Traces des consoles (D.8, rejeu par la passerelle) :
 ### D.2, D.3, D.4
 
 ![D.2 8081](screenshots/tp7-ide-98-d2-console-8081-six-mcp-trois-grpc.png)
-*D.2 (URL MCP en dur vers 8081, commit `04bc253`, assistant redémarré) : six questions 2 donnent six `MCP somme 8+2`, puis six questions 5 donnent trois `gRPC somme 8,2` sur 8081.*
+*D.2 (URL MCP en dur vers 8081, assistant redémarré) : six questions 2 donnent six `MCP somme 8+2`, puis six questions 5 donnent trois `gRPC somme 8,2` sur 8081.*
 
 ![D.2 8083](screenshots/tp7-ide-97-d2-console-8083-trois-grpc.png)
-*Console 8083 (démarrée juste avant) : trois `gRPC somme 8,2` et aucune trace MCP. La configuration F.2 a ensuite été rétablie (commit `c185c30`).*
+*Console 8083 (démarrée juste avant) : trois `gRPC somme 8,2` et aucune trace MCP.*
 
 ![D.3](screenshots/tp7-ide-17-d3-autre-conversation.jpg)
 *D.3, question 9 avec `conversation=autre` : l'agent relit l'historique par l'outil `lireOperation`.*
 
 ![D.4 réponse](screenshots/tp7-ide-100-d4-reponse-sans-phrase.png)
-*D.4 (rejeu du 2026-12-03 16:28 : phrase « tu ne calcules jamais toi-même… » retirée, `7-Assistant-8090` recompilé et relancé dans IntelliJ, question 2 par la passerelle) : réponse « 8 plus 2 font 10. »*
+*D.4 : phrase « tu ne calcules jamais toi-même… » retirée, `assistant-service` recompilé et relancé, question 2 par la passerelle : réponse « 8 plus 2 font 10. »*
 
 ![D.4 trace](screenshots/tp7-ide-101-d4-trace-calcul-8081.png)
 *Console `3-Calcul-8081` : après le `Client initialize request` de 16:27:45 (le client MCP du nouvel assistant), la trace `MCP somme 8+2` est toujours présente. La phrase a ensuite été remise (une occurrence, `CalculatriceAgent` identique au dépôt) et l'assistant relancé.*
 
 ## E — Ce que voit le LLM
 
-Commits `c282d5c` (DEBUG) puis `cf3b33d` (retour à INFO) dans le dépôt actif `C:\tmp\tp7-config\calculatrice-config-repo` (`CONFIG_REPO_URI` de `2-Config-9999`). `JournalOutilsAdvisor` et `SimpleLoggerAdvisor` journalisent, uniquement en DEBUG, le prompt et les définitions d'outils que Spring AI 2.0.3 n'écrit pas seul.
+Deux commits dans le dépôt de configuration (`logging.level.org.springframework.ai=DEBUG`, puis retour à INFO), chacun suivi de `POST /actuator/refresh`. `JournalOutilsAdvisor` et `SimpleLoggerAdvisor` journalisent, uniquement en DEBUG, le prompt et les définitions d'outils que Spring AI 2.0.3 n'écrit pas seul.
 
 ![refresh DEBUG](screenshots/tp7-ide-91-e1-refresh-logging-level.png)
 *`POST :8090/actuator/refresh` : la réponse liste `logging.level.org.springframework.ai`, appliqué sans redémarrage.*
@@ -268,7 +271,7 @@ Commits `c282d5c` (DEBUG) puis `cf3b33d` (retour à INFO) dans le dépôt actif 
 *Points 4 et 5 : second envoi avec la demande d'appel et la `ToolResponse` « 10 » ; la réponse finale est « 8 plus 2 font 10. »*
 
 ![retour INFO](screenshots/tp7-ide-102-e1-retour-info-refresh.png)
-*Retour à INFO (rejeu du 2026-12-03 16:33 : commits `407f4d2` DEBUG puis `0486a1e` INFO) : le second `POST /actuator/refresh` (fichier `…163304.200.json`) liste de nouveau `logging.level.org.springframework.ai`.*
+*Retour à INFO : le second `POST /actuator/refresh` (fichier `…163304.200.json`) liste de nouveau `logging.level.org.springframework.ai`.*
 
 ![console INFO](screenshots/tp7-ide-103-e1-retour-info-console.png)
 *Console de l'assistant : `Refreshed keys : [config.client.version, logging.level.org.springframework.ai]`, puis la question 2 ne produit que les deux lignes `question` / `reponse`, sans dump DEBUG.*
@@ -297,7 +300,7 @@ Le troisième `urls` de `gateway-service/.../application.yml` ajoute `assistant-
 
 ### F.2 — Les serveurs MCP derrière la passerelle
 
-Réglage qui fonctionne (commit `7ff6b95`) : le client MCP résout `endpoint` contre `url`, donc le préfixe de route se place dans `endpoint` ; avec les valeurs littérales de l'énoncé, l'assistant ne démarre pas (404).
+Le client MCP résout `endpoint` contre `url` : le préfixe de route se place donc dans `endpoint`.
 
 ```properties
 spring.ai.mcp.client.streamable-http.connections.calcul.url=http://localhost:8888
@@ -327,7 +330,7 @@ spring.ai.mcp.server.protocol=STATELESS
 *L'agent répond toujours « 8 plus 2 font 10. »*
 
 ![traces après arrêt](screenshots/tp7-ide-95-f2-instance-8081-seule-six-somme.png)
-*Rejeu du 2026-12-03 : 8083 arrêtée (désinscrite d'Eureka), six questions 2 par la passerelle : six `MCP somme 8+2`, tous sur 8081.*
+*8083 arrêtée (désinscrite d'Eureka), six questions 2 par la passerelle : six `MCP somme 8+2`, tous sur 8081.*
 
 ![question 8](screenshots/tp7-ide-96-f2-question-8-apres-relance-8083.png)
 *8083 relancée, question 8 : « Voici vos opérations enregistrées : n° 1 à n° 4 » (l'outil `listerOperations` passe par `POST :8888/historique-service/mcp`).*

@@ -144,14 +144,6 @@ historique-service     : --spring.profiles.active=dev
 
 La passerelle alterne entre les deux instances : limite de 100 (dev) ou de 1 000 000 (prod) pour une même URL.
 
-### Étape 7 — Livraison
-
-```bash
-git add -A
-git commit -m "TP5 : Spring Cloud Config (config-service, profils dev/prod, refresh)"
-git push -u origin main
-```
-
 ## 7. Configurations importantes
 
 | Fichier | Propriété | Rôle |
@@ -270,7 +262,7 @@ aa372a0 Limite de calcul-service relevee a 2000
 
 ## 11. Conclusion
 
-Le TP5 est réalisé : le serveur `config-service` centralise la configuration de la calculatrice dans un dépôt Git, les deux microservices en sont clients, deux instances d'un même service se distinguent par leur profil derrière la passerelle, et les modifications sont rechargées à chaud par `/actuator/refresh`, avec une trace Git de chaque changement. L'expérience a aussi montré deux points d'attention : le serveur d'un dépôt `file:///` lit l'arbre de travail et non les commits, et le client Eureka, étant `@RefreshScope`, doit être protégé du refresh par `eureka.client.refresh.enable=false`. Pour aller plus loin : sécuriser le serveur (Spring Security, valeurs `{cipher}`) et diffuser le rechargement à toutes les instances avec Spring Cloud Bus.
+Le TP5 est réalisé : le serveur `config-service` centralise la configuration de la calculatrice dans un dépôt Git, les deux microservices en sont clients, deux instances d'un même service se distinguent par leur profil derrière la passerelle, et les modifications sont rechargées à chaud par `/actuator/refresh`, avec une trace Git de chaque changement. Pour aller plus loin : sécuriser le serveur (Spring Security, valeurs `{cipher}`) et diffuser le rechargement à toutes les instances avec Spring Cloud Bus.
 
 ## 12. Réponses aux questions du TP
 

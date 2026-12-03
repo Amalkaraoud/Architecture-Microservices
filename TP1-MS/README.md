@@ -515,22 +515,23 @@ La configuration est portée par le code, à côté de la classe concernée : il
 **À retenir** : couplage faible (dépendre d'interfaces) → injection de dépendances (recevoir sa dépendance de l'extérieur) → inversion de contrôle (un conteneur crée et assemble les objets).
 
 
-## 10. Reproduire le projet
+## 9. Reproduire le projet
 
 1. Installer le **JDK 17** et **IntelliJ IDEA**.
 2. Cloner le dépôt :
 
 ```bash
-git clone https://github.com/Amalkaraoud/TP1-MS.git
+git clone https://github.com/Amalkaraoud/Architecture-Microservices.git
+cd Architecture-Microservices/TP1-MS
 ```
 
-3. Ouvrir le dossier dans IntelliJ IDEA (le projet est reconnu comme projet Maven), puis vérifier que le JDK du projet est la version 17.
+3. Ouvrir le dossier `TP1-MS` dans IntelliJ IDEA (le projet est reconnu comme projet Maven), puis vérifier que le JDK du projet est la version 17.
 4. Laisser Maven télécharger les dépendances Spring.
 5. Exécuter chacune des classes `main` du package `presentation` (`PresentationStatique`, `PresentationDynamique`, `PresentationAvecSpring`, `PresentationAvecAnnotation`) : chacune affiche `21.0`.
 
 ---
 
-## 11. Conclusion
+## 10. Conclusion
 
 Ce TP a montré, sur le même exemple (`IDao`, `IMetier`, résultat `21.0`), l'évolution de l'assemblage des objets : de l'instanciation manuelle à l'injection par le conteneur Spring. Il a permis de comprendre :
 
