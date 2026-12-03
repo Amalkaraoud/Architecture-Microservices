@@ -581,19 +581,6 @@ Test rapide : ouvrir `http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3`
 
 ---
 
-<a id="limites"></a>
-## 12. Écarts avec l'énoncé et limites
-
-**Écarts de configuration**
-
-| Point | Énoncé | Réalisé | Justification |
-|---|---|---|---|
-| `maven-war-plugin` | version 3.4.0 seule | version 3.4.0 + `<failOnMissingWebXml>false</failOnMissingWebXml>` | Le projet n'a pas de `web.xml` (remplacé par `@ApplicationPath`, comme l'énoncé le demande) ; sans cette option, le packaging `war` échoue avec « webxml attribute is required ». |
-| Contexte d'application | `/RestWebApp_war_exploded` par défaut | `/RestWebApp` | Pour que les URL de test de l'énoncé (`/RestWebApp/api/...`) fonctionnent. |
-| JRE de la configuration Tomcat | exemple : JDK 27 | Temurin 17 | Cohérent avec `release 17` du `pom.xml`. |
-
-**Limites du service**
-- Les opérations sont stockées en mémoire : perdues au redémarrage de Tomcat ou au redéploiement.
 - Aucun test automatisé : la vérification a été faite manuellement (navigateur, `curl.exe`, Postman), comme l'énoncé le demande.
 - `GET /operations` ne garantit pas l'ordre des opérations (`ConcurrentHashMap` n'est pas ordonnée).
 - Les statuts d'erreur sans corps (404 notamment) s'accompagnent de la page d'erreur HTML de Tomcat ; une API de production renverrait un corps JSON d'erreur homogène.
