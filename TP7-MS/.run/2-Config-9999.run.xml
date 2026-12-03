@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="2-Config-9999" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.exemple.config.ConfigServiceApplication" />
+    <module name="config-service" />
+    <envs>
+      <env name="CONFIG_REPO_URI" value="file:///C:/tmp/tp7-config/calculatrice-config-repo" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

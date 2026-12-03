@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="5-Historique-8082" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.exemple.historique.HistoriqueServiceApplication" />
+    <module name="historique-service" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
