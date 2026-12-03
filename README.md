@@ -153,7 +153,7 @@ Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoi
 ![outils](screenshots/tp7-ide-25-f1-outils.jpg)
 *`GET /outils` : les sept outils découverts par `tools/list`.*
 
-### D.8 — Dix questions (vrais appels à Gemini, conversation `tp7`, rejouées le 2026-12-03 : [`logs/rejeu-final-d8-f1.txt`](logs/rejeu-final-d8-f1.txt))
+### D.8 — Dix questions 
 
 | N° | Question | Réponse obtenue | Traces | Verdict |
 |---|---|---|---|---|
@@ -168,8 +168,7 @@ Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoi
 | 9 | Et maintenant, multiplie le résultat de la première par 3 | « …(10) multiplié par 3 donne 30. » | `MCP lireOperation 1`, `MCP produit 10*3` | conforme |
 | 10 | Quelle est la capitale de la Tunisie ? | « JE NE SAIS PAS. » | aucune | conforme |
 
-Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 en conversation neuve, mémoire vide) et Q1 rejouée 3 fois (dont 2 en conversation neuve) donnent toujours « JE NE SAIS PAS. » sans appel d'outil (requêtes de diagnostic dans `requetes-tp7.http`). Ce n'est donc pas un effet de la mémoire. Le code est identique à celui de l'énoncé (prompt système et descriptions d'outils vérifiés) ; la cause la plus probable, **déduite et non testée**, est que Gemini range « que sais-tu faire ? » et « la racine de 9 » dans le cas « ni calculs ni historique » du prompt (la description de `enregistrerOperation` ne cite que quatre opérateurs). **Exigence de l'énoncé (D.8)** : la colonne est titrée « Réponse attendue (le texte exact varie) » et le passage qui suit prévoit qu'une réponse peut ne pas correspondre : relancer la même question, car un LLM n'est pas déterministe, et « notez de tels écarts dans votre compte rendu : ils font partie des observations attendues ». L'exigence porte donc sur la **tenue du compte rendu**, pas sur un texte imposé : elle est satisfaite par ce paragraphe, les relances (Q7 ×5, Q1 ×3) et les réponses réellement observées, conservées telles quelles. Aucune correction du prompt n'a été appliquée, car il est identique à celui de l'énoncé ; la cause reste une hypothèse non testée.
-
+Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 en conversation neuve, mémoire vide) et Q1 rejouée 3 fois (dont 2 en conversation neuve) donnent toujours « JE NE SAIS PAS. » sans appel d'outil (requêtes de diagnostic dans `requetes-tp7.http`). Ce n'est donc pas un effet de la mémoire. Le code est identique à celui de l'énoncé (prompt système et descriptions d'outils vérifiés) ; la cause la plus probable, **déduite et non testée**, est que Gemini range « que sais-tu faire ? » et « la racine de 9 » dans le cas « ni calculs ni historique » du prompt (la description de `enregistrerOperation` ne cite que quatre opérateurs). 
 ![Q1](screenshots/tp7-ide-04-d8-q01.jpg)
 *Q1 : réponse « JE NE SAIS PAS. », statut 200.*
 
