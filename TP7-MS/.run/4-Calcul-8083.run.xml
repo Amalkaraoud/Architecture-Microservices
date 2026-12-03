@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="4-Calcul-8083" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.exemple.calcul.CalculServiceApplication" />
+    <module name="calcul-service" />
+    <option name="PROGRAM_PARAMETERS" value="--server.port=8083 --spring.grpc.server.port=9093" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,24 @@
+$ git commit : calcul.max-operande=5000 (commit temporaire) puis POST http://localhost:8081/actuator/refresh (instance 8081 seulement)
+["config.client.version","calcul.max-operande"]
+
+$ GET :8081/calcul/config
+maxOperande 5000
+$ GET :8083/calcul/config (non rafraichie)
+maxOperande 2000
+
+$ REST  GET :8081/calcul/somme?a=3000&b=1
+3001 [HTTP 200]
+$ REST  GET :8083/calcul/somme?a=3000&b=1
+Erreur : operande hors limite (max 2000) [HTTP 400]
+$ MCP   POST :8081/mcp tools/call somme {a:3000,b:1}
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"3001"}],"isError":false}}
+
+$ MCP   POST :8083/mcp tools/call somme {a:3000,b:1}
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"Erreur : operande hors limite (max 2000)\nErreur : operande hors limite (max 2000)"}],"isError":true}}
+
+$ gRPC (via historique-service) POST :8082/operations {"operateur":"somme","a":3000,"b":1}  x4 (alternance 9091 / 9093)
+{"id":3,"operateur":"somme","a":3000,"b":1,"resultat":3001.0} [HTTP 201]
+{"erreur":"Erreur : operande hors limite (max 2000)"} [HTTP 400]
+{"id":4,"operateur":"somme","a":3000,"b":1,"resultat":3001.0} [HTTP 201]
+{"erreur":"Erreur : operande hors limite (max 2000)"} [HTTP 400]
+retour : maxOperande 2000

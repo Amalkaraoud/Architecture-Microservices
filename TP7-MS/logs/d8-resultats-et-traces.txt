@@ -1,0 +1,59 @@
+--- 1. Bonjour, que sais-tu faire ?
+[200, 2.5 s] JE NE SAIS PAS.
+   assistant: [assistant-service] (tp7) question : Bonjour, que sais-tu faire ?
+   assistant: [assistant-service] (tp7) reponse : JE NE SAIS PAS.
+--- 2. Combien font 8 plus 2 ?
+[200, 2.9 s] 8 plus 2 font 10.
+   assistant: [assistant-service] (tp7) question : Combien font 8 plus 2 ?
+   assistant: [assistant-service] (tp7) reponse : 8 plus 2 font 10.
+   calcul-8081: [calcul-service:8081] MCP somme 8+2
+--- 3. Multiplie 6 par 7
+[200, 2.5 s] 6 multiplié par 7 font 42.
+   assistant: [assistant-service] (tp7) question : Multiplie 6 par 7
+   assistant: [assistant-service] (tp7) reponse : 6 multiplié par 7 font 42.
+   calcul-8081: [calcul-service:8081] MCP produit 6*7
+--- 4. Divise 7 par 0
+[200, 2.4 s] Erreur : Division par 0 impossible
+   assistant: [assistant-service] (tp7) question : Divise 7 par 0
+   assistant: [nio-8090-exec-5] o.s.ai.mcp.SyncMcpToolCallback           : Error calling tool: [TextContent[annotations=null, text=Erreur : Division par 0 impossible
+   assistant: [assistant-service] (tp7) reponse : Erreur : Division par 0 impossible
+   calcul-8081: [calcul-service:8081] MCP division 7/0
+--- 5. Enregistre dans l'historique la somme de 8 et 2
+[200, 3.2 s] L'opération a bien été enregistrée sous le numéro 1 avec pour résultat 10.
+   assistant: [assistant-service] (tp7) question : Enregistre dans l'historique la somme de 8 et 2
+   assistant: [assistant-service] (tp7) reponse : L'opération a bien été enregistrée sous le numéro 1 avec pour résultat 10.
+   historique: [historique-service] MCP enregistrerOperation somme 8 2
+   historique: [historique-service] gRPC -> 192.0.2.2:9091 : somme
+   calcul-8081: [calcul-service:8081] gRPC somme 8,2
+--- 6. Enregistre aussi le produit de 6 par 7, puis la division de 7 par 2
+[200, 2.7 s] Le produit de 6 par 7 a été enregistré sous le numéro 2 (résultat : 42), et la division de 7 par 2 sous le numéro 3 (résultat : 3.5).
+   assistant: [assistant-service] (tp7) question : Enregistre aussi le produit de 6 par 7, puis la division de 7 par 2
+   assistant: [assistant-service] (tp7) reponse : Le produit de 6 par 7 a été enregistré sous le numéro 2 (résultat : 42), et la division de 7 par 2 sous le numéro 3 (résultat : 3.5).
+   historique: [historique-service] MCP enregistrerOperation produit 6 7
+   historique: [historique-service] gRPC -> 192.0.2.2:9093 : produit
+   historique: [historique-service] MCP enregistrerOperation division 7 2
+   historique: [historique-service] gRPC -> 192.0.2.2:9091 : division
+   calcul-8081: [calcul-service:8081] gRPC division 7,2
+   calcul-8083: [calcul-service:8083] gRPC produit 6,7
+--- 7. Enregistre la racine de 9
+[200, 1.6 s] JE NE SAIS PAS.
+   assistant: [assistant-service] (tp7) question : Enregistre la racine de 9
+   assistant: [assistant-service] (tp7) reponse : JE NE SAIS PAS.
+--- 8. Quelles opérations ai-je enregistrées ?
+[200, 2.6 s] Voici les opérations enregistrées :
+- n°1 : somme de 8 et 2 = 10.0
+- n°2 : produit de 6 et 7 = 42.0
+- n°3 : division de 7 et 2 = 3.5
+   assistant: [assistant-service] (tp7) question : Quelles opérations ai-je enregistrées ?
+   assistant: [assistant-service] (tp7) reponse : Voici les opérations enregistrées :
+   historique: [historique-service] MCP listerOperations
+--- 9. Et maintenant, multiplie le résultat de la première par 3
+[200, 3.4 s] Le résultat de la première opération (10) multiplié par 3 donne 30.
+   assistant: [assistant-service] (tp7) question : Et maintenant, multiplie le résultat de la première par 3
+   assistant: [assistant-service] (tp7) reponse : Le résultat de la première opération (10) multiplié par 3 donne 30.
+   historique: [historique-service] MCP lireOperation 1
+   calcul-8081: [calcul-service:8081] MCP produit 10*3
+--- 10. Quelle est la capitale de la Tunisie ?
+[200, 1.7 s] JE NE SAIS PAS.
+   assistant: [assistant-service] (tp7) question : Quelle est la capitale de la Tunisie ?
+   assistant: [assistant-service] (tp7) reponse : JE NE SAIS PAS.
