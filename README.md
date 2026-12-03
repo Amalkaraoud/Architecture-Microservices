@@ -79,6 +79,9 @@ Sept programmes en marche, une console par programme (`started on port …`) :
 ![8888](screenshots/tp7-ide-55-port-8888-passerelle.jpg)
 *Console de la passerelle : `Netty started on port 8888`.*
 
+![Eureka](screenshots/tp7-ide-90-eureka-cinq-services.png)
+*`GET :8761/eureka/apps` (client HTTP d'IntelliJ) : CALCUL-SERVICE 2 instances (8081, 8083), ASSISTANT-SERVICE 8090, GATEWAY-SERVICE 8888, HISTORIQUE-SERVICE 8082, CONFIG-SERVICE 9999, tous `UP`.*
+
 ![IntelliJ](screenshots/tp7-ide-00-about-intellij.jpg)
 *Help > About : IntelliJ IDEA 2026.3.0.1, dans lequel toutes les captures ci-dessous ont été prises.*
 
@@ -165,7 +168,7 @@ Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoi
 | 9 | Et maintenant, multiplie le résultat de la première par 3 | « …(10) multiplié par 3 donne 30. » | `MCP lireOperation 1`, `MCP produit 10*3` | conforme |
 | 10 | Quelle est la capitale de la Tunisie ? | « JE NE SAIS PAS. » | aucune | conforme |
 
-Les deux écarts (Q1, Q7) viennent du prompt système de l'énoncé, qui impose « JE NE SAIS PAS » hors calculs et historique ; ils se reproduisent à température 0,2 et sont notés comme l'énoncé le demande.
+Les deux écarts (Q1, Q7) sont **reproductibles** : Q7 rejouée 5 fois (dont 2 en conversation neuve, mémoire vide) et Q1 rejouée 3 fois (dont 2 en conversation neuve) donnent toujours « JE NE SAIS PAS. » sans appel d'outil (requêtes de diagnostic dans `requetes-tp7.http`). Ce n'est donc pas un effet de la mémoire. Le code est identique à celui de l'énoncé (prompt système et descriptions d'outils vérifiés) ; la cause la plus probable, **déduite et non testée**, est que Gemini range « que sais-tu faire ? » et « la racine de 9 » dans le cas « ni calculs ni historique » du prompt (la description de `enregistrerOperation` ne cite que quatre opérateurs). L'énoncé annonce que le texte exact varie et demande de noter de tels écarts : ils sont notés, le prompt n'a pas été modifié.
 
 ![Q1](screenshots/tp7-ide-04-d8-q01.jpg)
 *Q1 : réponse « JE NE SAIS PAS. », statut 200.*
@@ -216,11 +219,11 @@ Traces des consoles (D.8, rejeu par la passerelle) :
 
 ### D.2, D.3, D.4
 
-![D.2 8081](screenshots/tp7-ide-15-d2-console-8081-six-mcp-trois-grpc.jpg)
-*D.2 (URL MCP en dur vers 8081) : six traces `MCP somme` puis trois `gRPC somme` sur 8081.*
+![D.2 8081](screenshots/tp7-ide-98-d2-console-8081-six-mcp-trois-grpc.png)
+*D.2 (URL MCP en dur vers 8081, commit `04bc253`, assistant redémarré) : six questions 2 donnent six `MCP somme 8+2`, puis six questions 5 donnent trois `gRPC somme 8,2` sur 8081.*
 
-![D.2 8083](screenshots/tp7-ide-16-d2-console-8083-trois-grpc.jpg)
-*Console 8083 : trois `gRPC somme 8,2` et aucune trace MCP.*
+![D.2 8083](screenshots/tp7-ide-97-d2-console-8083-trois-grpc.png)
+*Console 8083 (démarrée juste avant) : trois `gRPC somme 8,2` et aucune trace MCP. La configuration F.2 a ensuite été rétablie (commit `c185c30`).*
 
 ![D.3](screenshots/tp7-ide-17-d3-autre-conversation.jpg)
 *D.3, question 9 avec `conversation=autre` : l'agent relit l'historique par l'outil `lireOperation`.*
@@ -233,16 +236,22 @@ Traces des consoles (D.8, rejeu par la passerelle) :
 
 ## E — Ce que voit le LLM
 
-Commits `d20bfaa` (DEBUG) puis `d0f5c32` (retour à INFO). `JournalOutilsAdvisor` et `SimpleLoggerAdvisor` journalisent, uniquement en DEBUG, le prompt et les définitions d'outils que Spring AI 2.0.3 n'écrit pas seul.
+Commits `c282d5c` (DEBUG) puis `cf3b33d` (retour à INFO) dans le dépôt actif `C:\tmp\tp7-config\calculatrice-config-repo` (`CONFIG_REPO_URI` de `2-Config-9999`). `JournalOutilsAdvisor` et `SimpleLoggerAdvisor` journalisent, uniquement en DEBUG, le prompt et les définitions d'outils que Spring AI 2.0.3 n'écrit pas seul.
 
-![refresh DEBUG](screenshots/tp7-ide-20-e1-refresh-debug.jpg)
-*`POST :8090/actuator/refresh` : `logging.level.org.springframework.ai` est appliqué sans redémarrage.*
+![refresh DEBUG](screenshots/tp7-ide-91-e1-refresh-logging-level.png)
+*`POST :8090/actuator/refresh` : la réponse liste `logging.level.org.springframework.ai`, appliqué sans redémarrage.*
 
-![console DEBUG](screenshots/tp7-ide-21-e1-debug-toolcall-soustraction.jpg)
-*Console en DEBUG : mémoire, sept définitions d'outils, demande d'appel `soustraction {"b":5,"a":12}` renvoyée par Gemini, résultat `7`.*
+![prompt](screenshots/tp7-ide-92-e1-debug-prompt-memoire.png)
+*Question 2 en DEBUG, point 1 : le prompt avec les messages précédents de la conversation `tp7` (mémoire) et la question, puis `définition des outils jointe à la requête : 7 outils`.*
+
+![demande d'appel](screenshots/tp7-ide-93-e1-debug-demande-appel-somme.png)
+*Points 2 et 3 : définitions des outils, puis la réponse de Gemini : pas de texte mais une demande d'appel `somme` avec `{"b":2,"a":8}`.*
+
+![second envoi](screenshots/tp7-ide-94-e1-debug-second-envoi-resultat-10.png)
+*Points 4 et 5 : second envoi avec la demande d'appel et la `ToolResponse` « 10 » ; la réponse finale est « 8 plus 2 font 10. »*
 
 ![retour INFO](screenshots/tp7-ide-22-e1-refresh-retour-info.jpg)
-*Second refresh : retour au niveau INFO.*
+*Retour à INFO : le second refresh liste de nouveau la propriété (capture d'un rejeu antérieur ; le rejeu du 2026-12-03 est attesté par le commit `cf3b33d` et un second `POST /actuator/refresh` de statut 200).*
 
 ## F — L'agent derrière la passerelle
 
@@ -294,26 +303,36 @@ spring.ai.mcp.server.protocol=STATELESS
 ![réponse après arrêt](screenshots/tp7-ide-34-f2-reponse-apres-arret.jpg)
 *L'agent répond toujours « 8 plus 2 font 10. »*
 
-![traces après arrêt](screenshots/tp7-ide-35-f2-six-traces-8081-apres-arret.jpg)
-*Les traces suivantes sont toutes sur 8081.*
+![traces après arrêt](screenshots/tp7-ide-95-f2-instance-8081-seule-six-somme.png)
+*Rejeu du 2026-12-03 : 8083 arrêtée (désinscrite d'Eureka), six questions 2 par la passerelle : six `MCP somme 8+2`, tous sur 8081.*
+
+![question 8](screenshots/tp7-ide-96-f2-question-8-apres-relance-8083.png)
+*8083 relancée, question 8 : « Voici vos opérations enregistrées : n° 1 à n° 4 » (l'outil `listerOperations` passe par `POST :8888/historique-service/mcp`).*
 
 ## Versionnement
 
-`git log --oneline` de `calculatrice-config-repo` (archive `calculatrice-config-repo.zip`, HEAD `7ff6b95`) ; les commits antérieurs `01fff4e … de5f098` sont ceux du TP5 et du TP6 :
+`git log --oneline` de `calculatrice-config-repo` (archive `calculatrice-config-repo.zip`, HEAD `c185c30`) ; les commits `01fff4e … de5f098` sont ceux du TP5 et du TP6 :
 
 ```
+c185c30 D.2 : retour a la configuration F.2 (MCP via la passerelle)                                      rejeu D.2
+04bc253 D.2 (rejeu pour capture) : URL MCP en dur vers 8081 et 8082                                      rejeu D.2
+cf3b33d E.1 : retour des traces Spring AI au niveau INFO                                                  E.1 (2026-12-03)
+c282d5c E.1 : traces DEBUG de Spring AI (assistant-service)                                               E.1 (2026-12-03)
 7ff6b95 Passerelle : prefixe des routes dans endpoint (le client MCP resout /mcp contre l'URL de base)   F.2
 73f0692 Serveurs MCP sans session (STATELESS) derriere la passerelle                                     F.2
 13ea75b Serveurs MCP atteints a travers la passerelle                                                    F.2
-d0f5c32 Retour des traces Spring AI au niveau INFO                                                        E.1
-d20bfaa Traces DEBUG de Spring AI (assistant-service)                                                     E.1
+d0f5c32 Retour des traces Spring AI au niveau INFO                                                        E.1 (2026-12-02)
+d20bfaa Traces DEBUG de Spring AI (assistant-service)                                                     E.1 (2026-12-02)
 9b9dd1e Configuration d'assistant-service                                                                 D.4
 780e1f5 Serveur MCP d'historique-service                                                                  C.3
 0121e6b Serveur MCP de calcul-service                                                                     B.3
 01fff4e … de5f098 (7 commits TP5 et TP6)
 ```
 
+L'arbre de fichiers de `c185c30` est identique à celui de `7ff6b95` (`git diff 7ff6b95` vide) : les quatre commits du 2026-12-03 ne changent pas la configuration finale.
+
 ## Points à noter
 
 - **Ajouts au code de l'énoncé** : `OutilsMcpConfig` (une erreur d'outil en texte brut provoquait un HTTP 500 avec Spring AI 2.0.3 ; elle est renvoyée en JSON au LLM), un bean `OpenAPI` dans `assistant-service` (zone Servers de Swagger), `eureka.client.refresh.enable=false` (comme `calcul-service`).
-- **Captures non IntelliJ** : le tableau de bord Eureka (cinq services) et les pages Swagger UI de D.8 et F.1 sont des pages web, absentes de la fenêtre IntelliJ ; leurs captures de navigateur sont `screenshots/tp7-nav-46…` et `tp7-nav-56…65`, et restent à remplacer par des captures prises depuis IntelliJ.
+- **Captures** : toutes prises dans IntelliJ IDEA 2026.3 (fenêtres Run et Services), sans barre des tâches. Les pages Swagger UI de D.8 et F.1 ne sont pas reproduites : les questions D.8 sont attestées par les captures du client HTTP d'IntelliJ (`tp7-ide-04` à `13`) et par les consoles.
+- **Modèle** : `spring.ai.google.genai.chat.model=gemini-2.5-flash`, mais le champ `model` de la réponse journalisée en DEBUG affiche `gemini-3.5-flash-lite` ; l'origine de cet écart n'a pas été examinée.

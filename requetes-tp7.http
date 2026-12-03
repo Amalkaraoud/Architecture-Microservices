@@ -101,3 +101,20 @@ Content-Type: application/json
 
 ### F.2 - question 2 via la passerelle, nouvelle conversation a chaque envoi (traces dans les consoles de calcul-service)
 GET http://localhost:8888/assistant-service/chat?question=Combien font 8 plus 2 ?&conversation={{$random.uuid}}
+
+### Eureka - synthese des services (5 services attendus)
+GET http://localhost:8761/eureka/apps
+Accept: application/json
+
+> {%
+    response.body.applications.application.forEach(function (a) {
+        var ins = [].concat(a.instance);
+        client.log(a.name + " : " + ins.length + " instance(s) : " + ins.map(function (i) { return i.status + " port " + i.port["$"]; }).join(", "));
+    });
+%}
+
+### D.8 Q7 - diagnostic : meme question, conversation neuve (memoire vide)
+GET http://localhost:8090/chat?question=Enregistre la racine de 9&conversation={{$random.uuid}}
+
+### D.8 Q1 - diagnostic : meme question, conversation neuve (memoire vide)
+GET http://localhost:8090/chat?question=Bonjour, que sais-tu faire ?&conversation={{$random.uuid}}
