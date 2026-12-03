@@ -20,7 +20,7 @@ Le TP6 (Spring Cloud, Config Server, Eureka, passerelle, gRPC) est conservé tel
 
 Versions : Spring Boot **4.0.9**, Spring Cloud **2025.1.2**, Spring gRPC **1.0.3**, Spring AI **2.0.3** (dernière 2.0.x au moment du TP, via le BOM `spring-ai-bom`), modèle Gemini `gemini-2.5-flash`, température 0,2. Les poms déclarent Java 17 ; l'exécution dans IntelliJ s'est faite avec le JDK Eclipse Adoptium 17.0.20.
 
-**Ce qui a été réellement exécuté.** Tout a été rejoué le 3 décembre 2026 dans **IntelliJ IDEA 2026.3.0.1 (build IU-263.7307.353, licence éducation activée)** : les sept programmes sont lancés par des configurations d'exécution du dossier `.run/`, et toutes les requêtes sont envoyées par le **client HTTP intégré** à partir du fichier [`requetes-tp7.http`](requetes-tp7.http) (30 requêtes, sans clé). Les appels à Gemini sont réels. Toutes les captures `screenshots/tp7-ide-*.jpg` sont des captures d'écran de cette fenêtre IntelliJ (consoles de la fenêtre Run, réponses de la fenêtre Services) ; ce sont des JPEG pleine résolution (1456 × 771 px), **recadrés sur la fenêtre IntelliJ** (la barre des tâches Windows est retirée ; la barre d’état de l’IDE est conservée), sauf la capture 16 prise à l’échelle 0,6 (874 × 463 px, texte lisible). Les anciennes captures du TP6 ont été supprimées du dépôt par l’auteure (commit « Delete screenshots directory ») ; le compte rendu `docs/README-TP6.md` y fait encore référence. Exécutés : tout le tableau D.8, D.2, D.3, D.4, la question B.3, E.1 en DEBUG, F.1, F.2 (404, essai STREAMABLE, STATELESS, arrêt/relance de 8083). Le client HTTP d'IntelliJ n'affiche pas la fenêtre Swagger UI (navigateur) : F.1 est vérifié par les définitions `v3/api-docs` et `actuator/gateway/routes` (voir section 12, écart n° 7).
+**Ce qui a été réellement exécuté.** Tout a été rejoué le 3 décembre 2026 dans **IntelliJ IDEA 2026.3.0.1 (build IU-263.7307.353, licence éducation activée)** : les sept programmes sont lancés par des configurations d'exécution du dossier `.run/`, et toutes les requêtes sont envoyées par le **client HTTP intégré** à partir du fichier [`requetes-tp7.http`](requetes-tp7.http) (30 requêtes, sans clé). Les appels à Gemini sont réels. Toutes les captures `screenshots/tp7-ide-*.jpg` sont des captures d'écran de cette fenêtre IntelliJ (consoles de la fenêtre Run, réponses de la fenêtre Services) ; ce sont des JPEG pleine résolution (1456 × 771 px), **recadrés sur la fenêtre IntelliJ** (la barre des tâches Windows est retirée ; la barre d’état de l’IDE est conservée), sauf la capture 16 prise à l’échelle 0,6 (874 × 463 px, texte lisible). Les anciennes captures du TP6 ont été supprimées du dépôt par l’auteure (commit « Delete screenshots directory ») ; le compte rendu `docs/README-TP6.md` y fait encore référence. Exécutés : tout le tableau D.8, D.2, D.3, D.4, la question B.3, E.1 en DEBUG, F.1, F.2 (404, essai STREAMABLE, STATELESS, arrêt/relance de 8083). Le client HTTP d'IntelliJ n'affiche pas Swagger UI ni le tableau de bord Eureka (pages web) : ces captures (`tp7-nav-*`) viennent du navigateur intégré de l'application Claude, le reste vient d'IntelliJ (voir section 12, écart n° 7).
 
 ### Tableau de validation
 
@@ -29,13 +29,38 @@ Versions : Spring Boot **4.0.9**, Spring Cloud **2025.1.2**, Spring gRPC **1.0.3
 | B.4 : 4 outils enregistrés, REST et gRPC inchangés | Conforme (démarrage et `/outils`) | captures 1, 2, 25 |
 | C.3 : 3 outils enregistrés | Conforme | captures 1, 25 |
 | B.3 : limite 5000 sur 8081 seule, appliquée à REST, gRPC et MCP sans redémarrage | Conforme (rejoué dans IntelliJ, section 6) | captures 36 à 45, `logs/b3-limite-5000.txt` |
-| D.8 : dix questions avec traces | 8 conformes sur 10 ; 2 écarts du LLM (Q1, Q7), documentés | captures 4 à 14 |
+| D.8 : dix questions avec traces | 8 conformes sur 10 ; 2 écarts du LLM (Q1, Q7), documentés ; rejoué par Swagger UI via la passerelle (zone Responses) | captures `tp7-ide` 4 à 14 et 66 à 69, `tp7-nav` 56 à 65 |
 | D.2, D.3, D.4 | Exécutés ; D.3 et D.4 diffèrent de l'attendu (section 8) | captures 15 à 19 |
 | E.1 : DEBUG à chaud, 5 éléments retrouvés dans l'ordre | Conforme (avec un ajout de code, écart n° 2) | captures 20 à 22 |
 | F.1 : Swagger, 5 routes, 4 requêtes | Conforme (avec un bean `OpenAPI`, écart n° 3) | captures 23 à 28 |
 | F.2 : 404, rôle de `endpoint`, STREAMABLE puis STATELESS | Reproduit et documenté | captures 29 à 35 |
 | Archive du dépôt de configuration avec `.git` | Fournie, aux 7 commits antérieurs (TP5 et TP6) + 8 du TP7 | `calculatrice-config-repo.zip` |
 | Aucune clé d'API dans les fichiers, les deux dépôts, les logs, les captures | Vérifié (section 13) | contrôles listés |
+
+---
+
+### Livrables visuels demandés par l'énoncé (« Travail à rendre »)
+
+| Livrable de l'énoncé | Où le trouver |
+|---|---|
+| D.8 : réponse (zone Responses de Swagger UI) + traces assistant / historique / calcul pour chaque question | Section 8, D.8 : captures `tp7-nav-56` à `65` (Swagger UI de la passerelle, Request URL et Response body) et `tp7-ide-66` à `69` (consoles) ; rejeu par le client HTTP d'IntelliJ : `tp7-ide-04` à `14` |
+| Capture de `GET /outils` : les sept outils | `tp7-nav-48-f1-swagger-outils-sept.jpg` (Swagger UI) et `tp7-ide-25-f1-outils.jpg` (client HTTP) |
+| Console d'assistant-service en DEBUG (E.1) : demande d'appel d'outil et résultat | `tp7-ide-21-e1-debug-toolcall-soustraction.jpg` |
+| Tableau de bord Eureka : cinq services, CALCUL-SERVICE avec deux instances | ![Eureka](screenshots/tp7-nav-46-eureka-cinq-services.jpg) |
+| `http://localhost:9999/assistant-service/default` : deux sources de propriétés | `tp7-ide-03-config-server-deux-sources.jpg` |
+| `git log --oneline` du dépôt de configuration | Section 14 (sortie réelle de la commande, HEAD `7ff6b95`) |
+| F.2 : consoles des deux instances en STATELESS (alternance des traces `MCP somme`) | `tp7-ide-31` et `tp7-ide-32` |
+| Les sept consoles : `started on port` 8761, 9999, 8081, 8083, 8082, 8090, 8888 | `tp7-ide-49` (Eureka 8761), `50` (Config 9999), `51` (Calcul 8081), `52` (Calcul 8083), `53` (Historique 8082), `54` (Assistant 8090), `55` (Passerelle 8888) |
+
+![port 8761](screenshots/tp7-ide-49-port-8761-eureka.jpg)
+![port 9999](screenshots/tp7-ide-50-port-9999-config.jpg)
+![port 8081](screenshots/tp7-ide-51-port-8081-calcul.jpg)
+![port 8083](screenshots/tp7-ide-52-port-8083-calcul.jpg)
+![port 8082](screenshots/tp7-ide-53-port-8082-historique.jpg)
+![port 8090](screenshots/tp7-ide-54-port-8090-assistant.jpg)
+![port 8888](screenshots/tp7-ide-55-port-8888-passerelle.jpg)
+
+*Action :* ouverture de chaque onglet de la fenêtre Run d'IntelliJ après le démarrage. *Consigne vérifiée :* la ligne `Tomcat started on port …` (ou `Netty started on port 8888` pour la passerelle) apparaît dans les sept consoles. *Résultat observé :* les sept lignes sont présentes ; les captures 51 et 52 montrent aussi les ports gRPC 9091 et 9093.
 
 ---
 
@@ -68,7 +93,7 @@ JDK 17 minimum (21 utilisé), Maven 3.9+, accès Internet, une clé d'API Gemini
 ├── gateway-service/                 passerelle (8888) ; swagger : 3e entrée assistant-service
 ├── assistant-service/               agent Spring AI / Gemini (8090)  [nouveau]
 ├── calculatrice-config-repo.zip     dépôt de configuration avec son dossier .git (15 commits)
-├── screenshots/                     captures IntelliJ tp7-ide-00 à tp7-ide-45 (les captures du TP6 ont été retirées du dépôt par l’auteure)
+├── screenshots/                     captures `tp7-ide-*` (fenêtre IntelliJ), `tp7-nav-*` (navigateur intégré : Eureka et Swagger UI) (les captures du TP6 ont été retirées du dépôt par l’auteure)
 ├── logs/                            journaux bruts utiles (DEBUG E.1, 404, session MCP, B.3)
 ├── docs/README-TP6.md               compte rendu du TP6
 ├── .run/                            configurations d'exécution IntelliJ des sept programmes (sans clé)
@@ -147,6 +172,24 @@ Fichiers : `calcul-service/pom.xml` (propriété `spring-ai.version` 2.0.3, BOM 
 ![assistant-service démarré sur 8090](screenshots/tp7-ide-02-assistant-8090-demarre.jpg)
 
 **Captures 1 et 2** (B.4, C.3, D) — *Action :* redémarrage de `historique-service` puis d'`assistant-service` par le bouton « Rerun » de la fenêtre Run. *Consigne vérifiée :* chaque console montre `Tomcat started on port …`, l'inscription Eureka et `Started …Application`. *Résultat observé :* `Tomcat started on port 8082` / `8090`, `registration status: 204`, `Started HistoriqueServiceApplication in 9.116 seconds` et `Started AssistantServiceApplication in 9.988 seconds`. Les sept onglets de la fenêtre Run (Config-9999, Calcul-8081, Calcul-8083, Historique-8082, Gateway-8888, Assistant-8090) sont visibles et en cours d'exécution ; les ports des autres programmes sont corroborés par les captures 24 (routes de la passerelle, `management.port`) et par les traces des consoles 8081 et 8083 (captures 15, 16, 31, 32). Le message « Registered tools » est émis par `McpServerStatelessAutoConfiguration` (configuration finale STATELESS). La bannière « Lombok requires enabled annotation processing » est une notification d'IDE sans effet sur l'exécution.
+
+**B.4 sur les deux instances de `calcul-service`, et C.3** — vérifications de l'énoncé, une par une :
+
+![8081 : Located environment](screenshots/tp7-ide-70-b4-calcul-8081-config-located.jpg)
+![8081 : Registered tools 4](screenshots/tp7-ide-71-b4-calcul-8081-registered-tools-4.jpg)
+![8083 : Located environment](screenshots/tp7-ide-72-b4-calcul-8083-config-located.jpg)
+![8083 : Registered tools 4](screenshots/tp7-ide-73-b4-calcul-8083-registered-tools-4.jpg)
+![config calcul-service](screenshots/tp7-nav-76-b4-config-calcul-service-default.jpg)
+![Swagger somme 2+3](screenshots/tp7-nav-74-b4-swagger-calcul-somme-2-3.jpg)
+![GET /mcp : 405](screenshots/tp7-nav-75-b4-get-mcp-405.jpg)
+![config historique-service](screenshots/tp7-nav-77-c3-config-historique-service-default.jpg)
+
+- *Located environment* (captures 70 et 72) : `Fetching config from server at : http://localhost:9999` puis `Located environment: name=calcul-service, profiles=[default], …, version=7ff6b95…` dans chaque instance.
+- *Serveur MCP* (71 et 73) : `McpServerStatelessAutoConfiguration : Registered tools: 4` sur 8081 et 8083 (le nom de la classe, `McpServerStatelessAutoConfiguration`, reflète le mode STATELESS de la configuration finale) ; le gRPC démarre toujours (ports 9091 et 9093, captures 51 et 52).
+- *Config Server* (76 et 77) : `http://localhost:9999/calcul-service/default` montre `spring.ai.mcp.server.*` et `calcul.max-operande=2000` ; `http://localhost:9999/historique-service/default` montre `spring.ai.mcp.server.*` et `historique.max-operations=50`. Aucune clé n'y figure.
+- *Swagger UI* (74) : l'API REST n'a pas changé : `GET /calcul/somme?a=2&b=3` répond `5` ; la liste des opérations ne contient aucun `/mcp` (ce n'est pas un contrôleur REST). Le document OpenAPI de `calcul-service` déclare la passerelle comme serveur (`http://localhost:8888/calcul-service`, TP4) : l'essai est donc fait depuis le Swagger UI de la passerelle (définition `calcul-service`), depuis la page propre à 8081 il échoue en CORS vers 8888 (limite de ce montage, sans lien avec le TP7).
+- *GET /mcp* (75) : le navigateur reçoit `HTTP 405` (page vide) : normal, MCP attend des POST JSON-RPC.
+- *C.3* : `POST /operations` renvoie 201 avec trace gRPC (capture 43 ; D.8 Q5) et `Registered tools: 3` (capture 1).
 
 ### Questions B
 
@@ -241,6 +284,40 @@ Fichiers : `AssistantServiceApplication`, `agent/CalculatriceAgent.java` (prompt
 - *Q7* : « JE NE SAIS PAS. » sans appel d'outil (4 essais sur 4 identiques) : le LLM juge « racine » hors périmètre avant d'appeler `enregistrerOperation`, donc l'échec « opérateur inconnu » du serveur n'est pas observé (l'outil renvoie ce message quand on l'appelle avec un opérateur inconnu, voir `HistoriqueTools`).
 - Message d'erreur dupliqué : le texte renvoyé par l'outil de division contient deux fois « Erreur : … » (ex. `Erreur : operande hors limite…\nErreur : operande hors limite…` en B.3) ; sans conséquence, le LLM l'explique correctement.
 
+### D.8 rejoué par Swagger UI via la passerelle (zone Responses)
+
+L'énoncé demande la capture de la zone *Responses* de Swagger UI. Le Swagger UI de la passerelle (`http://localhost:8888/swagger-ui/index.html`, définition `assistant-service`, `GET /chat`, conversation `tp7`) s'ouvre dans le navigateur intégré de l'application ; les dix questions y ont été rejouées après redémarrage d'`historique-service` (historique vide ; mémoire d'`assistant-service` vide). Les consoles de la même séquence sont aux captures `tp7-ide-66` à `69`.
+
+| N° | Réponse observée dans Swagger UI | Capture |
+|---|---|---|
+| 1 | « JE NE SAIS PAS. » (même écart que ci-dessus) | `tp7-nav-56` |
+| 2 | « 8 plus 2 font 10. » | `tp7-nav-57` |
+| 3 | « 6 multiplié par 7 font 42. » | `tp7-nav-58` |
+| 4 | « La division par 0 est impossible. » | `tp7-nav-59` |
+| 5 | « L'opération a bien été enregistrée sous le numéro 1. » | `tp7-nav-60` |
+| 6 | opérations n° 2 (produit) et n° 3 (division) enregistrées | `tp7-nav-61` |
+| 7 | « JE NE SAIS PAS. » (même écart) | `tp7-nav-62` |
+| 8 | liste n° 1 (8+2=10), n° 2 (6×7=42), n° 3 (7÷2=3,5) | `tp7-nav-63` |
+| 9 | « Le résultat de la première opération (10) multiplié par 3 donne 30. » | `tp7-nav-64` |
+| 10 | « JE NE SAIS PAS. » | `tp7-nav-65` |
+
+![Swagger Q1](screenshots/tp7-nav-56-d8-swagger-q01.jpg)
+![Swagger Q2](screenshots/tp7-nav-57-d8-swagger-q02.jpg)
+![Swagger Q3](screenshots/tp7-nav-58-d8-swagger-q03.jpg)
+![Swagger Q4](screenshots/tp7-nav-59-d8-swagger-q04.jpg)
+![Swagger Q5](screenshots/tp7-nav-60-d8-swagger-q05.jpg)
+![Swagger Q6](screenshots/tp7-nav-61-d8-swagger-q06.jpg)
+![Swagger Q7](screenshots/tp7-nav-62-d8-swagger-q07.jpg)
+![Swagger Q8](screenshots/tp7-nav-63-d8-swagger-q08.jpg)
+![Swagger Q9](screenshots/tp7-nav-64-d8-swagger-q09.jpg)
+![Swagger Q10](screenshots/tp7-nav-65-d8-swagger-q10.jpg)
+![traces calcul 8081](screenshots/tp7-ide-66-d8-swagger-trace-calcul-8081.jpg)
+![traces calcul 8083](screenshots/tp7-ide-67-d8-swagger-trace-calcul-8083.jpg)
+![traces historique 8082](screenshots/tp7-ide-68-d8-swagger-trace-historique-8082.jpg)
+![traces assistant 8090](screenshots/tp7-ide-69-d8-swagger-trace-assistant-8090.jpg)
+
+*Action :* chaque question saisie dans `GET /chat` de Swagger UI (passerelle), puis *Execute*. *Consigne vérifiée :* réponse et traces de chaque question (énoncé, tableau D.8). *Résultat observé :* mêmes comportements qu'au premier rejeu (8 conformes, Q1 et Q7 en écart). Traces : `MCP somme 8+2`, `gRPC somme 8,2` et `gRPC division 7,2` sur 8081 ; `MCP produit 6*7`, `MCP division 7/0`, `gRPC produit 6,7` et `MCP produit 10*3` sur 8083 ; `MCP enregistrerOperation …` (somme, produit, division), `gRPC -> …:9091/9093`, `MCP listerOperations`, `MCP lireOperation 1` sur historique ; aucune trace pour Q1, Q7 et Q10. Les instances 8081 et 8083 se partagent les appels MCP (STATELESS derrière la passerelle, section 10). La capture de l'historique `GET /operations` reste celle du client HTTP (capture 14).
+
 ### Questions D
 
 - **D.1.** Ordre pour la question 5 : (1) client → `GET /chat` d'assistant-service ; (2) **HTTPS vers Gemini** (prompt + 7 définitions d'outils) ; (3) Gemini répond par une demande d'appel `enregistrerOperation(somme, 8, 2)` ; (4) `tools/call` MCP vers historique-service (`POST :8082/mcp`, trace `MCP enregistrerOperation somme 8 2`) ; (5) historique-service interroge **Eureka** (`DiscoveryClient`), lit la métadonnée `grpc.port` d'une instance (tourniquet) et appelle `Calculer` en **gRPC** (trace `gRPC -> …:909x : somme`) ; (6) trace `gRPC somme 8,2` dans calcul-service ; (7) retour gRPC → l'opération est ajoutée → résultat MCP à l'agent ; (8) **second HTTPS vers Gemini** avec le résultat de l'outil ; (9) réponse en français. **Question 6** : deux appels d'outil successifs → **3 allers-retours** vers Gemini (un par outil + un pour la réponse finale) ; la trace de la question 6 montre bien deux `MCP enregistrerOperation`.
@@ -283,6 +360,13 @@ Configuration : commit `d20bfaa` « Traces DEBUG de Spring AI (assistant-service
 ### F.1 — Swagger de la passerelle et routes
 
 Modification : `gateway-service/src/main/resources/application.yml`, troisième entrée `assistant-service` / `/assistant-service/v3/api-docs` dans `springdoc.swagger-ui.urls`.
+
+**Swagger UI de la passerelle** (navigateur intégré, `http://localhost:8888/swagger-ui/index.html`) : la liste déroulante *Select a definition* est positionnée sur `assistant-service` et la zone **Servers** indique `http://localhost:8888/assistant-service` (consigne F.1) ; `GET /outils` exécuté depuis cette page renvoie les sept outils.
+
+![Swagger UI passerelle : zone Servers](screenshots/tp7-nav-47-f1-swagger-passerelle-servers.jpg)
+![Swagger UI passerelle : GET /outils](screenshots/tp7-nav-48-f1-swagger-outils-sept.jpg)
+
+Vérification complémentaire par le client HTTP d'IntelliJ :
 
 ![api-docs de l’assistant via la passerelle](screenshots/tp7-ide-23-f1-swagger-servers.jpg)
 ![routes](screenshots/tp7-ide-24-f1-routes-passerelle.jpg)
@@ -433,7 +517,7 @@ Client ──HTTP GET──► gateway:8888 ──(Eureka : route ASSISTANT-SERV
 4. **`eureka.client.refresh.enable=false`** dans `assistant-service/application.properties` : sans lui, `POST /actuator/refresh` détruisait puis recréait le client Eureka, le service se désinscrivait et ne se réinscrivait pas (erreur 400 sur le renouvellement du bail). `calcul-service` utilise déjà ce réglage (TP5).
 5. **F.2 : `endpoint`** (404 et correction, sections 10) ; en STREAMABLE derrière la passerelle l'agent ne démarre pas du tout (l'énoncé prévoit seulement des questions qui échouent).
 6. **Comportement du LLM** : écarts Q1, Q7, D.3, D.4 décrits plus haut. *Observation sur le modèle* : la propriété demande `gemini-2.5-flash` ; la réponse de l'API (champ `modelVersion`, reproduit par un appel direct à `generateContent`) indique `gemini-3.5-flash-lite` : Google sert cet alias avec ce modèle ; non investigué plus loin.
-7. **Captures et Swagger UI.** Toutes les captures sont prises dans IntelliJ IDEA 2026.3 (fenêtres Run et Services). Le client HTTP d'IntelliJ n'affiche pas la page Swagger UI, qui est une page web : F.1 est donc vérifié par `v3/api-docs` (zone Servers) et `actuator/gateway/routes`, pas par la page Swagger elle-même. Toutes les captures sont recadrées sur la fenêtre IntelliJ (barre des tâches Windows retirée) ; la capture 16 est à l’échelle 0,6, les autres en pleine résolution.
+7. **Captures et Swagger UI.** Toutes les captures sont prises dans IntelliJ IDEA 2026.3 (fenêtres Run et Services). Le client HTTP d'IntelliJ n'affiche pas la page Swagger UI, qui est une page web : les pages Swagger UI (D.8, F.1) et le tableau de bord Eureka sont donc capturés dans le navigateur intégré de l'application Claude (captures `tp7-nav-*`, hors fenêtre IntelliJ), en complément des captures IntelliJ (`v3/api-docs`, `actuator/gateway/routes`, consoles). Toutes les captures sont recadrées sur la fenêtre IntelliJ (barre des tâches Windows retirée) ; la capture 16 est à l’échelle 0,6, les autres en pleine résolution.
 8. **Attente de la passerelle** : après l'arrêt ou le redémarrage d'une instance, 30 à 40 secondes d'erreurs 500/503 sont possibles (cache Eureka de la passerelle) : observé lors de la première exécution de F.2 (une erreur sur trois questions) et au démarrage de l'assistant juste après celui d'historique-service (HTTP 500 sur `/historique-service/mcp`). **Il faut attendre ~30 s entre le redémarrage d'un service et celui de l'assistant.** Dans la dernière exécution, aucune erreur après l'arrêt de 8083.
 9. **Format de clé.** Les nouvelles clés d'AI Studio n'ont plus le préfixe historique des clés Google que cherche l'énoncé dans son contrôle `git grep` : le contrôle de secrets du dépôt a donc aussi cherché le nouveau préfixe et des fragments de la clé elle-même.
 10. **Expériences non commitées.** Dans cette exécution IntelliJ, les modifications temporaires du dépôt de configuration (limite 5000 en B.3, DEBUG en E.1, protocoles et URL en F.2) ont été faites dans l'arbre de travail (le Config Server `file://` sert l'arbre de travail) puis annulées par `git checkout` / `git reset --hard`, car le poste de pilotage ne pouvait pas écrire `.git/COMMIT_EDITMSG` (« Permission denied »). L'historique du dépôt de configuration (section 14) reste celui de la première exécution ; son HEAD `7ff6b95` est restauré, arbre propre. L'énoncé demande des commits : l'archive fournie en contient.
