@@ -36,7 +36,7 @@ Le TP7 part du projet du TP6 et conserve ses cinq programmes : `eureka-service`,
 | `historique-service` : REST et appel gRPC vers le calcul inchangés | `historique-service` devient aussi un serveur MCP : 3 outils (`enregistrerOperation`, `listerOperations`, `lireOperation`) |
 | `gateway-service` et ses routes dynamiques | L'agent et les serveurs MCP sont atteints **par la passerelle** ; traces Spring AI activables à chaud |
 
-L'utilisateur n'appelle donc plus une API : il écrit en français (« Combien font 8 plus 2 ? », « Enregistre ce calcul dans l'historique »), le modèle choisit l'outil MCP, et l'appel gRPC du TP6 sert toujours à l'enregistrement dans l'historique. Les réponses d'un LLM ne sont pas déterministes ; les écarts constatés sont notés dans le [README du TP7](./TP7-MS/README.md).
+L'utilisateur n'appelle donc plus une API : il écrit en français (« Combien font 8 plus 2 ? », « Enregistre ce calcul dans l'historique »), le modèle choisit l'outil MCP, et l'appel gRPC du TP6 sert toujours à l'enregistrement dans l'historique. Les réponses d'un LLM pouvant varier d'une exécution à l'autre, le [README du TP7](./TP7-MS/README.md) rapporte celles d'une exécution réelle.
 
 ## À venir : TP7 avec Groq
 

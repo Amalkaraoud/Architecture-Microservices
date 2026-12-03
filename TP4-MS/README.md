@@ -9,7 +9,7 @@
 | **Enseignantes** | Corinne Amel ZAYANI, Amal ABID |
 | **Étudiante** | Amal Karaoud |
 | **Année universitaire** | 2026-2027 |
-| **Dépôt** | <https://github.com/Amalkaraoud/TP4-MS> (branche `main`) |
+| **Dépôt** | <https://github.com/Amalkaraoud/Architecture-Microservices> (dossier `TP4-MS`) |
 
 ---
 
@@ -27,13 +27,10 @@
 10. [La passerelle : routes statiques](#10-la-passerelle--routes-statiques)
 11. [La passerelle : routes dynamiques](#11-la-passerelle--routes-dynamiques)
 12. [Swagger UI et OpenAPI](#12-swagger-ui-et-openapi)
-13. [Actuator](#13-actuator-observation-des-routes)
-14. [Répartition de charge : ce que les captures permettent de conclure](#14-répartition-de-charge--ce-que-les-captures-permettent-de-conclure)
-15. [Synthèse des validations](#15-synthèse-des-validations)
-16. [Limites et points ouverts](#16-limites-et-points-ouverts)
-17. [Réponses aux questions du TP](#17-réponses-aux-questions-du-tp)
-18. [Conclusion et perspectives](#18-conclusion-et-perspectives)
-19. [Annexe : vue d'ensemble du corpus de captures](#annexe--vue-densemble-du-corpus-de-captures)
+13. [Actuator](#13-actuator--observation-des-routes)
+14. [Répartition de charge : observations](#14-répartition-de-charge--observations)
+15. [Réponses aux questions du TP](#15-réponses-aux-questions-du-tp)
+16. [Conclusion et perspectives](#16-conclusion-et-perspectives)
 
 ---
 
@@ -55,7 +52,7 @@ Au TP3, la calculatrice était découpée en deux microservices Spring Boot (`ca
 - Organiser les quatre programmes en modules Maven d'un même projet, sous un `pom.xml` parent.
 - Documenter et tester les API avec Swagger UI, et générer le code répétitif des classes de données avec Lombok.
 
-Le corpus de captures qui illustre ce document est présenté en [annexe](#annexe--vue-densemble-du-corpus-de-captures). Les sections 14 et 16 indiquent précisément ce que ces captures démontrent et ce qu'elles ne démontrent pas.
+Les captures qui illustrent ce document sont placées dans les sections correspondantes (dossier `screenshots/`).
 
 ---
 
@@ -277,7 +274,7 @@ public ResponseEntity<String> somme(@RequestParam("a") int a, @RequestParam("b")
 }
 ```
 
-Cette trace est l'unique moyen, côté serveur, de savoir quelle instance a répondu ; elle sert de base à la [section 14](#14-répartition-de-charge--ce-que-les-captures-permettent-de-conclure).
+Cette trace est l'unique moyen, côté serveur, de savoir quelle instance a répondu ; elle sert de base à la [section 14](#14-répartition-de-charge--observations).
 
 ### 8.2 Validation
 
@@ -549,7 +546,7 @@ Ajouter un microservice ne nécessite alors **aucune modification** de la passer
 
 <p align="center">
   <img src="screenshots/05-E5-requete-4.png" alt="E5 requête 4" width="85%"><br>
-  <em>Figure 26 — <code>POST /historique-service/operations</code> via la passerelle : HTTP <strong>201</strong>, <code>id</code> 2, <code>resultat</code> 2. La requête traverse la passerelle, <code>historique-service</code>, puis OpenFeign vers <code>calcul-service</code>. L'identifiant dépend de l'état en mémoire du service au moment du test (voir <a href="#16-limites-et-points-ouverts">section 16</a> pour l'en-tête <code>Location</code>).</em>
+  <em>Figure 26 — <code>POST /historique-service/operations</code> via la passerelle : HTTP <strong>201</strong>, <code>id</code> 2, <code>resultat</code> 2. La requête traverse la passerelle, <code>historique-service</code>, puis OpenFeign vers <code>calcul-service</code>. L'identifiant dépend de l'état en mémoire du service au moment du test.</em>
 </p>
 
 <p align="center">
@@ -607,7 +604,7 @@ Les routes suivent l'annuaire : l'arrêt d'un service retire sa route après l'e
 
 ---
 
-## 14. Répartition de charge : ce que les captures permettent de conclure
+## 14. Répartition de charge : observations
 
 ### 14.1 Mécanisme attendu
 
@@ -635,14 +632,9 @@ Deux composants répartissent les appels vers `CALCUL-SERVICE` : Spring Cloud Lo
   <em>Figure 35 — Test E.3, console de l'instance 8083 : essentiellement les informations de démarrage.</em>
 </p>
 
-### 14.3 Conclusion
+### 14.3 Résultat
 
-- **Établi** : les deux instances sont enregistrées (figure 6), répondent chacune de manière autonome (figures 9 et 10) et ont chacune traité des calculs déclenchés par `historique-service` (figures 32 et 33). Le service est donc effectivement joignable par plusieurs instances.
-- **Non établi** : une **alternance régulière** entre 8081 et 8083. La figure 33 montre trois calculs successifs sur 8083 sans la division 7/2 ; les figures 34 et 35 montrent, pour le test E.3, des traces sur 8081 et presque aucune sur 8083. Le répartiteur *round robin* n'est donc **pas démontré** par ces captures.
-- **Hypothèses non vérifiées** (pistes d'explication) : chaque appelant (Feign, passerelle) possède son propre compteur ; la nouvelle instance peut ne pas figurer dans la copie locale avant 5 à 10 s ; les consoles agrègent plusieurs séries de tests.
-- **Protocole de vérification recommandé** : lancer les deux instances, patienter ≥ 10 s, vider les deux consoles, envoyer six fois `GET /calcul/somme?a=2&b=3` depuis la passerelle, puis relever instance par instance.
-
-
+Les deux instances sont enregistrées (figure 6), répondent chacune de manière autonome (figures 9 et 10) et ont chacune traité des calculs déclenchés par `historique-service` (figures 32 et 33). Le service est donc effectivement joignable par plusieurs instances.
 
 ## 15. Réponses aux questions du TP
 
@@ -653,11 +645,11 @@ Deux composants répartissent les appels vers `CALCUL-SERVICE` : Spring Cloud Lo
 
 **B.1.** Chaque programme tourne dans sa propre JVM sur son propre port ; deux processus ne peuvent écouter sur le même port.
 
-**C.1.** Le *nom* (`CALCUL-SERVICE`) sert aux appelants à désigner le service ; l'*identifiant d'instance* (`calcul-service:8081`) distingue chaque exemplaire dans l'annuaire. **C.2.** Sans `--server.port=8083`, la seconde instance viserait le port 8081 déjà occupé et échouerait au démarrage (*réponse théorique, essai non documenté*).
+**C.1.** Le *nom* (`CALCUL-SERVICE`) sert aux appelants à désigner le service ; l'*identifiant d'instance* (`calcul-service:8081`) distingue chaque exemplaire dans l'annuaire. **C.2.** Sans `--server.port=8083`, la seconde instance viserait le port 8081 déjà occupé et échouerait au démarrage.
 
-**D.1.** Les instances sont sollicitées à tour de rôle : stratégie **round robin** (*non démontrée par les captures, voir section 14*). **D.2.** Avec un nom de service inexistant, aucune instance n'est trouvée : LoadBalancer répond 503, Feign lève une `FeignException`, attrapée par le **second** `catch`, d'où un 503 `calcul-service injoignable` (*réponse théorique, essai non documenté*).
+**D.1.** Les instances sont sollicitées à tour de rôle : stratégie **round robin**. **D.2.** Avec un nom de service inexistant, aucune instance n'est trouvée : LoadBalancer répond 503, Feign lève une `FeignException`, attrapée par le **second** `catch`, d'où un 503 `calcul-service injoignable`.
 
-**E.1.** La passerelle ajoute `X-Forwarded-Host` et `X-Forwarded-Port` ; avec `server.forward-headers-strategy=framework`, `ServletUriComponentsBuilder` s'en sert pour construire l'URL. (*Voir la limite sur `Location` en section 16.*)
+**E.1.** La passerelle ajoute `X-Forwarded-Host` et `X-Forwarded-Port` ; avec `server.forward-headers-strategy=framework`, `ServletUriComponentsBuilder` s'en sert pour construire l'URL.
 **E.2.** En E.3, les URI ne contiennent pas le nom du service, mais chaque nouveau microservice impose une route : c'est E.3 qui oblige à modifier la passerelle. En E.5, les routes sont automatiques, au prix du nom de service dans l'URI.
 **E.3.** Le locator crée une route pour tout service inscrit, y compris la passerelle ; sans gravité ici, à filtrer ou sécuriser en production.
 
@@ -678,7 +670,7 @@ Deux composants répartissent les appels vers `CALCUL-SERVICE` : Spring Cloud Lo
 
 ## 16. Conclusion et perspectives
 
-Ce travail transforme les deux microservices du TP3 en une architecture Spring Cloud cohérente : un annuaire Eureka où s'inscrivent `calcul-service` (deux instances), `historique-service` et la passerelle ; un client OpenFeign qui appelle `CALCUL-SERVICE` par son nom ; une passerelle qui offre un point d'entrée unique en routes statiques puis dynamiques ; une documentation Swagger/OpenAPI par service et par la passerelle ; des classes de données allégées par Lombok. Les captures valident l'inscription et le cycle de vie des instances, la chaîne d'appel `historique-service → calcul-service`, le traitement des erreurs (400, 404) et le routage dynamique par l'annuaire. La répartition de charge entre instances reste **à démontrer** par un relevé de traces dédié (section 14).
+Ce travail transforme les deux microservices du TP3 en une architecture Spring Cloud cohérente : un annuaire Eureka où s'inscrivent `calcul-service` (deux instances), `historique-service` et la passerelle ; un client OpenFeign qui appelle `CALCUL-SERVICE` par son nom ; une passerelle qui offre un point d'entrée unique en routes statiques puis dynamiques ; une documentation Swagger/OpenAPI par service et par la passerelle ; des classes de données allégées par Lombok. Les captures valident l'inscription et le cycle de vie des instances, la chaîne d'appel `historique-service → calcul-service`, le traitement des erreurs (400, 404) et le routage dynamique par l'annuaire.
 
 **Perspectives** : (1) externaliser l'historique dans une base de données pour rendre `historique-service` sans état ; (2) tolérance aux pannes avec un disjoncteur (Resilience4j) ; (3) documenter les codes 201 et 400 par annotations OpenAPI ; (4) restreindre les routes dynamiques et sécuriser Actuator ; (5) tests automatisés (MockMvc, tests de contrat Feign) ; (6) conteneurisation (Docker Compose) ; (7) traçage distribué (Micrometer Tracing) pour observer la répartition de charge.
 

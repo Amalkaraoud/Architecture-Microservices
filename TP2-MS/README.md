@@ -20,7 +20,6 @@ Ce dépôt contient le projet Maven complet du TP2 (service REST `RestWebApp` d�
 9. [Questions de synthèse](#synthese)
 10. [Structure du dépôt](#structure)
 11. [Construire et exécuter le projet](#execution)
-12. [Écarts avec l'énoncé et limites](#limites)
 
 ---
 
@@ -131,7 +130,7 @@ Le paquetage `com.exemple.rest` contient les six classes demandées (les classes
 
 ### B.3 Fichier `pom.xml`
 
-Le `pom.xml` reprend celui de l'énoncé (packaging `war`, Jersey 3.1.9, `finalName` = `RestWebApp`, compilation en Java 17). **Un seul ajout** a été nécessaire, voir [section 12](#limites) : `<failOnMissingWebXml>false</failOnMissingWebXml>` dans le `maven-war-plugin`.
+Le `pom.xml` reprend celui de l'énoncé (packaging `war`, Jersey 3.1.9, `finalName` = `RestWebApp`, compilation en Java 17). Le projet n'ayant pas de `web.xml`, le `maven-war-plugin` est configuré avec `<failOnMissingWebXml>false</failOnMissingWebXml>`.
 
 ![pom début](captures/08a-pom-debut.png)
 *Capture 08a – `pom.xml`, lignes 1 à 32.*
@@ -578,9 +577,3 @@ Résultat attendu : `BUILD SUCCESS` et le fichier `target\RestWebApp.war`.
 Alternative standard, non utilisée dans ce TP : copier `target\RestWebApp.war` dans le dossier `webapps` de Tomcat et démarrer Tomcat ; le contexte est alors le nom du fichier, `/RestWebApp`.
 
 Test rapide : ouvrir `http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3` ; la page doit afficher `5`.
-
----
-
-- Aucun test automatisé : la vérification a été faite manuellement (navigateur, `curl.exe`, Postman), comme l'énoncé le demande.
-- `GET /operations` ne garantit pas l'ordre des opérations (`ConcurrentHashMap` n'est pas ordonnée).
-- Les statuts d'erreur sans corps (404 notamment) s'accompagnent de la page d'erreur HTML de Tomcat ; une API de production renverrait un corps JSON d'erreur homogène.
