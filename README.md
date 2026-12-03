@@ -23,6 +23,24 @@ Réponses aux questions A à F et aux 11 questions de synthèse : **[REPONSES.md
 | gateway-service | 8888 | Passerelle, Swagger UI agrégé |
 | assistant-service | 8090 | **Agent** (Gemini + client MCP) |
 
+## Résultats finaux
+
+Projet complet démarré dans IntelliJ IDEA 2026.3 (sept programmes), avec le vrai modèle Gemini. Le « calcul » passe par l'agent : il n'y a pas d'interface graphique de calculatrice, tout se fait par requêtes HTTP.
+
+![Services actifs dans Eureka](screenshots/tp7-ide-90-eureka-cinq-services.png)
+*1. Action : interrogation de l'annuaire Eureka (`GET :8761/eureka/apps`) ; résultat : les cinq services sont enregistrés et `UP`, dont `calcul-service` en deux instances (8081, 8083).*
+
+![Calcul via la passerelle](screenshots/tp7-ide-26-f1-chat-12-moins-5.jpg)
+*2. Action : question « Combien font 12 moins 5 » envoyée à la passerelle (`GET :8888/assistant-service/chat`) ; résultat : statut 200 et réponse « 12 moins 5 font 7. », calculée par l'outil MCP de `calcul-service`.*
+
+![Opération enregistrée](screenshots/tp7-ide-27-f1-enregistrement-n4.jpg)
+*3. Action : demande « Enregistre ce calcul dans l'historique » par la passerelle ; résultat : « L'opération a bien été enregistrée sous le numéro 4 (soustraction de 12 et 5 = 7.0). »*
+
+![Opération retrouvée dans l'historique](screenshots/tp7-ide-28-f1-operation-4.jpg)
+*4. Action : lecture de l'opération n° 4 dans `historique-service` par la passerelle (`GET :8888/historique-service/operations/4`) ; résultat : `{"id":4,"operateur":"soustraction","a":12,"b":5,"resultat":7.0}`, la même opération.*
+
+Les traces côté serveurs (appel MCP dans `calcul-service`, appel gRPC dans `historique-service`) sont en D.8, E et F.2 ci-dessous.
+
 ## Prérequis
 
 JDK 17 ou plus, Maven 3.9+, IntelliJ IDEA 2026.3 (toute l'exécution a été faite dedans, les configurations sont dans `.run/`), accès Internet, ports ci-dessus libres. Spring Boot 4.0.9, Spring Cloud 2025.1.2, Spring gRPC 1.0.3, Spring AI 2.0.3 (dernière 2.0.x). La variable d'environnement `GEMINI_API_KEY` doit être définie localement.
