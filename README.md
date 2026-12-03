@@ -315,32 +315,4 @@ spring.ai.mcp.server.protocol=STATELESS
 ![question 8](screenshots/tp7-ide-96-f2-question-8-apres-relance-8083.png)
 *8083 relancée, question 8 : « Voici vos opérations enregistrées : n° 1 à n° 4 » (l'outil `listerOperations` passe par `POST :8888/historique-service/mcp`).*
 
-## Versionnement
 
-`git log --oneline` de `calculatrice-config-repo` (archive `calculatrice-config-repo.zip`, HEAD `0486a1e`) ; les commits `01fff4e … de5f098` sont ceux du TP5 et du TP6 :
-
-```
-0486a1e E.1 (rejeu 2026-12-03) : retour des traces Spring AI au niveau INFO                              E.1 (rejeu)
-407f4d2 E.1 (rejeu 2026-12-03) : traces Spring AI en DEBUG                                               E.1 (rejeu)
-c185c30 D.2 : retour a la configuration F.2 (MCP via la passerelle)                                      rejeu D.2
-04bc253 D.2 (rejeu pour capture) : URL MCP en dur vers 8081 et 8082                                      rejeu D.2
-cf3b33d E.1 : retour des traces Spring AI au niveau INFO                                                  E.1 (2026-12-03)
-c282d5c E.1 : traces DEBUG de Spring AI (assistant-service)                                               E.1 (2026-12-03)
-7ff6b95 Passerelle : prefixe des routes dans endpoint (le client MCP resout /mcp contre l'URL de base)   F.2
-73f0692 Serveurs MCP sans session (STATELESS) derriere la passerelle                                     F.2
-13ea75b Serveurs MCP atteints a travers la passerelle                                                    F.2
-d0f5c32 Retour des traces Spring AI au niveau INFO                                                        E.1 (2026-12-02)
-d20bfaa Traces DEBUG de Spring AI (assistant-service)                                                     E.1 (2026-12-02)
-9b9dd1e Configuration d'assistant-service                                                                 D.4
-780e1f5 Serveur MCP d'historique-service                                                                  C.3
-0121e6b Serveur MCP de calcul-service                                                                     B.3
-01fff4e … de5f098 (7 commits TP5 et TP6)
-```
-
-L'arbre de `0486a1e` ne diffère de celui de `7ff6b95` que par les deux lignes finales (commentaire et `logging.level.org.springframework.ai=INFO`, retour à INFO demandé par E.1) : les six commits du 2026-12-03 ne changent pas la configuration fonctionnelle.
-
-## Points à noter
-
-- **Ajouts au code de l'énoncé** : `OutilsMcpConfig` (une erreur d'outil en texte brut provoquait un HTTP 500 avec Spring AI 2.0.3 ; elle est renvoyée en JSON au LLM), un bean `OpenAPI` dans `assistant-service` (zone Servers de Swagger), `eureka.client.refresh.enable=false` (comme `calcul-service`).
-- **Captures** : toutes prises dans IntelliJ IDEA 2026.3 (fenêtres Run et Services), sans barre des tâches. Les pages Swagger UI de D.8 et F.1 ne sont pas reproduites : les questions D.8 sont attestées par les captures du client HTTP d'IntelliJ (`tp7-ide-04` à `13`) et par les consoles.
-- **Modèle** : la propriété chargée est `gemini-2.5-flash` (valeur de l'énoncé, source `assistant-service.properties` du Config Server, vérifiée par `/actuator/env`, capture `tp7-ide-99`). Le modèle demandé à l'appel est cette valeur (`GoogleGenAiChatOptions.getModel()`, lu dans le bytecode de Spring AI 2.0.3) ; le champ `model` des traces DEBUG est en revanche `modelVersion`, rapporté par l'API de Google dans sa réponse. L'écart avec `gemini-3.5-flash-lite` vient donc du côté Google, pas d'une configuration locale (déduit ; la raison pour laquelle Google annonce cette version n'est pas testée). L'énoncé fixe `gemini-2.5-flash` et autorise le nom noté en D.1 : rien à changer.
