@@ -35,3 +35,5 @@ D.8 Q1 et Q7 : diagnostic
   Q1 "Bonjour, que sais-tu faire ?" : 3 envois (1 en conversation tp7 lors du rejeu D.8, 2 en conversation neuve) -> "JE NE SAIS PAS." a chaque fois.
   Prompt systeme et descriptions d'outils identiques a l'enonce. Cause probable (deduite, non testee) : Gemini classe ces questions hors calculs/historique.
   L'enonce admet un texte variable et demande de noter ces ecarts ; le prompt n'a pas ete modifie.
+
+D.3 (rejeu 16:21) : question 9 avec conversation=autre -> 200 "Le résultat est 30." (18,3 s) ; la memoire "autre" est vide, l'agent retrouve donc le 10 par l'historique (trace lireOperation non capturee lors de ce rejeu ; comportement identique a la capture tp7-ide-17).
