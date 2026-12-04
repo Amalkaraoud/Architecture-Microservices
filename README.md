@@ -187,13 +187,10 @@ Chaque TP existe aussi dans son dépôt d'origine ; les dossiers ici en sont des
     ├── TP5-MS/
     ├── TP6-MS/
     ├── TP7-MS-VGemini/
-    ├── TP7-MS-VGroq/
-    ├── docs/
-    ├── scripts/
-    └── templates/
+    └── TP7-MS-VGroq/
 <!-- TP-TREE:END -->
 
-Chaque dossier de TP (`TP<N>-MS`, et `TP7-MS-VGemini` et `TP7-MS-VGroq` pour les deux variantes du TP7) est autonome : il se compile et s'exécute indépendamment des autres. Conventions et ajout d'un TP : [docs/CONVENTIONS.md](./docs/CONVENTIONS.md).
+Chaque dossier de TP (`TP<N>-MS`, et `TP7-MS-VGemini` et `TP7-MS-VGroq` pour les deux variantes du TP7) est autonome : il se compile et s'exécute indépendamment des autres.
 
 ## Auteur
 
