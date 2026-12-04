@@ -64,53 +64,33 @@ Les deux variantes sont autonomes (chacune a son `pom.xml` racine, ses six modul
 ### Évolution de l'architecture jusqu'au TP7 — Gemini
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','fontFamily':'Arial, sans-serif','fontSize':'14px'}}}%%
-flowchart TB
-  subgraph FOND[" "]
-    direction TB
-    U["Utilisateur<br/>Swagger UI de la passerelle"]
-    GW["gateway-service :8888<br/>routes dynamiques (TP4)"]
-    subgraph INFRA["Infrastructure Spring Cloud"]
-      direction LR
-      EU["eureka-service :8761<br/>annuaire (TP4)"]
-      CF["config-service :9999<br/>Config Server (TP5)"]
-      GIT[("calculatrice-config-repo<br/>dépôt Git (TP5)")]
-    end
-    subgraph MS["Microservices"]
-      direction TB
-      AS["assistant-service :8090<br/>Spring AI : ChatClient, mémoire, client MCP (TP7)"]
-      HI["historique-service :8082<br/>REST (TP3) · MCP (TP7)<br/>client gRPC (TP6)"]
-      CA["calcul-service :8081 et :8083<br/>REST (TP3) · gRPC 9091 / 9093 (TP6) · MCP (TP7)"]
-    end
-    IA{"Google : API Gemini Developer<br/>gemini-2.5-flash"}
-    U -->|"1 · REST GET /assistant-service/chat"| GW
-    GW -->|"2 · REST (lb://ASSISTANT-SERVICE)"| AS
-    AS -->|"3 · HTTPS, SDK Google GenAI : question et 7 outils"| IA
-    IA -.->|"4 · demande d'appel d'outil"| AS
-    AS -->|"5 · MCP tools/call (POST /historique-service/mcp)"| GW
-    GW -->|"6 · MCP HTTP POST /mcp (lb://HISTORIQUE-SERVICE)"| HI
-    HI -->|"7 · gRPC Calculer (instance et grpc.port lus dans Eureka)"| CA
-    CA -.->|"8 · réponse gRPC"| HI
-    HI -.->|"9 · résultat MCP"| GW
-    GW -.->|"9 · résultat MCP"| AS
-    AS -->|"10 · HTTPS, SDK Google GenAI : résultat de l'outil"| IA
-    IA -.->|"11 · réponse rédigée"| AS
-    AS -.->|"12 · REST 200"| GW
-    GW -.->|"12 · REST 200"| U
-    GW -.->|"routes dynamiques"| EU
-    MS -.->|"inscription et découverte"| EU
-    MS -.->|"configuration au démarrage"| CF
-    CF -.-> GIT
-  end
-  classDef noeud fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
-  class U,GW,EU,CF,GIT,AS,HI,CA,IA noeud
-  style FOND fill:#ffffff,stroke:#000000,color:#000000
-  style INFRA fill:#ffffff,stroke:#000000,color:#000000
-  style MS fill:#ffffff,stroke:#000000,color:#000000
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+  U["Utilisateur<br/>Swagger UI de la passerelle"]
+  GW["gateway-service :8888<br/>routes dynamiques (TP4)"]
+  AS["assistant-service :8090<br/>Spring AI, mémoire,<br/>client MCP (TP7)"]
+  IA{"Google : API Gemini Developer<br/>gemini-2.5-flash"}
+  HI["historique-service :8082<br/>REST (TP3), client gRPC (TP6),<br/>serveur MCP (TP7)"]
+  CA["calcul-service :8081 et :8083<br/>REST (TP3), gRPC 9091 et 9093 (TP6),<br/>serveur MCP (TP7)"]
+  EU["eureka-service :8761<br/>annuaire (TP4)"]
+  CF["config-service :9999<br/>Config Server (TP5)"]
+  GIT[("calculatrice-config-repo<br/>dépôt Git (TP5)")]
+  U <-->|"aller 1 : REST GET /assistant-service/chat<br/>retour 12 : réponse 200"| GW
+  GW <-->|"aller 2 : REST (lb://ASSISTANT-SERVICE)<br/>retour 12 : réponse 200"| AS
+  AS <-->|"aller 3 : HTTPS (SDK Google GenAI), question + 7 outils<br/>retour 4 : demande d'appel d'outil<br/>aller 10 : HTTPS (SDK Google GenAI), résultat de l'outil<br/>retour 11 : réponse rédigée"| IA
+  AS <-->|"aller 5 : MCP tools/call<br/>retour 9 : résultat de l'outil"| GW
+  GW <-->|"aller 6 : MCP POST /mcp (lb://HISTORIQUE-SERVICE)<br/>retour 9 : résultat de l'outil"| HI
+  HI <-->|"aller 7 : gRPC Calculer<br/>retour 8 : réponse gRPC"| CA
+  GW -.->|"routes dynamiques"| EU
+  HI -.->|"inscription, découverte des instances<br/>et de la métadonnée grpc.port"| EU
+  AS -.->|"configuration<br/>au démarrage"| CF
+  CF -.-> GIT
+  classDef n fill:#ffffff,stroke:#000000,color:#000000
+  class U,GW,AS,IA,HI,CA,EU,CF,GIT n
   linkStyle default stroke:#000000,color:#000000
 ```
 
-Légende : trait plein = requête (aller), trait pointillé = réponse, retour ou liaison d'infrastructure. Numéros 1 à 12 = parcours de « Enregistre la somme de 1 et 2 » ; pour un calcul simple (« Combien font 8 plus 2 ? »), les étapes 5 à 9 visent `calcul-service` directement (MCP, outil `somme`) et la gRPC (7 et 8) n'intervient pas.
+Légende : flèche à double sens = échange avec aller et retour (numéros 1 à 12 = ordre du parcours de « Enregistre la somme de 1 et 2 ») ; trait pointillé = infrastructure (annuaire, configuration). Pour un calcul simple (« Combien font 8 plus 2 ? »), les échanges 5 et 9 visent `calcul-service` directement (outil MCP `somme`) et le gRPC (7 et 8) n'intervient pas. Le fournisseur est le seul bloc qui change entre les deux schémas.
 
 | TP | Apport | Rôle dans l'architecture finale |
 |---|---|---|
@@ -125,53 +105,33 @@ Légende : trait plein = requête (aller), trait pointillé = réponse, retour o
 ### Évolution de l'architecture jusqu'au TP7 — Groq
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','fontFamily':'Arial, sans-serif','fontSize':'14px'}}}%%
-flowchart TB
-  subgraph FOND[" "]
-    direction TB
-    U["Utilisateur<br/>Swagger UI de la passerelle"]
-    GW["gateway-service :8888<br/>routes dynamiques (TP4)"]
-    subgraph INFRA["Infrastructure Spring Cloud"]
-      direction LR
-      EU["eureka-service :8761<br/>annuaire (TP4)"]
-      CF["config-service :9999<br/>Config Server (TP5)"]
-      GIT[("calculatrice-config-repo<br/>dépôt Git (TP5)")]
-    end
-    subgraph MS["Microservices"]
-      direction TB
-      AS["assistant-service :8090<br/>Spring AI : ChatClient, mémoire, client MCP (TP7)"]
-      HI["historique-service :8082<br/>REST (TP3) · MCP (TP7)<br/>client gRPC (TP6)"]
-      CA["calcul-service :8081 et :8083<br/>REST (TP3) · gRPC 9091 / 9093 (TP6) · MCP (TP7)"]
-    end
-    IA{"Groq : GroqCloud, API compatible OpenAI<br/>openai/gpt-oss-20b"}
-    U -->|"1 · REST GET /assistant-service/chat"| GW
-    GW -->|"2 · REST (lb://ASSISTANT-SERVICE)"| AS
-    AS -->|"3 · HTTPS, API OpenAI de Groq : question et 7 outils"| IA
-    IA -.->|"4 · demande d'appel d'outil"| AS
-    AS -->|"5 · MCP tools/call (POST /historique-service/mcp)"| GW
-    GW -->|"6 · MCP HTTP POST /mcp (lb://HISTORIQUE-SERVICE)"| HI
-    HI -->|"7 · gRPC Calculer (instance et grpc.port lus dans Eureka)"| CA
-    CA -.->|"8 · réponse gRPC"| HI
-    HI -.->|"9 · résultat MCP"| GW
-    GW -.->|"9 · résultat MCP"| AS
-    AS -->|"10 · HTTPS, API OpenAI de Groq : résultat de l'outil"| IA
-    IA -.->|"11 · réponse rédigée"| AS
-    AS -.->|"12 · REST 200"| GW
-    GW -.->|"12 · REST 200"| U
-    GW -.->|"routes dynamiques"| EU
-    MS -.->|"inscription et découverte"| EU
-    MS -.->|"configuration au démarrage"| CF
-    CF -.-> GIT
-  end
-  classDef noeud fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
-  class U,GW,EU,CF,GIT,AS,HI,CA,IA noeud
-  style FOND fill:#ffffff,stroke:#000000,color:#000000
-  style INFRA fill:#ffffff,stroke:#000000,color:#000000
-  style MS fill:#ffffff,stroke:#000000,color:#000000
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+  U["Utilisateur<br/>Swagger UI de la passerelle"]
+  GW["gateway-service :8888<br/>routes dynamiques (TP4)"]
+  AS["assistant-service :8090<br/>Spring AI, mémoire,<br/>client MCP (TP7)"]
+  IA{"Groq : GroqCloud, API compatible OpenAI<br/>openai/gpt-oss-20b"}
+  HI["historique-service :8082<br/>REST (TP3), client gRPC (TP6),<br/>serveur MCP (TP7)"]
+  CA["calcul-service :8081 et :8083<br/>REST (TP3), gRPC 9091 et 9093 (TP6),<br/>serveur MCP (TP7)"]
+  EU["eureka-service :8761<br/>annuaire (TP4)"]
+  CF["config-service :9999<br/>Config Server (TP5)"]
+  GIT[("calculatrice-config-repo<br/>dépôt Git (TP5)")]
+  U <-->|"aller 1 : REST GET /assistant-service/chat<br/>retour 12 : réponse 200"| GW
+  GW <-->|"aller 2 : REST (lb://ASSISTANT-SERVICE)<br/>retour 12 : réponse 200"| AS
+  AS <-->|"aller 3 : HTTPS, question + 7 outils<br/>retour 4 : demande d'appel d'outil<br/>aller 10 : HTTPS, résultat de l'outil<br/>retour 11 : réponse rédigée"| IA
+  AS <-->|"aller 5 : MCP tools/call<br/>retour 9 : résultat de l'outil"| GW
+  GW <-->|"aller 6 : MCP POST /mcp (lb://HISTORIQUE-SERVICE)<br/>retour 9 : résultat de l'outil"| HI
+  HI <-->|"aller 7 : gRPC Calculer<br/>retour 8 : réponse gRPC"| CA
+  GW -.->|"routes dynamiques"| EU
+  HI -.->|"inscription, découverte des instances<br/>et de la métadonnée grpc.port"| EU
+  AS -.->|"configuration<br/>au démarrage"| CF
+  CF -.-> GIT
+  classDef n fill:#ffffff,stroke:#000000,color:#000000
+  class U,GW,AS,IA,HI,CA,EU,CF,GIT n
   linkStyle default stroke:#000000,color:#000000
 ```
 
-Légende : trait plein = requête (aller), trait pointillé = réponse, retour ou liaison d'infrastructure. Numéros 1 à 12 = parcours de « Enregistre la somme de 1 et 2 » ; pour un calcul simple (« Combien font 8 plus 2 ? »), les étapes 5 à 9 visent `calcul-service` directement (MCP, outil `somme`) et la gRPC (7 et 8) n'intervient pas.
+Légende : flèche à double sens = échange avec aller et retour (numéros 1 à 12 = ordre du parcours de « Enregistre la somme de 1 et 2 ») ; trait pointillé = infrastructure (annuaire, configuration). Pour un calcul simple (« Combien font 8 plus 2 ? »), les échanges 5 et 9 visent `calcul-service` directement (outil MCP `somme`) et le gRPC (7 et 8) n'intervient pas. Le fournisseur est le seul bloc qui change entre les deux schémas.
 
 | TP | Apport | Rôle dans l'architecture finale |
 |---|---|---|
