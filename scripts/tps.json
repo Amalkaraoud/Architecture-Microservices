@@ -37,6 +37,7 @@
     },
     {
         "numero": 7,
+        "dossier": "TP7-MS-VGemini",
         "titre": "Microservices agentiques : Spring AI, serveurs MCP et agent Gemini (TP7 — Gemini)",
         "tech": "Java, Spring Boot, Spring AI, MCP, Gemini, Eureka, Gateway",
         "depot_origine": "https://github.com/Amalkaraoud/TP7-MS-VGemini"

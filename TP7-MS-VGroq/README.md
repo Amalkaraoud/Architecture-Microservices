@@ -1,6 +1,6 @@
 # TP7 — Groq : microservices « Calculatrice » agentiques avec Spring AI, MCP et Groq
 
-[← Retour au README principal](../README.md) · variante Gemini du même TP : [`TP7-MS`](../TP7-MS/README.md) · dépôt d'origine : [Amalkaraoud/TP7-MS-VGroq](https://github.com/Amalkaraoud/TP7-MS-VGroq) (commit importé `4172bed`)
+[← Retour au README principal](../README.md) · variante Gemini du même TP : [`TP7-MS-VGemini`](../TP7-MS-VGemini/README.md) · dépôt d'origine : [Amalkaraoud/TP7-MS-VGroq](https://github.com/Amalkaraoud/TP7-MS-VGroq) (commit importé `4172bed`)
 
 | | |
 |---|---|
