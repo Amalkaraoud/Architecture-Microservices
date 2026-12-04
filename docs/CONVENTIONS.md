@@ -4,12 +4,12 @@ Ce dépôt centralise les travaux pratiques de la matière **Architecture Micros
 
 ## Règles
 
-- **Nommage** : un dossier par TP, nommé `TP<N>-MS` (`TP5-MS`, `TP6-MS`, ...), directement à la racine.
+- **Nommage** : un dossier par TP, nommé `TP<N>-MS` (`TP5-MS`, `TP6-MS`, ...), directement à la racine. Une variante d'un même TP est un dossier voisin `TP<N>-MS-V<Variante>` (`TP7-MS-VGroq`), déclaré dans `scripts/tps.json` par le champ facultatif `dossier`.
 - **Autonomie** : chaque dossier contient un projet complet (code, `pom.xml`, configuration) qui se compile sans dépendre des autres dossiers.
 - **README obligatoire** dans chaque TP, construit à partir de `templates/TP-README.md`.
 - **Source de vérité** : `scripts/tps.json` liste les TP (numéro, titre, technologies, dépôt d'origine éventuel). L'index et l'arborescence du README principal en sont générés : ne pas les modifier à la main (blocs entre `<!-- TP-...:START/END -->`).
 - **TP1 à TP7** sont des copies des dépôts d'origine (historique Git inclus). Seules exceptions : les liens vers un dépôt d'origine voisin, remplacés par des liens relatifs dans le TP7 (vers `TP6-MS`).
-- **TP7-MS** est la version Gemini du TP7. Une version Groq, prévue, sera ajoutée dans un dossier distinct.
+- **TP7-MS** est la version Gemini du TP7 (**TP7 — Gemini**) ; **TP7-MS-VGroq** est la version Groq (**TP7 — Groq**), copie des fichiers du dépôt `TP7-MS-VGroq` au commit `4172bed` (sans son historique Git).
 
 ## Ajouter un nouveau TP
 
