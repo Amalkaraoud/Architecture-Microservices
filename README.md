@@ -1,3 +1,19 @@
+# TP7 · MCP assistant with Gemini
+
+Graduate Spring AI lab connecting a Gemini assistant to calculator and history services through MCP.
+
+## Portfolio overview
+
+**Problem.** Expose calculator and history operations to a natural-language assistant.
+
+**Implementation.** Spring AI connects Gemini to the two MCP servers through the gateway alongside the existing REST and gRPC services.
+
+**Evidence and scope.** The report includes local HTTP and Eureka captures using Gemini. Reproduction requires provider access and credentials.
+
+**Coursework by Amal Karaoud** · [Full course series](https://github.com/Amalkaraoud/Architecture-Microservices)
+
+---
+
 # TP7 — Microservices agentiques : Spring AI, serveurs MCP et agent Gemini (suite du TP6)
 
 **Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
