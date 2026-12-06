@@ -1,3 +1,19 @@
+# TP2 · REST calculator
+
+Graduate Java lab implementing a calculator and operation history with JAX-RS, Jersey and Tomcat.
+
+## Portfolio overview
+
+**Problem.** Expose calculator operations and manage an operation history through HTTP.
+
+**Implementation.** Jersey maps JAX-RS resources to Java calculation logic on Tomcat.
+
+**Evidence and scope.** The report includes Postman captures and curl output for local requests. The documented checks cover the assignment endpoints.
+
+**Coursework by Amal Karaoud** · [Full course series](https://github.com/Amalkaraoud/Architecture-Microservices)
+
+---
+
 # TP2 – Service web REST « Calculatrice » avec JAX-RS (Jersey) et Tomcat
 
 **Master 1 MPSRCC – Architecture Micro-services**
