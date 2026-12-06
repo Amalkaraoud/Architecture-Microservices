@@ -1,3 +1,19 @@
+# TP1 · Dependency injection
+
+Graduate Java lab comparing manual and Spring-managed dependency injection.
+
+## Portfolio overview
+
+**Problem.** Compare four ways to assemble the same Java components.
+
+**Implementation.** The lab compares explicit construction, reflection, Spring XML and annotation-driven wiring.
+
+**Evidence and scope.** The report records local console outputs for each wiring option. The scope is component composition in a coursework example.
+
+**Coursework by Amal Karaoud** · [Full course series](https://github.com/Amalkaraoud/Architecture-Microservices)
+
+---
+
 # TP1 : Inversion de Contrôle et Injection de Dépendances
 
 | | |
