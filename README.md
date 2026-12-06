@@ -1,3 +1,19 @@
+# TP3 · REST microservices
+
+Graduate Spring Boot lab splitting calculation and operation history into two HTTP services.
+
+## Portfolio overview
+
+**Problem.** Split computation and history into independently running services.
+
+**Implementation.** The history service calls the calculation service over HTTP using a configured address.
+
+**Evidence and scope.** The report includes local requests and explains the effects of the calculation service being unavailable. Service discovery is introduced in TP4.
+
+**Coursework by Amal Karaoud** · [Full course series](https://github.com/Amalkaraoud/Architecture-Microservices)
+
+---
+
 # TP3 REST : Microservices « Calculatrice » avec Spring Boot
 
 **Faculté des Sciences de Sfax – Département d'informatique et des Communications**
