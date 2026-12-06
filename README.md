@@ -1,3 +1,19 @@
+# TP5 · Centralized configuration
+
+Graduate Spring Cloud Config lab covering Git-backed properties, service profiles and runtime refresh.
+
+## Portfolio overview
+
+**Problem.** Move application settings out of the service builds so profile-specific values can change independently.
+
+**Implementation.** Spring Cloud Config reads a local Git repository. Service clients load profiles and can refresh supported settings through Actuator.
+
+**Evidence and scope.** The report documents local profile and refresh scenarios. The Git-backed setup is a coursework environment.
+
+**Coursework by Amal Karaoud** · [Full course series](https://github.com/Amalkaraoud/Architecture-Microservices)
+
+---
+
 # TP5 — Configuration centralisée de la « Calculatrice » avec Spring Cloud Config
 
 | | |
