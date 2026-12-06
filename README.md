@@ -1,3 +1,17 @@
+# Microservices Architecture
+
+Seven graduate labs tracing one Java application from dependency injection and REST to Spring Cloud, gRPC and MCP.
+
+## Portfolio overview
+
+**Problem.** Amal Karaoud’s graduate lab series follows one calculator application across seven assignments.
+
+**Implementation.** The application progresses from Java dependency injection and a REST service to service discovery, a gateway, centralized configuration, gRPC and an MCP assistant.
+
+**Evidence and scope.** Each lab documents its own local validation and scope. The two TP7 variants use different model providers within the same assignment.
+
+---
+
 # Architecture Microservices
 
 Travaux pratiques du module **Architecture MicroServices** (Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax, filière MPSRCC1, 2026-2027), réalisés par **Amal Karaoud**. Sept TP, chacun dans son dossier avec son README détaillé (commandes, captures, résultats de validation) ; le TP7 existe en deux variantes, **TP7 — Gemini** et **TP7 — Groq**, qui ne diffèrent que par le fournisseur d'IA.
