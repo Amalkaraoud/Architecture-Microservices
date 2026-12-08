@@ -1,5 +1,27 @@
 # TP5 — Configuration centralisée de la « Calculatrice » avec Spring Cloud Config
 
+## Dépôt et architecture
+
+Dépôt GitHub de ce TP : [Amalkaraoud/TP5-MS](https://github.com/Amalkaraoud/TP5-MS) · Série complète : [dossier TP5-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP5-MS)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
+flowchart TB
+    C["Client"] --> G["gateway-service :8888"]
+    G --> S
+    subgraph S["Services métier"]
+        direction LR
+        H["historique-service<br>:8082"] -->|"HTTP (OpenFeign)"| K["calcul-service<br>:8081 et :8083"]
+    end
+    S -.->|"inscription"| E["eureka-service :8761<br>(annuaire)"]
+    G -.->|"recherche"| E
+    R[("Dépôt Git")] --> F["config-service :9999"]
+    F -.->|"configuration"| S
+```
+
+La configuration est servie par `config-service` à partir d'un dépôt Git.
+
+
 | | |
 |---|---|
 | **Établissement** | Faculté des Sciences de Sfax — Département d'informatique et des Communications |

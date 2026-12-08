@@ -55,7 +55,7 @@ L'utilisateur n'appelle donc plus une API : il écrit en français (« Combien f
 
 ## TP7 : deux variantes, Gemini et Groq
 
-Les deux variantes ont la même architecture : mêmes sept programmes, mêmes sept outils MCP, même passerelle. Seuls diffèrent le fournisseur d'IA, le starter Spring AI de `assistant-service`, la clé d'API et le modèle. `eureka-service` et `gateway-service` sont identiques (au commentaire près). Les autres modules ne diffèrent que par des détails : commentaires, chemin par défaut du dépôt de configuration dans `config-service` (`CONFIG_REPO_URI`, absolu côté Gemini, relatif au dossier de lancement côté Groq) et, côté Groq, la description de l'outil `enregistrerOperation` et une garde « historique plein ».
+Les deux variantes ont la même architecture : mêmes sept programmes, mêmes sept outils MCP, même passerelle. Seuls diffèrent le fournisseur d'IA, le starter Spring AI de `assistant-service`, la clé d'API et le modèle. `eureka-service` et `gateway-service` sont identiques (au commentaire près). Les autres modules ne diffèrent que par des détails : commentaires, chemin par défaut du dépôt de configuration dans `config-service` (`CONFIG_REPO_URI`, absolu côté Gemini, relatif au dossier de lancement côté Groq) et, côté Groq, la description de l'outil `enregistrerOperation`.
 
 | | **TP7 — Gemini** | **TP7 — Groq** |
 |---|---|---|
@@ -174,7 +174,7 @@ L'ordre de démarrage des programmes, les commandes détaillées, les captures e
 
 ## Index et dépôts d'origine
 
-Chaque TP existe aussi dans son dépôt d'origine ; les dossiers ici en sont des copies avec leur historique Git. `TP7-MS-VGemini` (Gemini) provient du dépôt `TP7-MS-VGemini` ; `TP7-MS-VGroq` (Groq) est une copie des fichiers du dépôt `TP7-MS-VGroq` au commit `4172bed`, sans son historique Git.
+Le README de chaque TP présente son schéma d'architecture. Chaque TP existe aussi dans son dépôt d'origine ; les dossiers ici en sont des copies avec leur historique Git. `TP7-MS-VGemini` (Gemini) provient du dépôt `TP7-MS-VGemini` ; `TP7-MS-VGroq` (Groq) est une copie des fichiers du dépôt `TP7-MS-VGroq` au commit `4172bed`, sans son historique Git.
 
 <!-- TP-INDEX:START -->
 | TP | Thème | Technologies | Dépôt d'origine |

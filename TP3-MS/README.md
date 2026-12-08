@@ -1,5 +1,21 @@
 # TP3 REST : Microservices « Calculatrice » avec Spring Boot
 
+## Dépôt et architecture
+
+Dépôt GitHub de ce TP : [Amalkaraoud/TP3-MS](https://github.com/Amalkaraoud/TP3-MS) · Série complète : [dossier TP3-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP3-MS)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
+flowchart LR
+    C["Client<br>(Postman, curl)"] --> K["calcul-service<br>:8081"]
+    C --> H["historique-service<br>:8082"]
+    H -->|"HTTP (RestClient)"| K
+    H --> M[("Opérations<br>en mémoire")]
+```
+
+Deux applications Spring Boot indépendantes ; l'adresse du calcul est fixée dans la configuration.
+
+
 **Faculté des Sciences de Sfax – Département d'informatique et des Communications**
 **Matière :** Architecture MicroServices – **Filière :** MPSRCC1 – **Année universitaire :** 2026-2027
 **Enseignantes :** Corinne Amel ZAYANI, Amal ABID

@@ -1,5 +1,26 @@
 # TP7 — Microservices agentiques : Spring AI, serveurs MCP et agent Gemini (suite du TP6)
 
+## Dépôt et architecture
+
+Dépôt GitHub de ce TP : [Amalkaraoud/TP7-MS-VGemini](https://github.com/Amalkaraoud/TP7-MS-VGemini) · Série complète : [dossier TP7-MS-VGemini](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP7-MS-VGemini)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
+flowchart TB
+    U["Utilisateur"] -->|"question"| G["gateway-service :8888"]
+    G --> A["assistant-service :8090<br>(agent)"]
+    A <-->|"HTTPS"| L["Modèle Gemini"]
+    A -->|"outils MCP, via la passerelle"| M
+    subgraph M["Serveurs d'outils"]
+        direction LR
+        H["historique-service<br>:8082"] -->|"gRPC"| K["calcul-service<br>:8081 et :8083"]
+    end
+    S["eureka-service :8761<br>config-service :9999"] -.->|"annuaire et configuration"| M
+```
+
+L'agent demande au modèle quel outil appeler, puis exécute cet outil par MCP à travers la passerelle.
+
+
 **Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
 Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
 Base : le TP6 ([`TP6-MS`](../TP6-MS/README.md), dépôt d'origine [Amalkaraoud/TP6-MS](https://github.com/Amalkaraoud/TP6-MS)), repris sans modification (REST, gRPC, Eureka, configuration, passerelle). [← Retour au README racine](../README.md)
