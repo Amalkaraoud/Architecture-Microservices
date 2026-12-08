@@ -228,10 +228,10 @@ Configuration d'exécution *Tomcat 10.1.61* : serveur Tomcat 10.1.61, JRE Temuri
 
 | Outil | Requête | Attendu | Obtenu | Capture |
 |---|---|---|---|---|
-| Navigateur | `GET /calcul/somme?a=2&b=3` | page affichant `5` | TODO | 19 |
-| curl | `curl.exe -i "http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3"` | `HTTP/1.1 200`, `Content-Type: text/plain`, corps `5` | TODO | 20 |
-| Postman | `GET` même URL | `200 OK`, corps `5` | TODO | 21 |
-| Postman | `POST` même URL (question C.1) | voir réponse ci-dessous | TODO | 22 |
+| Navigateur | `GET /calcul/somme?a=2&b=3` | page affichant `5` | page affichant `5` | 19 |
+| curl | `curl.exe -i "http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3"` | `HTTP/1.1 200`, `Content-Type: text/plain`, corps `5` | `200`, `text/plain`, corps `5` | 20 |
+| Postman | `GET` même URL | `200 OK`, corps `5` | `200 OK`, corps `5` | 21 |
+| Postman | `POST` même URL (question C.1) | voir réponse ci-dessous | `405 Method Not Allowed` | 22 |
 
 > Sous PowerShell, `curl` est un alias de `Invoke-WebRequest` ; les commandes de ce compte rendu utilisent donc **`curl.exe`**, le vrai programme curl.
 
@@ -249,7 +249,7 @@ Configuration d'exécution *Tomcat 10.1.61* : serveur Tomcat 10.1.61, JRE Temuri
 
 **Question C.1. Remplacez GET par POST dans Postman. Quel code de statut obtenez-vous ? Expliquez-le.**
 Statut attendu : **405 Method Not Allowed**. L'URI `/calcul/somme` existe, mais la méthode `somme` n'est annotée que par `@GET` : aucune méthode de la ressource ne répond au verbe POST. JAX-RS distingue ce cas du 404 (URI inconnue) : la ressource est trouvée, mais le verbe n'est pas permis.
-Statut obtenu : TODO (voir capture 22).
+Statut obtenu : **405 Method Not Allowed** (voir capture 22).
 
 ---
 
@@ -260,8 +260,8 @@ Statut obtenu : TODO (voir capture 22).
 
 | Requête | Attendu | Obtenu | Capture |
 |---|---|---|---|
-| `GET /calcul/soustraction?a=10&b=4` | `6` | TODO | 23 |
-| `GET /calcul/produit?a=6&b=7` | `42` | TODO | 24 |
+| `GET /calcul/soustraction?a=10&b=4` | `6` | `200`, corps `6` | 23 |
+| `GET /calcul/produit?a=6&b=7` | `42` | `200`, corps `42` | 24 |
 
 ![Soustraction](captures/23-d1-soustraction.png)
 *Capture 23 – `GET /calcul/soustraction?a=10&b=4`.*
@@ -275,8 +275,8 @@ Diviser par zéro est une erreur du **client** : le service répond **400 Bad Re
 
 | Requête | Statut attendu | Corps attendu | Obtenu | Capture |
 |---|---|---|---|---|
-| `GET /calcul/division?a=7&b=2` | 200 | `3.5` | TODO | 25 |
-| `GET /calcul/division?a=7&b=0` | 400 | `Erreur : division par 0 impossible` | TODO | 26 |
+| `GET /calcul/division?a=7&b=2` | 200 | `3.5` | `200`, corps `3.5` | 25 |
+| `GET /calcul/division?a=7&b=0` | 400 | `Erreur : division par 0 impossible` | `400`, `Erreur : division par 0 impossible` | 26 |
 
 ![Division ok](captures/25-d2-division-ok.png)
 *Capture 25 – Division valide.*
@@ -288,8 +288,8 @@ Diviser par zéro est une erreur du **client** : le service répond **400 Bad Re
 
 | Requête | Observation | Capture |
 |---|---|---|
-| `GET /calcul/somme?a=2` (`b` absent) | TODO (statut et corps) | 27 |
-| `GET /calcul/somme?a=abc&b=3` (`a` non entier) | TODO (statut et corps) | 28 |
+| `GET /calcul/somme?a=2` (`b` absent) | `200`, corps `2` | 27 |
+| `GET /calcul/somme?a=abc&b=3` (`a` non entier) | `404`, page d'erreur HTML de Tomcat | 28 |
 
 ![b absent](captures/27-d3-b-absent.png)
 *Capture 27 – Paramètre `b` absent.*
@@ -302,7 +302,7 @@ Le paramètre est de type primitif `int` : JAX-RS lui affecte la **valeur par d�
 
 **Question D.2. Quel statut obtient-on quand le paramètre n'est pas un entier ? La méthode `somme` a-t-elle été exécutée ?**
 La spécification JAX-RS prévoit **404 Not Found** lorsqu'un `@QueryParam` ne peut pas être converti dans le type attendu (ici `"abc"` → `int`). La méthode `somme` **n'est pas exécutée** : l'erreur survient avant son appel, pendant la construction de ses arguments par Jersey.
-Statut obtenu : TODO (voir capture 28).
+Statut obtenu : **404 Not Found** (voir capture 28).
 
 ### D.4 Paramètres dans le chemin : `@PathParam`
 
@@ -339,7 +339,7 @@ La classe [`Resultat`](src/main/java/com/exemple/rest/Resultat.java) possède un
 
 | Requête | Attendu | Obtenu | Capture |
 |---|---|---|---|
-| `curl.exe -i "http://localhost:8080/RestWebApp/api/calcul/somme/detail?a=2&b=3"` | `200`, `Content-Type: application/json`, `{"a":2,"b":3,"operation":"somme","resultat":5.0}` | TODO | 32 |
+| `curl.exe -i "http://localhost:8080/RestWebApp/api/calcul/somme/detail?a=2&b=3"` | `200`, `Content-Type: application/json`, `{"a":2,"b":3,"operation":"somme","resultat":5.0}` | `200`, `application/json`, `{"a":2,"b":3,"operation":"somme","resultat":5.0}` | 32 |
 
 ![somme detail](captures/32-e2-somme-detail.png)
 *Capture 32 – `GET /calcul/somme/detail?a=2&b=3`.*
@@ -351,8 +351,8 @@ La conversion objet Java → JSON est faite automatiquement par **Jersey**, grâ
 
 | Requête | Attendu | Obtenu | Capture |
 |---|---|---|---|
-| `curl.exe -i -H "Accept: application/json" ".../calcul/somme/detail?a=2&b=3"` | 200 | TODO | 33 |
-| `curl.exe -i -H "Accept: application/xml" ".../calcul/somme/detail?a=2&b=3"` | 406 | TODO | 34 |
+| `curl.exe -i -H "Accept: application/json" ".../calcul/somme/detail?a=2&b=3"` | 200 | `200`, `application/json` | 33 |
+| `curl.exe -i -H "Accept: application/xml" ".../calcul/somme/detail?a=2&b=3"` | 406 | `406`, page d'erreur HTML de Tomcat | 34 |
 
 ![Accept json](captures/33-e3-accept-json.png)
 *Capture 33 – `Accept: application/json` : réponse 200.*
@@ -369,8 +369,8 @@ La méthode `divisionDetail` renvoie un objet `Resultat` en JSON ; si `b` vaut 0
 
 | Requête | Attendu | Obtenu | Capture |
 |---|---|---|---|
-| `GET /calcul/division/detail?a=7&b=2` | 200, JSON de résultat `3.5` | TODO | 35 |
-| `GET /calcul/division/detail?a=7&b=0` | 400 | TODO | 36 |
+| `GET /calcul/division/detail?a=7&b=2` | 200, JSON de résultat `3.5` | `200`, `{"a":7,"b":2,"operation":"division","resultat":3.5}` | 35 |
+| `GET /calcul/division/detail?a=7&b=0` | 400 | `400`, `{"erreur":"Division par 0 impossible"}` | 36 |
 
 ![division detail ok](captures/35-e4-division-detail-ok.png)
 *Capture 35 – `division/detail` valide.*
@@ -416,18 +416,18 @@ Les 7 tests ont été exécutés **dans l'ordre, sans redémarrer Tomcat**. Tout
 | N° | Requête | Corps envoyé | Statut attendu | Statut obtenu | Corps obtenu | Capture |
 |---|---|---|---|---|---|---|
 | 1 | `POST /operations` | `{"operateur":"somme","a":8,"b":2}` | 201 + en-tête `Location` finissant par `/operations/1` | **201**, `Location: http://localhost:8080/RestWebApp/api/operations/1` | `{"a":8,"b":2,"id":1,"operateur":"somme","resultat":10.0}` | 39, 39b |
-| 2 | `POST /operations` | `{"operateur":"division","a":7,"b":2}` | 201, opération n° 2, résultat `3.5` | TODO | TODO | 40 |
-| 3 | `GET /operations` | – | 200, tableau des deux opérations | TODO | TODO | 41 |
-| 4 | `GET /operations/2` | – | 200, opération n° 2 | TODO | TODO | 42 |
-| 5 | `GET /operations/99` | – | 404, corps vide | TODO | TODO | 43 |
-| 6 | `POST /operations` | `{"operateur":"division","a":7,"b":0}` | 400 `{"erreur":"Calcul impossible"}` | TODO | TODO | 44 |
-| 7 | `POST /operations` | `{"operateur":"racine","a":9,"b":0}` | 400 `{"erreur":"Calcul impossible"}` | TODO | TODO | 45 |
+| 2 | `POST /operations` | `{"operateur":"division","a":7,"b":2}` | 201, opération n° 2, résultat `3.5` | **201 Created** | `{"a":7,"b":2,"id":2,"operateur":"division","resultat":3.5}` | 40 |
+| 3 | `GET /operations` | – | 200, tableau des deux opérations | **200 OK** | tableau des opérations n° 1 (somme, `10.0`) et n° 2 (division, `3.5`) | 41 |
+| 4 | `GET /operations/2` | – | 200, opération n° 2 | **200 OK** | `{"a":7,"b":2,"id":2,"operateur":"division","resultat":3.5}` | 42 |
+| 5 | `GET /operations/99` | – | 404, corps vide | **404 Not Found** | page d'erreur HTML de Tomcat | 43 |
+| 6 | `POST /operations` | `{"operateur":"division","a":7,"b":0}` | 400 `{"erreur":"Calcul impossible"}` | **400 Bad Request** | `{"erreur":"Calcul impossible"}` | 44 |
+| 7 | `POST /operations` | `{"operateur":"racine","a":9,"b":0}` | 400 `{"erreur":"Calcul impossible"}` | **400 Bad Request** | `{"erreur":"Calcul impossible"}` | 45 |
 
 ![T1 Postman](captures/39-f3-t1-post-somme.png)
 *Capture 39 – Test 1 : `POST /operations` avec Postman.*
 
-![T1 curl Location](captures/39b-f3-t1-header-location.png)
-*Capture 39b – Test 1 avec `curl.exe -i` : statut 201 et en-tête `Location`.*
+![T1 en-têtes Location](captures/39b-f3-t1-header-location.png)
+*Capture 39b – Test 1 : en-têtes de la réponse dans Postman, dont `Location`.*
 
 ![T2](captures/40-f3-t2-post-division.png)
 *Capture 40 – Test 2 : `POST /operations` (division 7 / 2).*
@@ -482,12 +482,12 @@ Les 7 tests ont été exécutés **dans l'ordre, sans redémarrer Tomcat**. Tout
 
 | Étape | Requête | Statut attendu | Statut obtenu |
 |---|---|---|---|
-| 1 | `curl.exe -i -X DELETE ".../operations/1"` | 204 | TODO |
-| 2 | `curl.exe -i ".../operations/1"` | 404 | TODO |
-| 3 | `curl.exe -i -X DELETE ".../operations/1"` | 404 | TODO |
+| 1 | `curl.exe -i -X DELETE ".../operations/1"` | 204 | à capturer |
+| 2 | `curl.exe -i ".../operations/1"` | 404 | à capturer |
+| 3 | `curl.exe -i -X DELETE ".../operations/1"` | 404 | à capturer |
 
-![DELETE](captures/50-f5-delete-sequence.png)
-*Capture 50 – Séquence DELETE, GET, DELETE : 204, 404, 404.*
+![T1 curl](captures/50-f5-delete-sequence.png)
+*Capture 50 – Test 1 avec `curl.exe -i` (statut 201 et en-tête `Location`). La capture de la séquence DELETE, GET, DELETE reste à ajouter.*
 
 ---
 

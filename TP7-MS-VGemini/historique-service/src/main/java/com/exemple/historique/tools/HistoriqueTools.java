@@ -1,6 +1,7 @@
 package com.exemple.historique.tools;
 
 import com.exemple.historique.client.CalculGrpcClient;
+import com.exemple.historique.config.HistoriqueParams;
 import com.exemple.historique.model.Operation;
 import com.exemple.historique.service.OperationService;
 import io.grpc.Status;
@@ -23,7 +24,11 @@ public class HistoriqueTools {
     private final OperationService operationService;
     private final CalculGrpcClient calculGrpcClient;
 
-    public HistoriqueTools(OperationService operationService, CalculGrpcClient calculGrpcClient) {
+    private final HistoriqueParams params;
+
+    public HistoriqueTools(OperationService operationService, CalculGrpcClient calculGrpcClient,
+                           HistoriqueParams params) {
+        this.params = params;
         this.operationService = operationService;
         this.calculGrpcClient = calculGrpcClient;
     }
@@ -40,6 +45,10 @@ public class HistoriqueTools {
         System.out.println("[historique-service] MCP enregistrerOperation " + operateur + " " + a + " " + b);
         if (!OPERATEURS.contains(operateur)) {
             return "Echec : operateur inconnu : " + operateur;
+        }
+        // Meme limite que l'API REST
+        if (operationService.lister().size() >= params.getMaxOperations()) {
+            return "Echec : historique plein (" + params.getMaxOperations() + " operations au maximum)";
         }
         try {
             // Le resultat est demande a calcul-service en gRPC (TP6, etape D.2)
