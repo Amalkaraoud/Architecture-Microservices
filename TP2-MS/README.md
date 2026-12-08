@@ -1,5 +1,23 @@
 # TP2 – Service web REST « Calculatrice » avec JAX-RS (Jersey) et Tomcat
 
+## Dépôt et architecture
+
+Dépôt GitHub de ce TP : [Amalkaraoud/TP2-MS](https://github.com/Amalkaraoud/TP2-MS) · Série complète : [dossier TP2-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP2-MS)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
+flowchart LR
+    C["Client<br>(navigateur, Postman, curl)"] -->|"HTTP :8080"| T
+    subgraph T["Tomcat : application RestWebApp (/api)"]
+        CR["CalculRest<br>/calcul"] --> X["Calculatrice"]
+        OR["OperationRest<br>/operations"] --> X
+        OR --> M[("Opérations<br>en mémoire")]
+    end
+```
+
+Une seule application déployée sur Tomcat.
+
+
 **Master 1 MPSRCC – Architecture Micro-services**
 Réalisé par **Amal Karaoud** – octobre 2026
 
