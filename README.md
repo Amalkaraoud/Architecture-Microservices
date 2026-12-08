@@ -2,6 +2,20 @@
 
 Graduate Java lab comparing manual and Spring-managed dependency injection.
 
+## Dépôt et architecture
+
+Dépôt GitHub de ce TP : [Amalkaraoud/TP1-MS](https://github.com/Amalkaraoud/TP1-MS) · Série complète : [dossier TP1-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP1-MS)
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
+flowchart LR
+    P["Programme de présentation<br>(4 variantes)"] -->|"appelle"| M["IMetier<br>MetierIMP"]
+    M -->|"dépend de"| D["IDao<br>DaoIMP"]
+    W["Assemblage : new, réflexion,<br>XML Spring ou annotations"] -.->|"injecte DaoIMP"| M
+```
+
+La couche métier dépend d'une interface ; seul le mode d'assemblage change d'une variante à l'autre.
+
 ## Portfolio overview
 
 **Problem.** Compare four ways to assemble the same Java components.
