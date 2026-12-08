@@ -279,6 +279,8 @@ Deux commits dans le dépôt de configuration (`logging.level.org.springframewor
 ![modèle effectif](screenshots/tp7-ide-99-e1-modele-effectif-config-server.png)
 *`GET :8090/actuator/env/spring.ai.google.genai.chat.model` : la propriété effectivement chargée vient du Config Server (`assistant-service.properties`) et vaut `gemini-2.5-flash`.*
 
+> Note : depuis la correction de sécurité, `env` n'est plus exposé par assistant-service (il affichait la clé d'API). La commande ci-dessus correspond à l'état au moment de la capture.
+
 ## F — L'agent derrière la passerelle
 
 Le troisième `urls` de `gateway-service/.../application.yml` ajoute `assistant-service` au Swagger de la passerelle.
