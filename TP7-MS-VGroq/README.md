@@ -86,7 +86,7 @@ Décompresser `calculatrice-config-repo.zip` à la racine du projet (à côté d
 
 ### 3.3 Lancement dans IntelliJ
 
-Ouvrir le `pom.xml` racine, recharger Maven, puis lancer dans l'ordre : `eureka-service` → `config-service` → `calcul-service` (8081, puis une seconde instance avec `--server.port=8083 --spring.grpc.server.port=9093`) → `historique-service` → `assistant-service` → `gateway-service`.
+Ouvrir le `pom.xml` racine, recharger Maven, puis lancer dans l'ordre : `eureka-service` → `config-service` → `calcul-service` (8081, puis une seconde instance avec `--server.port=8083 --spring.grpc.server.port=9093`) → `historique-service` → `gateway-service` → `assistant-service` (la passerelle doit être démarrée avant : l'agent découvre ses outils MCP à travers elle dès son lancement).
 
 ### 3.4 Lancement en ligne de commande
 
@@ -97,8 +97,8 @@ java -jar config-service/target/config-service-0.0.1-SNAPSHOT.jar
 java -jar calcul-service/target/calcul-service-0.0.1-SNAPSHOT.jar
 java -jar calcul-service/target/calcul-service-0.0.1-SNAPSHOT.jar --server.port=8083 --spring.grpc.server.port=9093
 java -jar historique-service/target/historique-service-0.0.1-SNAPSHOT.jar
+java -jar gateway-service/target/gateway-service-0.0.1-SNAPSHOT.jar      # avant l'assistant
 java -jar assistant-service/target/assistant-service-0.0.1-SNAPSHOT.jar
-java -jar gateway-service/target/gateway-service-0.0.1-SNAPSHOT.jar
 ```
 
 (avec `GROQ_API_KEY` définie dans l'environnement du processus `assistant-service`).
