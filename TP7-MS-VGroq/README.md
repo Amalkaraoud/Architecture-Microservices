@@ -1,5 +1,15 @@
 # TP7 — Microservices « Calculatrice » agentiques avec Spring AI, MCP et Groq
 
+<table>
+<tr><td><strong>Auteure</strong></td><td>Amal Karaoud</td></tr>
+<tr><td><strong>Établissement</strong></td><td>Faculté des Sciences de Sfax — Département d'informatique et des Communications</td></tr>
+<tr><td><strong>Matière</strong></td><td>Architecture MicroServices — filière MPSRCC1</td></tr>
+<tr><td><strong>Enseignantes</strong></td><td>Corinne Amel ZAYANI, Amal ABID</td></tr>
+<tr><td><strong>Année universitaire</strong></td><td>2026-2027</td></tr>
+<tr><td><strong>Environnement</strong></td><td>IntelliJ IDEA 2026.3.0.1, JDK 17, Maven 3.9</td></tr>
+<tr><td><strong>Base de travail</strong></td><td>TP6 (<a href="../TP6-MS/README.md"><code>TP6-MS</code></a>)</td></tr>
+</table>
+
 ## Dépôt et architecture
 
 Dossier `TP7-MS-VGroq/` · [Série complète](../README.md)
@@ -19,17 +29,6 @@ flowchart TB
 ```
 
 L'agent demande au modèle quel outil appeler, puis exécute cet outil par MCP à travers la passerelle.
-
-
-| | |
-|---|---|
-| **Auteure** | Amal Karaoud |
-| **Établissement** | Faculté des Sciences de Sfax — Département d'informatique et des Communications |
-| **Matière** | Architecture MicroServices — filière MPSRCC1 |
-| **Enseignantes** | Corinne Amel ZAYANI, Amal ABID |
-| **Année universitaire** | 2026-2027 |
-| **Environnement** | IntelliJ IDEA 2026.3.0.1, JDK 17, Maven 3.9 |
-| **Base de travail** | TP6 ([`TP6-MS`](../TP6-MS/README.md)) |
 
 ## 1. Résumé de la réalisation
 

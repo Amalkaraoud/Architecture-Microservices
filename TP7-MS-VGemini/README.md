@@ -1,5 +1,9 @@
 # TP7 — Microservices agentiques : Spring AI, serveurs MCP et agent Gemini (suite du TP6)
 
+**Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
+Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
+Base : le TP6 ([`TP6-MS`](../TP6-MS/README.md)), repris sans modification (REST, gRPC, Eureka, configuration, passerelle).
+
 ## Dépôt et architecture
 
 Dossier `TP7-MS-VGemini/` · [Série complète](../README.md)
@@ -19,11 +23,6 @@ flowchart TB
 ```
 
 L'agent demande au modèle quel outil appeler, puis exécute cet outil par MCP à travers la passerelle.
-
-
-**Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
-Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
-Base : le TP6 ([`TP6-MS`](../TP6-MS/README.md)), repris sans modification (REST, gRPC, Eureka, configuration, passerelle).
 
 ## Objectif et apport par rapport au TP6
 

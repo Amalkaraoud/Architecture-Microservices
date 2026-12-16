@@ -1,5 +1,10 @@
 # TP2 – Service web REST « Calculatrice » avec JAX-RS (Jersey) et Tomcat
 
+**Master 1 MPSRCC – Architecture Micro-services**
+Réalisé par **Amal Karaoud** – octobre 2026
+
+Ce dépôt contient le projet Maven complet du TP2 (service REST `RestWebApp` déployé dans Apache Tomcat 10.1), ainsi que le compte rendu : réponses écrites aux questions des parties A, C, D, E, aux questions de synthèse, et preuves de test (capture d'écran Postman ou sortie `curl -i`) pour chaque test des étapes F.3, F.4 et F.5.
+
 ## Dépôt et architecture
 
 Dossier `TP2-MS/` · [Série complète](../README.md)
@@ -16,12 +21,6 @@ flowchart LR
 ```
 
 Une seule application déployée sur Tomcat.
-
-
-**Master 1 MPSRCC – Architecture Micro-services**
-Réalisé par **Amal Karaoud** – octobre 2026
-
-Ce dépôt contient le projet Maven complet du TP2 (service REST `RestWebApp` déployé dans Apache Tomcat 10.1), ainsi que le compte rendu : réponses écrites aux questions des parties A, C, D, E, aux questions de synthèse, et preuves de test (capture d'écran Postman ou sortie `curl -i`) pour chaque test des étapes F.3, F.4 et F.5.
 
 ---
 

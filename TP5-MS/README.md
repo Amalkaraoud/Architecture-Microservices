@@ -1,5 +1,13 @@
 # TP5 — Configuration centralisée de la « Calculatrice » avec Spring Cloud Config
 
+<table>
+<tr><td><strong>Établissement</strong></td><td>Faculté des Sciences de Sfax — Département d'informatique et des Communications</td></tr>
+<tr><td><strong>Matière</strong></td><td>Architecture MicroServices — filière MPSRCC1</td></tr>
+<tr><td><strong>Enseignantes</strong></td><td>Corinne Amel ZAYANI, Amal ABID</td></tr>
+<tr><td><strong>Année universitaire</strong></td><td>2026-2027</td></tr>
+<tr><td><strong>Base</strong></td><td>Projet du TP4 (<code>calculatrice-spring-cloud</code>), étendu sans régression</td></tr>
+</table>
+
 ## Dépôt et architecture
 
 Dossier `TP5-MS/` · [Série complète](../README.md)
@@ -20,15 +28,6 @@ flowchart TB
 ```
 
 La configuration est servie par `config-service` à partir d'un dépôt Git.
-
-
-| | |
-|---|---|
-| **Établissement** | Faculté des Sciences de Sfax — Département d'informatique et des Communications |
-| **Matière** | Architecture MicroServices — filière MPSRCC1 |
-| **Enseignantes** | Corinne Amel ZAYANI, Amal ABID |
-| **Année universitaire** | 2026-2027 |
-| **Base** | Projet du TP4 (`calculatrice-spring-cloud`), étendu sans régression |
 
 ## 1. Présentation
 
