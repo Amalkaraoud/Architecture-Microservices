@@ -1,5 +1,16 @@
 # TP4 — Architecture microservices avec Spring Cloud : la « Calculatrice »
 
+**Eureka · Spring Cloud Gateway · OpenFeign · Spring Cloud LoadBalancer · Swagger UI (springdoc-openapi) · Lombok**
+
+<table>
+<tr><td><strong>Établissement</strong></td><td>Faculté des Sciences de Sfax — Département d'informatique et des Communications</td></tr>
+<tr><td><strong>Matière</strong></td><td>Architecture MicroServices — filière MPSRCC1</td></tr>
+<tr><td><strong>Enseignantes</strong></td><td>Corinne Amel ZAYANI, Amal ABID</td></tr>
+<tr><td><strong>Étudiante</strong></td><td>Amal Karaoud</td></tr>
+<tr><td><strong>Année universitaire</strong></td><td>2026-2027</td></tr>
+<tr><td><strong>Dépôt</strong></td><td><a href="https://github.com/Amalkaraoud/Architecture-Microservices">https://github.com/Amalkaraoud/Architecture-Microservices</a> (dossier <code>TP4-MS</code>)</td></tr>
+</table>
+
 ## Dépôt et architecture
 
 Dossier `TP4-MS/` · [Série complète](../README.md)
@@ -18,18 +29,6 @@ flowchart TB
 ```
 
 Les services se retrouvent par leur nom grâce à l'annuaire ; la passerelle est le point d'entrée.
-
-
-**Eureka · Spring Cloud Gateway · OpenFeign · Spring Cloud LoadBalancer · Swagger UI (springdoc-openapi) · Lombok**
-
-| | |
-|---|---|
-| **Établissement** | Faculté des Sciences de Sfax — Département d'informatique et des Communications |
-| **Matière** | Architecture MicroServices — filière MPSRCC1 |
-| **Enseignantes** | Corinne Amel ZAYANI, Amal ABID |
-| **Étudiante** | Amal Karaoud |
-| **Année universitaire** | 2026-2027 |
-| **Dépôt** | <https://github.com/Amalkaraoud/Architecture-Microservices> (dossier `TP4-MS`) |
 
 ---
 

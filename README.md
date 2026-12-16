@@ -1,10 +1,12 @@
-<p align="center">
-  <img src="assets/logo-fss.png" alt="Logo de la Faculté des Sciences de Sfax" width="140">
-</p>
+<div align="center">
+
+<p><img src="assets/logo-fss.png" alt="Logo de la Faculté des Sciences de Sfax" width="96"></p>
 
 # Architecture Microservices
 
 [![build](https://github.com/Amalkaraoud/Architecture-Microservices/actions/workflows/build.yml/badge.svg)](https://github.com/Amalkaraoud/Architecture-Microservices/actions/workflows/build.yml)
+
+</div>
 
 Seven graduate labs that grow one Java application from dependency injection and REST to Spring Cloud, gRPC and MCP. Reports are written in French.
 

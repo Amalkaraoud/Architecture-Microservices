@@ -1,5 +1,14 @@
 # TP1 : Inversion de Contrôle et Injection de Dépendances
 
+<table>
+<tr><td><strong>Établissement</strong></td><td>Faculté des Sciences de Sfax, Département d'informatique et des Communications</td></tr>
+<tr><td><strong>Matière</strong></td><td>Architecture MicroServices</td></tr>
+<tr><td><strong>Filière</strong></td><td>MPSRCC1</td></tr>
+<tr><td><strong>Enseignantes</strong></td><td>Corinne Amel ZAYANI, Amal ABID</td></tr>
+<tr><td><strong>Étudiante</strong></td><td>Amal Karaoud</td></tr>
+<tr><td><strong>Année universitaire</strong></td><td>2026-2027</td></tr>
+</table>
+
 ## Dépôt et architecture
 
 Dossier `TP1-MS/` · [Série complète](../README.md)
@@ -13,16 +22,6 @@ flowchart LR
 ```
 
 La couche métier dépend d'une interface ; seul le mode d'assemblage change d'une variante à l'autre.
-
-
-| | |
-|---|---|
-|Établissement | Faculté des Sciences de Sfax, Département d'informatique et des Communications |
-| Matière| Architecture MicroServices |
-| Filière | MPSRCC1 |
-| Enseignantes| Corinne Amel ZAYANI, Amal ABID |
-| Étudiante| Amal Karaoud |
-| Année universitaire| 2026-2027 |
 
 ---
 
@@ -184,10 +183,10 @@ public class MetierIMP implements IMetier {
 
 `MetierIMP` ne dépend que de l'**interface** `IDao`, jamais de `DaoIMP`.
 
-| | |
-|---|---|
-| ![IDao](images/06-a11-idao.png) | ![DaoIMP](images/07-a11-daoimp.png) |
-| ![IMetier](images/08-a11-imetier.png) | ![MetierIMP](images/09-a11-metierimp.png) |
+<table>
+<tr><td><img src="images/06-a11-idao.png" alt="IDao" /></td><td><img src="images/07-a11-daoimp.png" alt="DaoIMP" /></td></tr>
+<tr><td><img src="images/08-a11-imetier.png" alt="IMetier" /></td><td><img src="images/09-a11-metierimp.png" alt="MetierIMP" /></td></tr>
+</table>
 
 *Figure 8 : les interfaces `IDao` et `IMetier` et les classes `DaoIMP` et `MetierIMP`.*
 
@@ -352,9 +351,9 @@ Dans le `pom.xml`, les dépendances `spring-core`, `spring-beans` et `spring-con
 
 Après le chargement de Maven, les bibliothèques Spring apparaissent dans *External Libraries*.
 
-| | |
-|---|---|
-| ![pom.xml, début](images/13a-pom-debut.png) | ![pom.xml, fin](images/13b-pom-fin.png) |
+<table>
+<tr><td><img src="images/13a-pom-debut.png" alt="pom.xml, début" /></td><td><img src="images/13b-pom-fin.png" alt="pom.xml, fin" /></td></tr>
+</table>
 
 *Figure 12 : le fichier `pom.xml` (début, puis fin).*
 
@@ -473,9 +472,9 @@ public class MetierIMP implements IMetier {
 }
 ```
 
-| | |
-|---|---|
-| ![DaoIMP annoté](images/16-a14-daoimp-annote.png) | ![MetierIMP annoté](images/17-a14-metierimp-annote.png) |
+<table>
+<tr><td><img src="images/16-a14-daoimp-annote.png" alt="DaoIMP annoté" /></td><td><img src="images/17-a14-metierimp-annote.png" alt="MetierIMP annoté" /></td></tr>
+</table>
 
 *Figure 15 : `DaoIMP` (`@Repository`) et `MetierIMP` (`@Service`, `@Autowired`).*
 

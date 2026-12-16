@@ -1,5 +1,10 @@
 # TP3 REST : Microservices « Calculatrice » avec Spring Boot
 
+**Faculté des Sciences de Sfax – Département d'informatique et des Communications**
+**Matière :** Architecture MicroServices – **Filière :** MPSRCC1 – **Année universitaire :** 2026-2027
+**Enseignantes :** Corinne Amel ZAYANI, Amal ABID
+**Étudiante :** Amal Karaoud
+
 ## Dépôt et architecture
 
 Dossier `TP3-MS/` · [Série complète](../README.md)
@@ -14,12 +19,6 @@ flowchart LR
 ```
 
 Deux applications Spring Boot indépendantes ; l'adresse du calcul est fixée dans la configuration.
-
-
-**Faculté des Sciences de Sfax – Département d'informatique et des Communications**
-**Matière :** Architecture MicroServices – **Filière :** MPSRCC1 – **Année universitaire :** 2026-2027
-**Enseignantes :** Corinne Amel ZAYANI, Amal ABID
-**Étudiante :** Amal Karaoud
 
 ---
 

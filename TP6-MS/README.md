@@ -1,5 +1,8 @@
 # TP6 — Microservices « Calculatrice » avec gRPC et Protocol Buffers
 
+**Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
+Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
+
 ## Dépôt et architecture
 
 Dossier `TP6-MS/` · [Série complète](../README.md)
@@ -20,10 +23,6 @@ flowchart TB
 ```
 
 L'appel entre les deux services métier passe de HTTP à gRPC ; le client lit les instances dans Eureka.
-
-
-**Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
-Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
 
 ## Objectif
 
