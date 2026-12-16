@@ -1,18 +1,8 @@
-# Microservices Architecture
-
-Seven graduate labs tracing one Java application from dependency injection and REST to Spring Cloud, gRPC and MCP.
-
-## Portfolio overview
-
-**Problem.** Amal Karaoud’s graduate lab series follows one calculator application across seven assignments.
-
-**Implementation.** The application progresses from Java dependency injection and a REST service to service discovery, a gateway, centralized configuration, gRPC and an MCP assistant.
-
-**Evidence and scope.** Each lab documents its own local validation and scope. The two TP7 variants use different model providers within the same assignment.
-
----
-
 # Architecture Microservices
+
+[![build](https://github.com/Amalkaraoud/Architecture-Microservices/actions/workflows/build.yml/badge.svg)](https://github.com/Amalkaraoud/Architecture-Microservices/actions/workflows/build.yml)
+
+Seven graduate labs that grow one Java application from dependency injection and REST to Spring Cloud, gRPC and MCP. Reports are written in French.
 
 Travaux pratiques du module **Architecture MicroServices** (Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax, filière MPSRCC1, 2026-2027), réalisés par **Amal Karaoud**. Sept TP, chacun dans son dossier avec son README détaillé (commandes, captures, résultats de validation) ; le TP7 existe en deux variantes, **TP7 — Gemini** et **TP7 — Groq**, qui ne diffèrent que par le fournisseur d'IA.
 
@@ -71,7 +61,6 @@ Les deux variantes ont la même architecture : mêmes sept programmes, mêmes se
 | Instructions de lancement | [Démarrage rapide](./TP7-MS-VGemini/README.md#démarrage-rapide) | [Configuration, lancement, reproduction](./TP7-MS-VGroq/README.md#3-configuration-lancement-reproduction) |
 | Démonstration | [Résultats finaux](./TP7-MS-VGemini/README.md#résultats-finaux) et [D.8, dix questions](./TP7-MS-VGemini/README.md#d8--dix-questions) | [Démonstration](./TP7-MS-VGroq/README.md#4-démonstration) et [D.8, premier dialogue](./TP7-MS-VGroq/README.md#42-d8--premier-dialogue-avec-lagent) |
 | Réponses aux questions | [REPONSES.md](./TP7-MS-VGemini/REPONSES.md) | [README, section 5](./TP7-MS-VGroq/README.md#5-réponses-aux-questions) |
-| Dépôt d'origine | [Amalkaraoud/TP7-MS-VGemini](https://github.com/Amalkaraoud/TP7-MS-VGemini) | [Amalkaraoud/TP7-MS-VGroq](https://github.com/Amalkaraoud/TP7-MS-VGroq), commit importé `4172bed` |
 
 Les deux variantes sont autonomes (chacune a son `pom.xml` racine, ses six modules, son archive `calculatrice-config-repo.zip` et ses ports) : on lance l'une ou l'autre, pas les deux en même temps (mêmes ports).
 
@@ -172,21 +161,21 @@ Prérequis communs : JDK 17 ou plus, Maven 3.9+ (celui d'IntelliJ IDEA convient)
 
 L'ordre de démarrage des programmes, les commandes détaillées, les captures et les résultats de validation sont dans le README de chaque TP (liens du tableau ci-dessus).
 
-## Index et dépôts d'origine
+## Index
 
-Le README de chaque TP présente son schéma d'architecture. Chaque TP existe aussi dans son dépôt d'origine ; les dossiers ici en sont des copies avec leur historique Git. `TP7-MS-VGemini` (Gemini) provient du dépôt `TP7-MS-VGemini` ; `TP7-MS-VGroq` (Groq) est une copie des fichiers du dépôt `TP7-MS-VGroq` au commit `4172bed`, sans son historique Git.
+Ce dépôt réunit tous les TP. Le README de chaque TP présente son schéma d'architecture. L'historique des commits des anciens dépôts individuels y est conservé par fusion (`git log --graph`).
 
 <!-- TP-INDEX:START -->
-| TP | Thème | Technologies | Dépôt d'origine |
-|----|-------|--------------|-----------------|
-| [TP1-MS](./TP1-MS) | Inversion de Contrôle et Injection de Dépendances | Java, Maven, Spring | [Amalkaraoud/TP1-MS](https://github.com/Amalkaraoud/TP1-MS) |
-| [TP2-MS](./TP2-MS) | REST : service web « Calculatrice » avec JAX-RS et Tomcat | Java, JAX-RS, Tomcat | [Amalkaraoud/TP2-MS](https://github.com/Amalkaraoud/TP2-MS) |
-| [TP3-MS](./TP3-MS) | REST : microservice « Calculatrice » avec Spring Boot | Java, Spring Boot | [Amalkaraoud/TP3-MS](https://github.com/Amalkaraoud/TP3-MS) |
-| [TP4-MS](./TP4-MS) | Spring Cloud : « Calculatrice » avec Eureka, Gateway et OpenFeign | Java, Spring Cloud, Eureka, Gateway, OpenFeign | [Amalkaraoud/TP4-MS](https://github.com/Amalkaraoud/TP4-MS) |
-| [TP5-MS](./TP5-MS) | Spring Cloud Config : configuration centralisée de la « Calculatrice » | Java, Spring Boot, Spring Cloud Config, Eureka, Gateway, Git | [Amalkaraoud/TP5-MS](https://github.com/Amalkaraoud/TP5-MS) |
-| [TP6-MS](./TP6-MS) | gRPC et Protocol Buffers : « Calculatrice » entre microservices | Java, Spring Boot, Spring gRPC, Protocol Buffers, Eureka, Gateway, Postman | [Amalkaraoud/TP6-MS](https://github.com/Amalkaraoud/TP6-MS) |
-| [TP7-MS-VGemini](./TP7-MS-VGemini) | Microservices agentiques : Spring AI, serveurs MCP et agent Gemini (TP7 — Gemini) | Java, Spring Boot, Spring AI, MCP, Gemini, Eureka, Gateway | [Amalkaraoud/TP7-MS-VGemini](https://github.com/Amalkaraoud/TP7-MS-VGemini) |
-| [TP7-MS-VGroq](./TP7-MS-VGroq) | Microservices agentiques : Spring AI, serveurs MCP et agent Groq (TP7 — Groq) | Java, Spring Boot, Spring AI, MCP, Groq, Eureka, Gateway | [Amalkaraoud/TP7-MS-VGroq](https://github.com/Amalkaraoud/TP7-MS-VGroq) |
+| TP | Thème | Technologies |
+|----|-------|--------------|
+| [TP1-MS](./TP1-MS) | Inversion de Contrôle et Injection de Dépendances | Java, Maven, Spring |
+| [TP2-MS](./TP2-MS) | REST : service web « Calculatrice » avec JAX-RS et Tomcat | Java, JAX-RS, Tomcat |
+| [TP3-MS](./TP3-MS) | REST : microservice « Calculatrice » avec Spring Boot | Java, Spring Boot |
+| [TP4-MS](./TP4-MS) | Spring Cloud : « Calculatrice » avec Eureka, Gateway et OpenFeign | Java, Spring Cloud, Eureka, Gateway, OpenFeign |
+| [TP5-MS](./TP5-MS) | Spring Cloud Config : configuration centralisée de la « Calculatrice » | Java, Spring Boot, Spring Cloud Config, Eureka, Gateway, Git |
+| [TP6-MS](./TP6-MS) | gRPC et Protocol Buffers : « Calculatrice » entre microservices | Java, Spring Boot, Spring gRPC, Protocol Buffers, Eureka, Gateway, Postman |
+| [TP7-MS-VGemini](./TP7-MS-VGemini) | Microservices agentiques : Spring AI, serveurs MCP et agent Gemini (TP7 — Gemini) | Java, Spring Boot, Spring AI, MCP, Gemini, Eureka, Gateway |
+| [TP7-MS-VGroq](./TP7-MS-VGroq) | Microservices agentiques : Spring AI, serveurs MCP et agent Groq (TP7 — Groq) | Java, Spring Boot, Spring AI, MCP, Groq, Eureka, Gateway |
 <!-- TP-INDEX:END -->
 
 ## Structure du dépôt

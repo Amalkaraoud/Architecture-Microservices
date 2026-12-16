@@ -1,0 +1,30 @@
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - TP1-MS
+          - TP2-MS
+          - TP3-MS/calcul-service
+          - TP3-MS/historique-service
+          - TP4-MS/calculatrice-spring-cloud
+          - TP5-MS
+          - TP6-MS
+          - TP7-MS-VGemini
+          - TP7-MS-VGroq
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - run: mvn -B -ntp -f ${{ matrix.project }}/pom.xml verify
