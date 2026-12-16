@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo-fss.png" alt="Logo de la Faculté des Sciences de Sfax" width="140">
+</p>
+
 # Architecture Microservices
 
 [![build](https://github.com/Amalkaraoud/Architecture-Microservices/actions/workflows/build.yml/badge.svg)](https://github.com/Amalkaraoud/Architecture-Microservices/actions/workflows/build.yml)
