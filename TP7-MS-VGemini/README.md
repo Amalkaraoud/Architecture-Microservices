@@ -126,7 +126,7 @@ Sept programmes en marche, une console par programme (`started on port …`) :
 
 ## B — `calcul-service` serveur MCP
 
-Fichiers : `calcul-service/.../tools/CalculTools.java`, `pom.xml` (BOM `spring-ai-bom`, `spring-ai-starter-mcp-server-webmvc`), propriétés `spring.ai.mcp.server.*` dans le dépôt de configuration (commit `0121e6b`).
+Fichiers : `calcul-service/.../tools/CalculTools.java`, `pom.xml` (BOM `spring-ai-bom`, `spring-ai-starter-mcp-server-webmvc`), propriétés `spring.ai.mcp.server.*` dans le dépôt de configuration (commit `bf1b62a`).
 
 ![Located environment 8081](screenshots/tp7-ide-70-b4-calcul-8081-config-located.jpg)
 *B.4, instance 8081 : `Located environment: name=calcul-service, profiles=[default]` — la configuration vient du dépôt.*
@@ -174,14 +174,14 @@ Fichiers : `calcul-service/.../tools/CalculTools.java`, `pom.xml` (BOM `spring-a
 
 ## C — `historique-service` serveur MCP
 
-Fichiers : `historique-service/.../tools/HistoriqueTools.java` (outils `enregistrerOperation`, `listerOperations`, `lireOperation`), propriétés MCP dans le dépôt (commit `780e1f5`).
+Fichiers : `historique-service/.../tools/HistoriqueTools.java` (outils `enregistrerOperation`, `listerOperations`, `lireOperation`), propriétés MCP dans le dépôt (commit `5b06f79`).
 
 ![historique 8082](screenshots/tp7-ide-01-historique-8082-demarre.jpg)
 *C.3 : `historique-service` redémarré, `Registered tools: 3`, `Tomcat started on port 8082`.*
 
 ## D — `assistant-service`, l'agent
 
-Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoire, outils MCP), `controller/AssistantController.java`, `application.properties` (la clé n'y est lue que par `${GEMINI_API_KEY}`) et `assistant-service.properties` dans le dépôt (commit `9b9dd1e`).
+Fichiers : `agent/CalculatriceAgent.java` (prompt système de l'énoncé, mémoire, outils MCP), `controller/AssistantController.java`, `application.properties` (la clé n'y est lue que par `${GEMINI_API_KEY}`) et `assistant-service.properties` dans le dépôt (commit `c3734dc`).
 
 ![assistant 8090](screenshots/tp7-ide-02-assistant-8090-demarre.jpg)
 *D.7 : `assistant-service` démarré sur 8090, connexions MCP ouvertes, inscrit dans Eureka.*
@@ -258,10 +258,10 @@ Traces des consoles (D.8, rejeu par la passerelle) :
 ### D.2, D.3, D.4
 
 ![D.2 8081](screenshots/tp7-ide-98-d2-console-8081-six-mcp-trois-grpc.png)
-*D.2 (URL MCP en dur vers 8081, commit `04bc253`, assistant redémarré) : six questions 2 donnent six `MCP somme 8+2`, puis six questions 5 donnent trois `gRPC somme 8,2` sur 8081.*
+*D.2 (URL MCP en dur vers 8081, commit `18bd7e9`, assistant redémarré) : six questions 2 donnent six `MCP somme 8+2`, puis six questions 5 donnent trois `gRPC somme 8,2` sur 8081.*
 
 ![D.2 8083](screenshots/tp7-ide-97-d2-console-8083-trois-grpc.png)
-*Console 8083 (démarrée juste avant) : trois `gRPC somme 8,2` et aucune trace MCP. La configuration F.2 a ensuite été rétablie (commit `c185c30`).*
+*Console 8083 (démarrée juste avant) : trois `gRPC somme 8,2` et aucune trace MCP. La configuration F.2 a ensuite été rétablie (commit `ddfe184`).*
 
 ![D.3](screenshots/tp7-ide-17-d3-autre-conversation.jpg)
 *D.3, question 9 avec `conversation=autre` : l'agent relit l'historique par l'outil `lireOperation`.*
@@ -274,7 +274,7 @@ Traces des consoles (D.8, rejeu par la passerelle) :
 
 ## E — Ce que voit le LLM
 
-Commits `c282d5c` (DEBUG) puis `cf3b33d` (retour à INFO) dans le dépôt actif `C:\tmp\tp7-config\calculatrice-config-repo` (`CONFIG_REPO_URI` de `2-Config-9999`). `JournalOutilsAdvisor` et `SimpleLoggerAdvisor` journalisent, uniquement en DEBUG, le prompt et les définitions d'outils que Spring AI 2.0.3 n'écrit pas seul.
+Commits `d8aa432` (DEBUG) puis `c6d19ba` (retour à INFO) dans le dépôt actif `C:\tmp\tp7-config\calculatrice-config-repo` (`CONFIG_REPO_URI` de `2-Config-9999`). `JournalOutilsAdvisor` et `SimpleLoggerAdvisor` journalisent, uniquement en DEBUG, le prompt et les définitions d'outils que Spring AI 2.0.3 n'écrit pas seul.
 
 ![refresh DEBUG](screenshots/tp7-ide-91-e1-refresh-logging-level.png)
 *`POST :8090/actuator/refresh` : la réponse liste `logging.level.org.springframework.ai`, appliqué sans redémarrage.*
@@ -289,7 +289,7 @@ Commits `c282d5c` (DEBUG) puis `cf3b33d` (retour à INFO) dans le dépôt actif 
 *Points 4 et 5 : second envoi avec la demande d'appel et la `ToolResponse` « 10 » ; la réponse finale est « 8 plus 2 font 10. »*
 
 ![retour INFO](screenshots/tp7-ide-102-e1-retour-info-refresh.png)
-*Retour à INFO (rejeu du 2026-12-03 16:33 : commits `407f4d2` DEBUG puis `0486a1e` INFO) : le second `POST /actuator/refresh` (fichier `…163304.200.json`) liste de nouveau `logging.level.org.springframework.ai`.*
+*Retour à INFO (rejeu du 2026-12-03 16:33 : commits `e73fa1f` DEBUG puis `56d5888` INFO) : le second `POST /actuator/refresh` (fichier `…163304.200.json`) liste de nouveau `logging.level.org.springframework.ai`.*
 
 ![console INFO](screenshots/tp7-ide-103-e1-retour-info-console.png)
 *Console de l'assistant : `Refreshed keys : [config.client.version, logging.level.org.springframework.ai]`, puis la question 2 ne produit que les deux lignes `question` / `reponse`, sans dump DEBUG.*
@@ -320,7 +320,7 @@ Le troisième `urls` de `gateway-service/.../application.yml` ajoute `assistant-
 
 ### F.2 — Les serveurs MCP derrière la passerelle
 
-Réglage qui fonctionne (commit `7ff6b95`) : le client MCP résout `endpoint` contre `url`, donc le préfixe de route se place dans `endpoint` ; avec les valeurs littérales de l'énoncé, l'assistant ne démarre pas (404).
+Réglage qui fonctionne (commit `ccdfb6f`) : le client MCP résout `endpoint` contre `url`, donc le préfixe de route se place dans `endpoint` ; avec les valeurs littérales de l'énoncé, l'assistant ne démarre pas (404).
 
 ```properties
 spring.ai.mcp.client.streamable-http.connections.calcul.url=http://localhost:8888
