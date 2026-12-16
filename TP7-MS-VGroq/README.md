@@ -30,7 +30,6 @@ L'agent demande au modèle quel outil appeler, puis exécute cet outil par MCP �
 | **Année universitaire** | 2026-2027 |
 | **Environnement** | IntelliJ IDEA 2026.3.0.1, JDK 17, Maven 3.9 |
 | **Base de travail** | TP6 ([`TP6-MS`](../TP6-MS/README.md)) |
-| **Conformité à l'énoncé** | une ligne par exigence, avec sa preuve : [section 6](#6-conformité-à-lénoncé-exigence-par-exigence) |
 
 ## 1. Résumé de la réalisation
 

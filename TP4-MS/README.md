@@ -47,13 +47,10 @@ Les services se retrouvent par leur nom grâce à l'annuaire ; la passerelle est
 10. [La passerelle : routes statiques](#10-la-passerelle--routes-statiques)
 11. [La passerelle : routes dynamiques](#11-la-passerelle--routes-dynamiques)
 12. [Swagger UI et OpenAPI](#12-swagger-ui-et-openapi)
-13. [Actuator](#13-actuator-observation-des-routes)
-14. [Répartition de charge : ce que les captures permettent de conclure](#14-répartition-de-charge--ce-que-les-captures-permettent-de-conclure)
-15. [Synthèse des validations](#15-synthèse-des-validations)
-16. [Limites et points ouverts](#16-limites-et-points-ouverts)
-17. [Réponses aux questions du TP](#17-réponses-aux-questions-du-tp)
-18. [Conclusion et perspectives](#18-conclusion-et-perspectives)
-19. [Annexe : vue d'ensemble du corpus de captures](#annexe--vue-densemble-du-corpus-de-captures)
+13. [Actuator](#13-actuator--observation-des-routes)
+14. [Répartition de charge : observations](#14-répartition-de-charge--ce-que-les-captures-permettent-de-conclure)
+15. [Réponses aux questions du TP](#15-réponses-aux-questions-du-tp)
+16. [Conclusion et perspectives](#16-conclusion-et-perspectives)
 
 ---
 
@@ -75,7 +72,7 @@ Au TP3, la calculatrice était découpée en deux microservices Spring Boot (`ca
 - Organiser les quatre programmes en modules Maven d'un même projet, sous un `pom.xml` parent.
 - Documenter et tester les API avec Swagger UI, et générer le code répétitif des classes de données avec Lombok.
 
-Le corpus de captures qui illustre ce document est présenté en [annexe](#annexe--vue-densemble-du-corpus-de-captures). Les sections 14 et 16 indiquent précisément ce que ces captures démontrent et ce qu'elles ne démontrent pas.
+Le corpus de captures qui illustre ce document est présenté en annexe. Les sections 14 et 16 indiquent précisément ce que ces captures démontrent et ce qu'elles ne démontrent pas.
 
 ---
 
@@ -569,7 +566,7 @@ Ajouter un microservice ne nécessite alors **aucune modification** de la passer
 
 <p align="center">
   <img src="screenshots/05-E5-requete-4.png" alt="E5 requête 4" width="85%"><br>
-  <em>Figure 26 — <code>POST /historique-service/operations</code> via la passerelle : HTTP <strong>201</strong>, <code>id</code> 2, <code>resultat</code> 2. La requête traverse la passerelle, <code>historique-service</code>, puis OpenFeign vers <code>calcul-service</code>. L'identifiant dépend de l'état en mémoire du service au moment du test (voir <a href="#16-limites-et-points-ouverts">section 16</a> pour l'en-tête <code>Location</code>).</em>
+  <em>Figure 26 — <code>POST /historique-service/operations</code> via la passerelle : HTTP <strong>201</strong>, <code>id</code> 2, <code>resultat</code> 2. La requête traverse la passerelle, <code>historique-service</code>, puis OpenFeign vers <code>calcul-service</code>. L'identifiant dépend de l'état en mémoire du service au moment du test (voir <a href="#14-répartition-de-charge--ce-que-les-captures-permettent-de-conclure">section 16</a> pour l'en-tête <code>Location</code>).</em>
 </p>
 
 <p align="center">
