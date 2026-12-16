@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         project:
           - TP1-MS
@@ -27,7 +28,22 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      # Maven Central rate-limits shared runners now and then, so a failed build gets two more tries.
+      # Maven Central rate-limits shared runners (HTTP 429), so the build reads it through
+      # Google's public mirror of the same repository, with two more tries if a download fails.
+      - name: Use the Maven Central mirror
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'XML'
+          <settings>
+            <mirrors>
+              <mirror>
+                <id>google-maven-central</id>
+                <mirrorOf>central</mirrorOf>
+                <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+              </mirror>
+            </mirrors>
+          </settings>
+          XML
       - name: Build and test
         run: |
           for attempt in 1 2 3; do
