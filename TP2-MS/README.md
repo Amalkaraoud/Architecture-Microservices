@@ -2,7 +2,7 @@
 
 ## Dépôt et architecture
 
-Dépôt GitHub de ce TP : [Amalkaraoud/TP2-MS](https://github.com/Amalkaraoud/TP2-MS) · Série complète : [dossier TP2-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP2-MS)
+Dossier `TP2-MS/` · [Série complète](../README.md)
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
@@ -38,6 +38,7 @@ Ce dépôt contient le projet Maven complet du TP2 (service REST `RestWebApp` d�
 9. [Questions de synthèse](#synthese)
 10. [Structure du dépôt](#structure)
 11. [Construire et exécuter le projet](#execution)
+12. [Écarts avec l'énoncé et limites](#limites)
 
 ---
 
@@ -148,7 +149,7 @@ Le paquetage `com.exemple.rest` contient les six classes demandées (les classes
 
 ### B.3 Fichier `pom.xml`
 
-Le `pom.xml` reprend celui de l'énoncé (packaging `war`, Jersey 3.1.9, `finalName` = `RestWebApp`, compilation en Java 17). Le projet n'ayant pas de `web.xml`, le `maven-war-plugin` est configuré avec `<failOnMissingWebXml>false</failOnMissingWebXml>`.
+Le `pom.xml` reprend celui de l'énoncé (packaging `war`, Jersey 3.1.9, `finalName` = `RestWebApp`, compilation en Java 17). **Un seul ajout** a été nécessaire, voir [section 12](#limites) : `<failOnMissingWebXml>false</failOnMissingWebXml>` dans le `maven-war-plugin`.
 
 ![pom début](captures/08a-pom-debut.png)
 *Capture 08a – `pom.xml`, lignes 1 à 32.*
@@ -595,3 +596,22 @@ Résultat attendu : `BUILD SUCCESS` et le fichier `target\RestWebApp.war`.
 Alternative standard, non utilisée dans ce TP : copier `target\RestWebApp.war` dans le dossier `webapps` de Tomcat et démarrer Tomcat ; le contexte est alors le nom du fichier, `/RestWebApp`.
 
 Test rapide : ouvrir `http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3` ; la page doit afficher `5`.
+
+---
+
+<a id="limites"></a>
+## 12. Écarts avec l'énoncé et limites
+
+**Écarts de configuration**
+
+| Point | Énoncé | Réalisé | Justification |
+|---|---|---|---|
+| `maven-war-plugin` | version 3.4.0 seule | version 3.4.0 + `<failOnMissingWebXml>false</failOnMissingWebXml>` | Le projet n'a pas de `web.xml` (remplacé par `@ApplicationPath`, comme l'énoncé le demande) ; sans cette option, le packaging `war` échoue avec « webxml attribute is required ». |
+| Contexte d'application | `/RestWebApp_war_exploded` par défaut | `/RestWebApp` | Pour que les URL de test de l'énoncé (`/RestWebApp/api/...`) fonctionnent. |
+| JRE de la configuration Tomcat | exemple : JDK 27 | Temurin 17 | Cohérent avec `release 17` du `pom.xml`. |
+
+**Limites du service**
+- Les opérations sont stockées en mémoire : perdues au redémarrage de Tomcat ou au redéploiement.
+- Aucun test automatisé : la vérification a été faite manuellement (navigateur, `curl.exe`, Postman), comme l'énoncé le demande.
+- `GET /operations` ne garantit pas l'ordre des opérations (`ConcurrentHashMap` n'est pas ordonnée).
+- Les statuts d'erreur sans corps (404 notamment) s'accompagnent de la page d'erreur HTML de Tomcat ; une API de production renverrait un corps JSON d'erreur homogène.

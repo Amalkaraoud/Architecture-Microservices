@@ -2,7 +2,7 @@
 
 ## Dépôt et architecture
 
-Dépôt GitHub de ce TP : [Amalkaraoud/TP1-MS](https://github.com/Amalkaraoud/TP1-MS) · Série complète : [dossier TP1-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP1-MS)
+Dossier `TP1-MS/` · [Série complète](../README.md)
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
@@ -529,8 +529,19 @@ La configuration est portée par le code, à côté de la classe concernée : il
 
 **À retenir** : couplage faible (dépendre d'interfaces) → injection de dépendances (recevoir sa dépendance de l'extérieur) → inversion de contrôle (un conteneur crée et assemble les objets).
 
+---
 
-## 9. Reproduire le projet
+## 9. Difficultés rencontrées
+
+- **Faute dans le nom d'un package** : le package `dao` avait été nommé `deo` à la création. Il a été corrigé avec *Refactor → Rename* avant d'écrire la moindre classe.
+- **Fichier parasite** : une image (`img.png`) avait été collée dans `src/main/java`. Elle a été sortie du code source.
+- **Commandes Git lancées dans le mauvais dossier** : `git init` a d'abord été exécuté depuis `C:\WINDOWS\System32`, ce que Windows a refusé (`Permission denied`), sans rien créer. Les commandes ont été relancées après un `cd` vers le dossier du projet.
+- **Dossier `.idea` non ignoré** : le premier `git status` montrait le dossier de configuration d'IntelliJ comme fichier à publier. Les lignes `.idea/` et `*.iml` ont été ajoutées au `.gitignore` avant le premier commit.
+- **Historiques différents** : le dépôt GitHub contenait déjà un README initial. Il a été fusionné avec `git pull origin main --allow-unrelated-histories` avant le premier `git push`.
+
+---
+
+## 10. Reproduire le projet
 
 1. Installer le **JDK 17** et **IntelliJ IDEA**.
 2. Cloner le dépôt :
@@ -540,13 +551,13 @@ git clone https://github.com/Amalkaraoud/Architecture-Microservices.git
 cd Architecture-Microservices/TP1-MS
 ```
 
-3. Ouvrir le dossier `TP1-MS` dans IntelliJ IDEA (le projet est reconnu comme projet Maven), puis vérifier que le JDK du projet est la version 17.
+3. Ouvrir le dossier dans IntelliJ IDEA (le projet est reconnu comme projet Maven), puis vérifier que le JDK du projet est la version 17.
 4. Laisser Maven télécharger les dépendances Spring.
 5. Exécuter chacune des classes `main` du package `presentation` (`PresentationStatique`, `PresentationDynamique`, `PresentationAvecSpring`, `PresentationAvecAnnotation`) : chacune affiche `21.0`.
 
 ---
 
-## 10. Conclusion
+## 11. Conclusion
 
 Ce TP a montré, sur le même exemple (`IDao`, `IMetier`, résultat `21.0`), l'évolution de l'assemblage des objets : de l'instanciation manuelle à l'injection par le conteneur Spring. Il a permis de comprendre :
 

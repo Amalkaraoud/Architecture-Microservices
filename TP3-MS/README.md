@@ -2,7 +2,7 @@
 
 ## Dépôt et architecture
 
-Dépôt GitHub de ce TP : [Amalkaraoud/TP3-MS](https://github.com/Amalkaraoud/TP3-MS) · Série complète : [dossier TP3-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP3-MS)
+Dossier `TP3-MS/` · [Série complète](../README.md)
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%

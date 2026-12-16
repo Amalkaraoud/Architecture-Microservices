@@ -2,7 +2,7 @@
 
 ## Dépôt et architecture
 
-Dépôt GitHub de ce TP : [Amalkaraoud/TP6-MS](https://github.com/Amalkaraoud/TP6-MS) · Série complète : [dossier TP6-MS](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP6-MS)
+Dossier `TP6-MS/` · [Série complète](../README.md)
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
@@ -113,7 +113,7 @@ Résultats attendus, vérifiés sur ce dépôt (compilation `BUILD SUCCESS`, `mv
 | 7 | :9091 | `somme` sans `a` ni `b` | 0 OK | 0 (valeurs par défaut de proto3) |
 
 ![Réflexion](screenshots/tp6-08-postman-reflexion.jpg)
-*Postman liste `calcul.Calcul` et `grpc.health.v1.Health` par réflexion. Même résultat avec un client de réflexion v1 : [`logs/reflexion-grpc.txt`](logs/reflexion-grpc.txt) (`Calculer` unaire, `Table` en flux, santé `SERVING`).*
+*Postman liste `calcul.Calcul` et `grpc.health.v1.Health` par réflexion. Même résultat rejoué par un client de réflexion v1 sur le build final : [`logs/reflexion-grpc.txt`](logs/reflexion-grpc.txt) (`Calculer` unaire, `Table` en flux, santé `SERVING`).*
 
 ![Requête 1](screenshots/tp6-09-calculer-9091.jpg)
 *Requête 1 : `0 OK`, `resultat: 10`, `port: 8081`.*
@@ -160,7 +160,7 @@ Résultats attendus, vérifiés sur ce dépôt (compilation `BUILD SUCCESS`, `mv
 
 ### E — Passerelle et dépôt de configuration
 
-**E.1 — requêtes par la passerelle** (journal : [`logs/e1-passerelle.txt`](logs/e1-passerelle.txt))
+**E.1 — requêtes par la passerelle** (rejouées sur le build final, journal : [`logs/e1-passerelle.txt`](logs/e1-passerelle.txt))
 
 | N° | Requête (préfixe `http://localhost:8888`) | Statut | Corps obtenu | Qui a travaillé |
 |---|---|---|---|---|

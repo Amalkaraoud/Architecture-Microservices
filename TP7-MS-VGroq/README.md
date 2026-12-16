@@ -1,8 +1,8 @@
-# TP7 — Groq : microservices « Calculatrice » agentiques avec Spring AI, MCP et Groq
+# TP7 — Microservices « Calculatrice » agentiques avec Spring AI, MCP et Groq
 
 ## Dépôt et architecture
 
-Dépôt GitHub de ce TP : [Amalkaraoud/TP7-MS-VGroq](https://github.com/Amalkaraoud/TP7-MS-VGroq) · Série complète : [dossier TP7-MS-VGroq](https://github.com/Amalkaraoud/Architecture-Microservices/tree/main/TP7-MS-VGroq)
+Dossier `TP7-MS-VGroq/` · [Série complète](../README.md)
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','textColor':'#000000','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','titleColor':'#000000'}}}%%
@@ -21,8 +21,6 @@ flowchart TB
 L'agent demande au modèle quel outil appeler, puis exécute cet outil par MCP à travers la passerelle.
 
 
-[← Retour au README principal](../README.md) · variante Gemini du même TP : [`TP7-MS-VGemini`](../TP7-MS-VGemini/README.md) · dépôt d'origine : [Amalkaraoud/TP7-MS-VGroq](https://github.com/Amalkaraoud/TP7-MS-VGroq) (commit importé `4172bed`)
-
 | | |
 |---|---|
 | **Auteure** | Amal Karaoud |
@@ -31,7 +29,8 @@ L'agent demande au modèle quel outil appeler, puis exécute cet outil par MCP �
 | **Enseignantes** | Corinne Amel ZAYANI, Amal ABID |
 | **Année universitaire** | 2026-2027 |
 | **Environnement** | IntelliJ IDEA 2026.3.0.1, JDK 17, Maven 3.9 |
-| **Base de travail** | TP6 : [`TP6-MS`](../TP6-MS/README.md) (dépôt d'origine <https://github.com/Amalkaraoud/TP6-MS>) |
+| **Base de travail** | TP6 ([`TP6-MS`](../TP6-MS/README.md)) |
+| **Conformité à l'énoncé** | une ligne par exigence, avec sa preuve : [section 6](#6-conformité-à-lénoncé-exigence-par-exigence) |
 
 ## 1. Résumé de la réalisation
 
@@ -87,8 +86,6 @@ Dans IntelliJ : *Run > Edit Configurations… > Assistant-8090 > Environment var
 Décompresser `calculatrice-config-repo.zip` à la racine du projet (à côté de `pom.xml`) : le dossier `calculatrice-config-repo/` (avec `.git`) est le dépôt servi par `config-service`. Par défaut `config-service` lit `file:./calculatrice-config-repo`, relatif au répertoire de lancement ; la variable d'environnement `CONFIG_REPO_URI` permet de donner un autre chemin absolu (`file:///C:/...`).
 
 ### 3.3 Lancement dans IntelliJ
-
-Dans le dépôt `Architecture-Microservices`, le projet de cette variante est le dossier `TP7-MS-VGroq/` : c'est sa racine (celle de son `pom.xml`) qui sert de répertoire de lancement ci-dessous.
 
 Ouvrir le `pom.xml` racine, recharger Maven, puis lancer dans l'ordre : `eureka-service` → `config-service` → `calcul-service` (8081, puis une seconde instance avec `--server.port=8083 --spring.grpc.server.port=9093`) → `historique-service` → `assistant-service` → `gateway-service`.
 
