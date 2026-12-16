@@ -31,7 +31,7 @@ jobs:
       - name: Build and test
         run: |
           for attempt in 1 2 3; do
-            mvn -B -ntp -f ${{ matrix.project }}/pom.xml verify && exit 0
+            mvn -B -ntp -U -f ${{ matrix.project }}/pom.xml verify && exit 0
             sleep $((attempt * 30))
           done
           exit 1
