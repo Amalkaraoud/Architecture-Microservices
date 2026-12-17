@@ -13,7 +13,6 @@ Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel 
 
 <p align="center">
   <a href="https://github.com/Amalkaraoud/Architecture-Microservices/raw/main/TP6-MS/TP6-gRPC-demonstration-Amal-Karaoud.mp4"><strong>▶ Regarder la démonstration</strong></a><br>
-  24 min · 1080p · en français, sous-titres incrustés · 85 Mo (MP4, se télécharge puis se lit dans votre lecteur)
 </p>
 
 Je présente le passage d'un appel REST à gRPC, du contrat `calcul.proto` jusqu'à l'exécution des quatre modes (unaire, flux serveur, flux client, bidirectionnel), avec les commandes Maven lancées dans le terminal PowerShell d'IntelliJ IDEA.
