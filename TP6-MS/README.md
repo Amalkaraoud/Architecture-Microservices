@@ -3,6 +3,38 @@
 **Auteure : Amal Karaoud** — Master professionnel systèmes, réseaux et cloud computing, Faculté des sciences de Sfax.
 Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel ZAYANI, Amal ABID — 2026-2027.
 
+## Démonstration vidéo — gRPC et ses quatre modes de communication
+
+<p align="center">
+  <a href="https://github.com/Amalkaraoud/Architecture-Microservices/raw/main/TP6-MS/TP6-gRPC-demonstration-Amal-Karaoud.mp4">
+    <img src="screenshots/tp6-demo-miniature.jpg" alt="Regarder la démonstration vidéo du TP6 : gRPC et ses quatre modes de communication" width="820">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Amalkaraoud/Architecture-Microservices/raw/main/TP6-MS/TP6-gRPC-demonstration-Amal-Karaoud.mp4"><strong>▶ Regarder la démonstration</strong></a><br>
+  24 min · 1080p · en français, sous-titres incrustés · 85 Mo (MP4, se télécharge puis se lit dans votre lecteur)
+</p>
+
+Je présente le passage d'un appel REST à gRPC, du contrat `calcul.proto` jusqu'à l'exécution des quatre modes (unaire, flux serveur, flux client, bidirectionnel), avec les commandes Maven lancées dans le terminal PowerShell d'IntelliJ IDEA.
+
+| Début | Chapitre |
+|---|---|
+| 00:00 | Introduction |
+| 01:01 | Architecture du TP6 |
+| 02:44 | Le contrat Protobuf |
+| 03:43 | Construction et lancement dans PowerShell |
+| 10:15 | Protobuf et HTTP/2 |
+| 12:17 | Mode unaire |
+| 15:20 | Le client réel : `historique-service` |
+| 17:05 | Mode flux serveur |
+| 18:30 | Mode flux client |
+| 20:12 | Mode bidirectionnel |
+| 22:45 | Comparaison et usages professionnels |
+| 23:44 | Conclusion |
+
+> **Périmètre du code.** Ce dossier contient les modes unaire (`Calculer`) et flux serveur (`Table`). Le flux client, le flux bidirectionnel, les programmes de démonstration et le module `td3-calcul` visibles dans la vidéo sont des extensions réalisées sur une copie de travail, non incluses ici.
+
 ## Dépôt et architecture
 
 Dossier `TP6-MS/` · [Série complète](../README.md)
