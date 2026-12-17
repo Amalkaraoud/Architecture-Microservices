@@ -6,7 +6,7 @@ Matière : Architecture MicroServices (MPSRCC1) — enseignantes : Corinne Amel 
 ## Démonstration vidéo — gRPC et ses quatre modes de communication
 
 <p align="center">
-  <a href="https://github.com/Amalkaraoud/Architecture-Microservices/raw/main/TP6-MS/TP6-gRPC-demonstration-Amal-Karaoud.mp4">
+  <a href="https://github.com/Amalkaraoud/Architecture-Microservices/blob/main/TP6-MS/TP6%20Amal-Karaoud.mp4">
     <img src="screenshots/tp6-demo-miniature.jpg" alt="Regarder la démonstration vidéo du TP6 : gRPC et ses quatre modes de communication" width="820">
   </a>
 </p>
